@@ -1,6 +1,6 @@
 ## About me
 
-TODO: add a short description of who you are and where you are from.
+I am Jaysukh Makvana from Gujarat, India. I am a final year Bachelor of Technology student in the department of Computer Science and Technology at Indian Institute of Technology, Jodhpur. 
 
 ## Project overview
 
