@@ -1,6 +1,6 @@
 ## About me
 
-I’m Aman Bhansali, an undergraduate from the Indian Institute of Technology, Jodhpur. I am from Purnia, Bihar, India. I am passionate about mathematics and programming, with a strong interest in numerical linear algebra and scientific computing. My experience in areas like computer vision and NLP has deepened my understanding of the role that mathematical models play in algorithm development. Additionally, applications involving the use of machine learning to address challenges in the real world greatly fascinate me.
+I’m Aman Bhansali, an undergraduate from the Indian Institute of Technology Jodhpur. I am from Purnia, Bihar, India. I am passionate about mathematics and programming, with a strong interest in numerical linear algebra and scientific computing. My experience in areas like computer vision and NLP has deepened my understanding of mathematical models' role in algorithm development. Additionally, applications involving the use cases of machine learning to address challenges in the real world greatly fascinate me.
 
 ## Project overview
 
