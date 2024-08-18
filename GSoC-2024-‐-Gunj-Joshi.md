@@ -1,6 +1,6 @@
 ## About me
 
-TODO: add a short description of who you are and where you are from.
+Hello 👋. I am Gunj Joshi, from Banswara, Rajasthan, India. I am a pre-final year undergraduate at Indian Institute of Information Technology, Kottayam, Kerala, India. It has been an year since I started my open-source journey, and believe me, it has been a great ride! Apart from stdlib, my interests include mathematics (which might be evident from [my GSoC project](https://summerofcode.withgoogle.com/programs/2024/projects/PVwSgrbG)) and sports.
 
 ## Project overview
 
