@@ -4,7 +4,24 @@ Hello 👋. I am Gunj Joshi, from Banswara, Rajasthan, India. I am a pre-final y
 
 ## Project overview
 
-TODO: add a description of the project goals and technical approach.
+The goals of my project included adding `C` implementations for various base special mathematical functions. Along with that, I also worked on adding single-precision variants for pre-existing functions. To achieve this, I followed certain reference implementations, some of which include:
+- [FreeBSD](https://svnweb.freebsd.org/base/release/)
+- [Cephes](https://svnweb.freebsd.org/base/release/)
+- [Boost](https://github.com/boostorg/math/tree/develop/include/boost/math/special_functions) and a few others.
+
+The approach for developing a certain C implementation from the reference implementation to its stdlib equivalent included quite a few things, out of which some are as follows:
+- Using a relevant [`napi`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/@stdlib/math/base/napi/) function, in order to match the function signature.<br><br>For instance, [`binomcoef`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/math/base/special/binomcoef), has the following signature:
+```c
+double stdlib_base_binomcoef( const int64_t n, const int64_t k ) {
+```
+It takes in two `64-bit` integers, and gives a number of type `double` as output.
+In order to achieve this, I worked on adding [`LL_D`](https://github.com/stdlib-js/stdlib/pull/2726) in [`math/base/napi/binary`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/@stdlib/math/base/napi/binary), which was as follows:
+```c
+napi_value stdlib_math_base_napi_ll_d( napi_env env, napi_callback_info info, double (*fcn)( double, int64_t, int64_t ) )
+```
+- Replacing certain functions used in reference implementations with their stdlib equivalents. For instance, replacing [`scalbn`](https://svnweb.freebsd.org/base/release/12.2.0/lib/msun/src/s_scalbn.c?revision=367086&view=markup) in [`FreeBSD` implementation for `rempio2`](https://svnweb.freebsd.org/base/release/12.2.0/lib/msun/src/e_rem_pio2.c?revision=367086&view=markup) by [`ldexp`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/math/base/special/ldexp), which is the appropriate stdlib equivalent.<br>
+
+...
 
 ## Project recap
 
