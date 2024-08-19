@@ -153,11 +153,14 @@ Open PRs:
 
 ### Current state
 
-TODO: add a summary of the current state of the project.
+As previously mentioned, we have fully implemented all real single- and double-precision Level 1 routines, including their JavaScript, C, and Fortran versions. For the complex single and double-precision routines, approximately 5 out of 11 remain in each category, with ongoing infrastructure work as discussed. 
+For Level 2 routines, we have implemented nearly all real single- and double-precision routines in JavaScript, while ongoing tooling development is still pending their implementation in C and Fortran. For Level 3 routines, we have implemented the single and double-precision matrix multiplication routines (sgemm and dgemm), with approximately 5 packages left in each category. Issue [#2039: RFC: Add BLAS bindings and implementations for linear algebra](https://github.com/stdlib-js/stdlib/issues/2039) tracks the progress of these implementations. 
 
 ### What remains
 
-TODO: add a summary of what remains left to do. If there is a tracking issue, include a link to that issue.
+As previously mentioned, we still need to implement 5 out of 11 complex single- and double-precision Level 1 routines. We can implement these once the tooling work is complete.
+In Level 2, we need to implement the complex single and double-precision routines, as well as the C and Fortran implementations for real single and double-precision.
+For Level 3, around 5 packages remain, while the gemm routine awaits C and Fortran implementations. I will persist in my efforts to complete the implementation of the entire BLAS routine set.
 
 ## Challenges and lessons learned
 
