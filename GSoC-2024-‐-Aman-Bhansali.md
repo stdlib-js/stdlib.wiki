@@ -169,64 +169,172 @@ A unit triangular matrix implies when for the matrix the diagonal elements are 1
 - [!2654: feat: add blas/base/dgemv](https://github.com/stdlib-js/stdlib/commit/1a0368b9aa6733bb153cd09ad91fc27200180027)
 - [!2365: feat: add blas/base/sgemv](https://github.com/stdlib-js/stdlib/commit/81c0e52e0e1ab5367c464b8cdc6a56d8bd2ea4fa)
 
+The above two routines perform one of the matrix-vector operations `y = α*A*x + β*y` or `y = α*A^T*x + β*y`, where `α` and `β` are scalars, `x` and `y` are vectors, and `A` is an `M` by `N` matrix. The reference lapack implementation contains parameters:
+```Fortran
+dgemv( trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
+sgemv( trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
+```
 
+Native Js implementation:
+```js
+dgemv( order, trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
+sgemv( order, trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
+```
+
+Ndarray Js implementation:
+```js
+dgemv( trans, M, N, alpha, A, strideA1, strideA2, offsetA, x, strideX, offsetX, beta, y, strideY, offsetY )
+sgemv( trans, M, N, alpha, A, strideA1, strideA2, offsetA, x, strideX, offsetX, beta, y, strideY, offsetY )
+```
+One important fact to understand in all these implementations is that for example here since we pass out input matrix as a vector along with the order parameter, we get an advantage of symmetry in the code structure as well. 
+For instance: 
+```
+For operation: y = α*A*x + β*y
+A = [ 1, 2, 3 ]
+    [ 4, 5, 6 ]
+    [ 7, 8, 9 ]
+if order = 'row-major', A = [ 1, 2, 3, 4, 5, 6, 7, 8, 9 ]
+if order = 'column-major', A = [ 1, 4, 7, 2, 5, 8, 3, 6, 9 ]
+
+For operation y = α*A^T*x + β*y
+A^T = [ 1, 4, 7 ]
+      [ 2, 5, 8 ]
+      [ 3, 6, 9 ]
+if order = 'row-major', A = [ 1, 4, 7, 2, 5, 8, 3, 6, 9 ]
+if order = 'column-major', A = [ 1, 2, 3, 4, 5, 6, 7, 8, 9 ]
+```
+We came up with the idea to have a base implementation and let ndarray and native implementation call that base implementation itself based on the parameters and reduce code duplication issues.
 
 - [!2659: feat: add blas/base/dsyr](https://github.com/stdlib-js/stdlib/commit/43439d0098ad812e3276a13ecaaf41f55c501680)
 - [!2658: feat: add blas/base/ssyr](https://github.com/stdlib-js/stdlib/commit/4300111c80e0bd4941dcdd30a6b6dd36f2250dce)
 
+The above two routines perform the symmetric rank 1 operation `A = α*x*x^T + A` where `α` is a scalar, `x` is an `N` element vector, and `A` is an `N` by `N` symmetric matrix. The reference lapack implementation contains parameters:
+```Fortran
+dsyr( uplo, N, alpha, x, strideX, A, lda )
+ssyr( uplo, N, alpha, x, strideX, A, lda )
+```
+
+Native Js implementation:
+```js
+dsyr( order, uplo, N, alpha, x, strideX, A, lda )
+ssyr( order, uplo, N, alpha, x, strideX, A, lda )
+```
+
+Ndarray Js implementation:
+```js
+dsyr( uplo, N, alpha, x, strideX, offsetX, A, strideA1, strideA2, offsetA )
+ssyr( uplo, N, alpha, x, strideX, offsetX, A, strideA1, strideA2, offsetA )
+```
+As mentioned above, symmetry works here as well.
+For instance:
+```
+For uplo = 'upper' (upper-triangular matrix)
+A = [ 1, 2, 3 ]
+    [ 0, 5, 6 ]
+    [ 0, 0, 9 ]
+if order = 'row-major', A = [ 1, 2, 3, 0, 5, 6, 0, 0, 9 ]
+if order = 'column-major', A = [ 1, 0, 0, 2, 5, 0, 3, 6, 9 ]
+
+For uplo = 'lower'
+A = [ 1, 0, 0 ]
+    [ 2, 5, 0 ]
+    [ 3, 6, 9 ]
+if order = 'row-major', A = [ 1, 0, 0, 2, 5, 0, 3, 6, 9 ]
+if order = 'column-major', A = [ 1, 2, 3, 0, 5, 6, 0, 0, 9 ]
+```
 
 - [!2540: feat: add blas/base/dtrmv](https://github.com/stdlib-js/stdlib/commit/640278bc95b4f9f87e58c328b5238606635052e6)
 - [!2535: feat: add blas/base/strmv](https://github.com/stdlib-js/stdlib/commit/2254a5616945ee973f080c6d35f19e51778e24ee)
 
-
+The above two routines perform one of the matrix-vector operations `x = A*x` or `x = A^T*x`, where `x` is an `N` element vector and `A` is an `N` by `N` unit, or non-unit, upper or lower triangular matrix.
+This also follows similar to the routines mentioned above, and hence I won't get into depth of these. 
 
 - [!2712: feat: add blas/base/dsyr2](https://github.com/stdlib-js/stdlib/commit/6966bbb8dcfdc2345fe3fb04c2100c6a313d3282)
 - [!2708: add blas/base/ssyr2](https://github.com/stdlib-js/stdlib/commit/af15420d508303989931981427d6b52c49af7554)
 
+The above two routines perform the symmetric rank 2 operation `A = α*x*y^T + α*y*x^T + A` where `α` is a scalar, `x` and `y` are `N` element vectors, and `A` is an `N` by `N` symmetric matrix. The structure remains similar to the `ssyr`, with just an extra vector `y` in the operation.
 
+- [!2573: feat: add blas/base/scasum](https://github.com/stdlib-js/stdlib/commit/3dda09be640b5ee96278691de75d35a61b2ecfe8)
 
-- [!2573: add blas/base/scasum](https://github.com/stdlib-js/stdlib/commit/3dda09be640b5ee96278691de75d35a61b2ecfe8)
+This routine is the Level 1 complex single-precision routine which computes the sum of the absolute values of the real and imaginary components of a single-precision complex floating-point vector. The reference lapack implementation:
+```Fortran
+scasum( N, cx, strideCX )
+```
+Thus, the native Js implementation follows the same signature while we introduce an offset parameter for cx, in the ndarray implementation. To perform computation upon the complex vector we use `reinterpret` which as the name suggests reinterpret a [Complex64Array](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/array/complex64) as a [Float32Array](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/array/float32). Once done the operation is simply on a real vector with `stride = strideCX*2`, and `offset = offsetCX*2`. Here the output is a real single-precision value storing the result. Since this package does not depend on any other `blas/base` routines its C/Fortran implementations are also available. The structure of the package is similar as I mentioned in my proposal in detail. 
 
-- [!2468: feat: add blas/base/zaxpy](https://github.com/stdlib-
-js/stdlib/commit/85ffc1a73bdcabdfc4c2a550e398a285eae49ebb)
-- [!2121: add blas/base/caxpy](https://github.com/stdlib-js/stdlib/commit/7d65943604945f9a9e3ad63267c9d91a8c26da2c)
+- [!2468: feat: add blas/base/zaxpy](https://github.com/stdlib-js/stdlib/commit/85ffc1a73bdcabdfc4c2a550e398a285eae49ebb)
+- [!2121: feat: add blas/base/caxpy](https://github.com/stdlib-js/stdlib/commit/7d65943604945f9a9e3ad63267c9d91a8c26da2c)
 
-- [!2256: add blas/base/csrot](https://github.com/stdlib-js/stdlib/commit/bdaa7e0c54b8d4cf18bc3d4eb04147971b3c69cd)
-
-- [!2563: docs: fix paths in examples and refactor array creation in benchmarks](https://github.com/stdlib-js/stdlib/commit/a78f42b3295fe4513a15b90a837b60a63fc1f6bc)
+The above two routines scale a double-precision complex floating-point vector by a double-precision complex floating-point constant and add the result to a double-precision complex floating-point vector. The Js implementation for these routines is available, since the operation depends on `dcabs1` and `scabs1` the C/Fortran implementation remains due to the ongoing tooling work.
+The reference lapack implementation:
+```Fortran
+zaxpy( N, za, zx, strideZX, zy, strideZY )
+caxpy( N, ca, cx, strideCX, cy, strideCY )
+```
+Here the output is the second input complex array passed i.e. `zy` or `cy`.
 
 - [!2257 : feat: add blas/base/zdrot](https://github.com/stdlib-js/stdlib/commit/4d5293d0cfd81bd1016d1bcc372afefe20b1a211)
+- [!2256: feat: add blas/base/csrot](https://github.com/stdlib-js/stdlib/commit/bdaa7e0c54b8d4cf18bc3d4eb04147971b3c69cd)
 
+The above two routines apply a plane rotation. Similar to `scasum` it does not have any dependence and hence is implemented entirely. The output gets stored inside the second input array passed i.e. either `zy` or `cy`.
+
+- [!2270: feat: add blas/base/scnrm2](https://github.com/stdlib-js/stdlib/commit/c49ba291cbed0449d7a7e21a32d3d0e9498f74ec)
 - [!2271: feat: add blas/base/dznrm2](https://github.com/stdlib-js/stdlib/commit/08eaa1b176d0e510b0af53d7b7a02d5c63090e1f)
+
+The above two routines compute the L2-norm of a complex double-precision floating-point vector. Thus, the result here is either a real double or a single-precision value. The structure is similar to `scasum` and hence the ndarray implementation contains an additional offset parameter, and is implemented entirely following its independence from any other `blas/base` routines. 
 
 - [!2517: refactor: reduce code duplication in blas/base level 1 routines](https://github.com/stdlib-js/stdlib/commit/271f5d5d3e530225bd82f34efebf5df9a944fdde)
 - [!2480: refactor: update implementation to reduce code duplication](https://github.com/stdlib-js/stdlib/commit/1654659445a6dee281706379770c9cb0498c36c7)
 - [!2479: refactor: reduce code duplication](https://github.com/stdlib-js/stdlib/commit/4d0837401b68ebd4e5b8c38e0214158dbe410a07)
 - [!2457: fix: update paths, descriptions, and examples](https://github.com/stdlib-js/stdlib/commit/6b0d3fc30e73190cbf953f636e1eb39b02e7260e)
+- [!2563: docs: fix paths in examples and refactor array creation in benchmarks](https://github.com/stdlib-js/stdlib/commit/a78f42b3295fe4513a15b90a837b60a63fc1f6bc)
 
+All the above PRs correspond to modifications including refactoring of the existing implementations, and fixing paths and descriptions of the already merged routines. Since we came up with the idea for Level 1 routines to have an ndarray and let native implementation call that and hence reduce code duplication issues, thus the above three PRs are for the same. 
+For instance:
+Native implementtaion for `srot`
+```js
+srot( N, x, strideX, y, strideY, c, s )
+```
+Ndarray implementation for `srot`
+```js
+srot( N, x, strideX, offsetX, y, strideY, offsetY c, s )
+```
+For the native implementations we want to support positive and negative stride values, and nothing else as we native implementations follow the lapack reference implementation or BLAS.
+```
+x = [ 1, 2, 3 ]
+for strideX = 1, we take offsetX = 0.
+for strideX = -1, we take offsetX = ( 1 - N ) * strideX = 2.
+now based on this call ndarray( N, x, strideX, offsetX, y, strideY, offsetY c, s )
+```
 
 - [!2456: feat: add blas/base/dspmv](https://github.com/stdlib-js/stdlib/commit/ca566387ddc147c4f15fd012a09bd55713307394)
 - [!2414: feat: add blas/base/sspmv](https://github.com/stdlib-js/stdlib/commit/f73aeb5549179b68269aeedde9c9b2a5351da320)
 
+The above two routines perform the matrix-vector operation `y = alpha*A*x + beta*y` where `alpha` and `beta` are scalars, `x` and `y` are `N` element vectors, and `A` is an `N` by `N` symmetric matrix supplied in packed form. This is similar to `dspr` or `sspr` as discussed above.
+
 - [!2458: feat: add blas/base/dsymv](https://github.com/stdlib-js/stdlib/commit/4c95c4b36797d601976e647baf2f4a493aff8de5)
 - [!2305: feat: add blas/base/ssymv](https://github.com/stdlib-js/stdlib/commit/62744b5bd1fc7a9502d527be5ff3239f0491e05c)
 
+The above two routines perform the matrix-vector operation `y = alpha*A*x + beta*y` where `alpha` and `beta` are scalars, `x` and `y` are `N` element vectors, and `A` is an `N` by `N` symmetric matrix. This follows the same structure as the other Level 2 routines. This is the first routine for which we implemented the ndarray version with strideA1, strideA2, offsetA as additional parameters.
 
 - [!2454: test: add test cases to blas/base/drotm](https://github.com/stdlib-js/stdlib/commit/d8b6e5a1d6841b05d1af0dfc627be38bb25f9cf1)
 - [!2455: test: add test cases to blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/4d45aa236afedd4bf2bcda0d444dc81bd8915a45)
 
+The above two PRs add additional test cases to ensure complete code coverage for the packages `drotm` and `srotm`. 
 
 - [!2266: feat: add blas/base/drotm](https://github.com/stdlib-js/stdlib/commit/51608dce38bc73594242644c3b732c37ed3dfbe8)
+- [!2267: feat: add blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/ad36a034d88d65ae6a68a4f79122f5867c02c596)
+
+The above two routines apply a modified Givens plane rotation. These are Level 1 real double and single-precision routines. These routines do not depend on any other `blas/base` routine and are implemented entirely with their Js, C, and Fortran implementations. 
 
 - [!2448: fix: update C examples and description for blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/15ea69be968a9dbc98310ad06a79f53759841ffc)
 - [!2445: fix: perform float32 emulation in blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/1c950922dbe073c352ceec63a25b3d6972f9d668)
 
-- [!2267: feat: add blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/ad36a034d88d65ae6a68a4f79122f5867c02c596)
-
-- [!2270: feat: add blas/base/scnrm2](https://github.com/stdlib-js/stdlib/commit/c49ba291cbed0449d7a7e21a32d3d0e9498f74ec)
-
+The above two PRs are fixes performed in the `srotm` routine to update the description and perform float32 emulation.
 
 - [!1739: feat: add C implementation for math/base/special/pow](https://github.com/stdlib-js/stdlib/commit/4a0235a063e46d679253b6511fe7e9dbd4a9d625)
+
+This is a crucial PR, I started working on this before GSOC and then completed this package but CI was this was failing and after that, I moved on to `BLAS` and later since this was a blocker for the other project this was fixed and merged.
 
 - [!2253: feat: add blas/base/zscal](https://github.com/stdlib-js/stdlib/commit/76e73a51987ac45b78b3f5011806c57ca33c1951)
 - [!2104: feat: add blas/base/cscal](https://github.com/stdlib-js/stdlib/commit/b40f5c33aaf2113c73f8f0811c8d1cdc9fbfde53)
