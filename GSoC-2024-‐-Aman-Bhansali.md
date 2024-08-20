@@ -101,42 +101,136 @@ Merged PRs:
 
 - [!2794: feat: add blas/base/dspr](https://github.com/stdlib-js/stdlib/commit/da121832eca80c36e1e32929e994fef44ca8a4cc)
 - [!2760: feat: add blas/base/sspr](https://github.com/stdlib-js/stdlib/commit/8a64351ca2c48164945a26eda9411193659fd554)
+
+The above two routines perform the symmetric rank 1 operation `A = α*x*x^T + A` where `α` is a scalar, `x` is an `N` element vector, and `A` is an `N` by `N` symmetric matrix supplied in packed form. The reference lapack implementation contains parameters:
+```Fortran
+dspr( uplo, N, α, x, strideX, AP ) (double-precision)
+sspr( uplo, N, α, x, strideX, AP ) (single-precision)
+```
+AP - The packed form representation of an `NXN` symmetric matrix.
+
+Native Implementation:
+```Js
+dspr( order, uplo, N, α, x, strideX, AP )
+sspr( order, uplo, N, α, x, strideX, AP )
+```
+Ndarray Implementation:
+```Js
+dspr.ndarray( order, uplo, N, α, x, strideX, offsetX, AP, offsetAP )
+sspr.ndarray( order, uplo, N, α, x, strideX, offsetX, AP, offsetAP )
+```
+For single-precision routines, we also use the `f32`: `@stdlib/number/float64/base/to-float32` to ensure float32 emulation. AP in the ndarray implementation can be assumed as a global vector containing the packed form representation of any `NXN` symmetric matrix, and we want to operate only on those particular elements.
+
+- [!2541: feat: add blas/base/dgemm](https://github.com/stdlib-js/stdlib/commit/a500a2a45b2572b852de6efcf8d329cc851861f6)
 - [!2742: feat: add blas/base/sgemm](https://github.com/stdlib-js/stdlib/commit/ab0faa5bfd04de14c250bccf4dc402f87816fb20)
+
+The above two routines perform the matrix-matrix operation `C = α*op(A)*op(B) + β*C` where `op(A)` is either `op(A) = A` or `op(A) = A^T`, `α` and `β` are scalars, `A`, `B`, and `C` are matrices, with `op(A)` an `M` by `K` matrix, `op(B)` a `K` by `N` matrix, and `C` an `M` by `N` matrix. The reference lapack implementation contains parameters:
+
+```Fortran
+dgemm( transA, transB, M, N, K, alpha, A, lda, B, ldb, beta, C, ldc ) (double-precision)
+sgemm( transA, transB, M, N, K, alpha, A, lda, B, ldb, beta, C, ldc ) (single-precision)
+```
+AP - The packed form representation of an `NXN` symmetric matrix.
+
+Native Implementation:
+```Js
+dgemm( order, transA, transB, M, N, K, alpha, A, lda, B, ldb, beta, C, ldc )
+sgemm( order, transA, transB, M, N, K, alpha, A, lda, B, ldb, beta, C, ldc )
+```
+Ndarray Implementation:
+```Js
+dgemm.ndarray( transA, transB, M, N, K, alpha, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, beta, C, strideC1, strideC2, offsetC )
+sgemm.ndarray( transA, transB, M, N, K, alpha, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, beta, C, strideC1, strideC2, offsetC )
+```
+Due, to multiple varying parameters it was difficult to follow the standard implementation, and hence the implementation for this routine contains two additional functions the naive approach wherein the matrix multiplication operation is performed using a naive algorithm which is cache-optimal when `A` is row-major and `B` is column-major. The other allows matrix multiplication using loop tiling. 
+The test suite and benchmarks for this routine are highly extensive, they both contain all the possible conditions and tests wherein the code needs to be validated. 
+
+
 - [!2753: feat: add blas/base/dtrsv](https://github.com/stdlib-js/stdlib/commit/09afa7cf3cf2aa5c578aff1b2e51acf818853e0e)
 - [!2752: feat: add blas/base/strsv](https://github.com/stdlib-js/stdlib/commit/1bf4328be6bc0f6aa4fb988ec84f768a9fc50594)
+
+The above two routines solve one of the systems of equations `A*x = b` or `A^T*x = b` where `b` and `x` are `N` element vectors and `A` is an `N` by `N` unit, or non-unit, upper or lower triangular matrix. The reference lapack implementation contains parameters:
+```Fortran
+dtrsv( uplo, trans, diag, N, A, lda, x, strideX )
+strsv( uplo, trans, diag, N, A, lda, x, strideX )
+```
+Native Js implementation:
+```js
+dtrsv( order, uplo, trans, diag, N, A, lda, x, strideX )
+strsv( order, uplo, trans, diag, N, A, lda, x, strideX )
+```
+Ndarray Implementation:
+```js
+dtrsv.ndarray( uplo, trans, diag, N, A, strideA1, strideA2, offsetA, x, strideX, offsetX )
+strsv.ndarray( uplo, trans, diag, N, A, strideA1, strideA2, offsetA, x, strideX, offsetX )
+```
+A unit triangular matrix implies when for the matrix the diagonal elements are 1. Here the ndarray implementation provides the algorithm with the flexibility to perform operations on matrices passed in any form. This can be thought of as a global matrix containing the `A` matrix within it. These can have immense use cases a few of which I have mentioned above.
+
 - [!2654: feat: add blas/base/dgemv](https://github.com/stdlib-js/stdlib/commit/1a0368b9aa6733bb153cd09ad91fc27200180027)
-- [!2659: feat: add blas/base/dsyr](https://github.com/stdlib-js/stdlib/commit/43439d0098ad812e3276a13ecaaf41f55c501680)
-- [!2540: feat: add blas/base/dtrmv](https://github.com/stdlib-js/stdlib/commit/640278bc95b4f9f87e58c328b5238606635052e6)
 - [!2365: feat: add blas/base/sgemv](https://github.com/stdlib-js/stdlib/commit/81c0e52e0e1ab5367c464b8cdc6a56d8bd2ea4fa)
-- [!2535: feat: add blas/base/strmv](https://github.com/stdlib-js/stdlib/commit/2254a5616945ee973f080c6d35f19e51778e24ee)
+
+
+
+- [!2659: feat: add blas/base/dsyr](https://github.com/stdlib-js/stdlib/commit/43439d0098ad812e3276a13ecaaf41f55c501680)
 - [!2658: feat: add blas/base/ssyr](https://github.com/stdlib-js/stdlib/commit/4300111c80e0bd4941dcdd30a6b6dd36f2250dce)
+
+
+- [!2540: feat: add blas/base/dtrmv](https://github.com/stdlib-js/stdlib/commit/640278bc95b4f9f87e58c328b5238606635052e6)
+- [!2535: feat: add blas/base/strmv](https://github.com/stdlib-js/stdlib/commit/2254a5616945ee973f080c6d35f19e51778e24ee)
+
+
+
 - [!2712: feat: add blas/base/dsyr2](https://github.com/stdlib-js/stdlib/commit/6966bbb8dcfdc2345fe3fb04c2100c6a313d3282)
 - [!2708: add blas/base/ssyr2](https://github.com/stdlib-js/stdlib/commit/af15420d508303989931981427d6b52c49af7554)
+
+
+
 - [!2573: add blas/base/scasum](https://github.com/stdlib-js/stdlib/commit/3dda09be640b5ee96278691de75d35a61b2ecfe8)
+
+- [!2468: feat: add blas/base/zaxpy](https://github.com/stdlib-
+js/stdlib/commit/85ffc1a73bdcabdfc4c2a550e398a285eae49ebb)
 - [!2121: add blas/base/caxpy](https://github.com/stdlib-js/stdlib/commit/7d65943604945f9a9e3ad63267c9d91a8c26da2c)
+
 - [!2256: add blas/base/csrot](https://github.com/stdlib-js/stdlib/commit/bdaa7e0c54b8d4cf18bc3d4eb04147971b3c69cd)
+
 - [!2563: docs: fix paths in examples and refactor array creation in benchmarks](https://github.com/stdlib-js/stdlib/commit/a78f42b3295fe4513a15b90a837b60a63fc1f6bc)
+
 - [!2257 : feat: add blas/base/zdrot](https://github.com/stdlib-js/stdlib/commit/4d5293d0cfd81bd1016d1bcc372afefe20b1a211)
-- [!2468: feat: add blas/base/zaxpy](https://github.com/stdlib-js/stdlib/commit/85ffc1a73bdcabdfc4c2a550e398a285eae49ebb)
+
 - [!2271: feat: add blas/base/dznrm2](https://github.com/stdlib-js/stdlib/commit/08eaa1b176d0e510b0af53d7b7a02d5c63090e1f)
+
 - [!2517: refactor: reduce code duplication in blas/base level 1 routines](https://github.com/stdlib-js/stdlib/commit/271f5d5d3e530225bd82f34efebf5df9a944fdde)
 - [!2480: refactor: update implementation to reduce code duplication](https://github.com/stdlib-js/stdlib/commit/1654659445a6dee281706379770c9cb0498c36c7)
 - [!2479: refactor: reduce code duplication](https://github.com/stdlib-js/stdlib/commit/4d0837401b68ebd4e5b8c38e0214158dbe410a07)
-- [!2456: feat: add blas/base/dspmv](https://github.com/stdlib-js/stdlib/commit/ca566387ddc147c4f15fd012a09bd55713307394)
-- [!2458: feat: add blas/base/dsymv](https://github.com/stdlib-js/stdlib/commit/4c95c4b36797d601976e647baf2f4a493aff8de5)
 - [!2457: fix: update paths, descriptions, and examples](https://github.com/stdlib-js/stdlib/commit/6b0d3fc30e73190cbf953f636e1eb39b02e7260e)
+
+
+- [!2456: feat: add blas/base/dspmv](https://github.com/stdlib-js/stdlib/commit/ca566387ddc147c4f15fd012a09bd55713307394)
+- [!2414: feat: add blas/base/sspmv](https://github.com/stdlib-js/stdlib/commit/f73aeb5549179b68269aeedde9c9b2a5351da320)
+
+- [!2458: feat: add blas/base/dsymv](https://github.com/stdlib-js/stdlib/commit/4c95c4b36797d601976e647baf2f4a493aff8de5)
+- [!2305: feat: add blas/base/ssymv](https://github.com/stdlib-js/stdlib/commit/62744b5bd1fc7a9502d527be5ff3239f0491e05c)
+
+
 - [!2454: test: add test cases to blas/base/drotm](https://github.com/stdlib-js/stdlib/commit/d8b6e5a1d6841b05d1af0dfc627be38bb25f9cf1)
 - [!2455: test: add test cases to blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/4d45aa236afedd4bf2bcda0d444dc81bd8915a45)
+
+
 - [!2266: feat: add blas/base/drotm](https://github.com/stdlib-js/stdlib/commit/51608dce38bc73594242644c3b732c37ed3dfbe8)
+
 - [!2448: fix: update C examples and description for blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/15ea69be968a9dbc98310ad06a79f53759841ffc)
 - [!2445: fix: perform float32 emulation in blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/1c950922dbe073c352ceec63a25b3d6972f9d668)
+
 - [!2267: feat: add blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/ad36a034d88d65ae6a68a4f79122f5867c02c596)
+
 - [!2270: feat: add blas/base/scnrm2](https://github.com/stdlib-js/stdlib/commit/c49ba291cbed0449d7a7e21a32d3d0e9498f74ec)
-- [!2414: feat: add blas/base/sspmv](https://github.com/stdlib-js/stdlib/commit/f73aeb5549179b68269aeedde9c9b2a5351da320)
-- [!2305: feat: add blas/base/ssymv](https://github.com/stdlib-js/stdlib/commit/62744b5bd1fc7a9502d527be5ff3239f0491e05c)
+
+
 - [!1739: feat: add C implementation for math/base/special/pow](https://github.com/stdlib-js/stdlib/commit/4a0235a063e46d679253b6511fe7e9dbd4a9d625)
+
 - [!2253: feat: add blas/base/zscal](https://github.com/stdlib-js/stdlib/commit/76e73a51987ac45b78b3f5011806c57ca33c1951)
 - [!2104: feat: add blas/base/cscal](https://github.com/stdlib-js/stdlib/commit/b40f5c33aaf2113c73f8f0811c8d1cdc9fbfde53)
+
 - [!2204: feat: add blas/base/dcabs1](https://github.com/stdlib-js/stdlib/commit/a4748fb7a658f89c268388389355ed87b5a06f84)
 - [12204: feat: add blas/base/scabs1](https://github.com/stdlib-js/stdlib/commit/70864faabdacdb25caa2a7ee75bd0fcc7ba478c9)
 
