@@ -265,7 +265,7 @@ Thus, the native Js implementation follows the same signature while we introduce
 - [!2468: feat: add blas/base/zaxpy](https://github.com/stdlib-js/stdlib/commit/85ffc1a73bdcabdfc4c2a550e398a285eae49ebb)
 - [!2121: feat: add blas/base/caxpy](https://github.com/stdlib-js/stdlib/commit/7d65943604945f9a9e3ad63267c9d91a8c26da2c)
 
-The above two routines scale a double-precision complex floating-point vector by a double-precision complex floating-point constant and add the result to a double-precision complex floating-point vector. The Js implementation for these routines is available, since the operation depends on `dcabs1` and `scabs1` the C/Fortran implementation remains due to the ongoing tooling work.
+The above two routines scale a double/single-precision complex floating-point vector by a double-precision complex floating-point constant and add the result to a double-precision complex floating-point vector. The Js implementation for these routines is available, since the operation depends on `dcabs1` and `scabs1` the C/Fortran implementation remains due to the ongoing tooling work.
 The reference lapack implementation:
 ```Fortran
 zaxpy( N, za, zx, strideZX, zy, strideZY )
@@ -281,7 +281,7 @@ The above two routines apply a plane rotation. Similar to `scasum` it does not h
 - [!2270: feat: add blas/base/scnrm2](https://github.com/stdlib-js/stdlib/commit/c49ba291cbed0449d7a7e21a32d3d0e9498f74ec)
 - [!2271: feat: add blas/base/dznrm2](https://github.com/stdlib-js/stdlib/commit/08eaa1b176d0e510b0af53d7b7a02d5c63090e1f)
 
-The above two routines compute the L2-norm of a complex double-precision floating-point vector. Thus, the result here is either a real double or a single-precision value. The structure is similar to `scasum` and hence the ndarray implementation contains an additional offset parameter, and is implemented entirely following its independence from any other `blas/base` routines. 
+The above two routines compute the L2-norm of a complex double/single-precision floating-point vector. Thus, the result here is either a real double or a single-precision value. The structure is similar to `scasum` and hence the ndarray implementation contains an additional offset parameter, and is implemented entirely following its independence from any other `blas/base` routines. 
 
 - [!2517: refactor: reduce code duplication in blas/base level 1 routines](https://github.com/stdlib-js/stdlib/commit/271f5d5d3e530225bd82f34efebf5df9a944fdde)
 - [!2480: refactor: update implementation to reduce code duplication](https://github.com/stdlib-js/stdlib/commit/1654659445a6dee281706379770c9cb0498c36c7)
@@ -339,8 +339,14 @@ This is a crucial PR, I started working on this before GSOC and then completed t
 - [!2253: feat: add blas/base/zscal](https://github.com/stdlib-js/stdlib/commit/76e73a51987ac45b78b3f5011806c57ca33c1951)
 - [!2104: feat: add blas/base/cscal](https://github.com/stdlib-js/stdlib/commit/b40f5c33aaf2113c73f8f0811c8d1cdc9fbfde53)
 
+The above two routines scale a double/single-precision complex floating-point vector by a single-precision complex floating-point constant. Here the output is the complex input array passed i.e. `zx` or `cx`. Since these are independent of the other `blas/base` routines the Js, C, and Fortran versions are implemented entirely.
+
 - [!2204: feat: add blas/base/dcabs1](https://github.com/stdlib-js/stdlib/commit/a4748fb7a658f89c268388389355ed87b5a06f84)
 - [12204: feat: add blas/base/scabs1](https://github.com/stdlib-js/stdlib/commit/70864faabdacdb25caa2a7ee75bd0fcc7ba478c9)
+
+The above two routines compute the sum of the absolute values of the real and imaginary components of a single-precision complex floating-point number. These are standalone packages and are thus implemented entirely with their Js, C, and Fortran implementations and have their usage in other packages such as `dzasum`, `caxpy`, `zaxpy` and other complex routines as well.
+
+The list above consists of PRs that are merged after the commencement of the GSOC period. There are a few routines which I worked and were merged before this period such as that for `srot`, `drot`, etc.
 
 Open PRs:
 
@@ -352,6 +358,8 @@ Open PRs:
 - [!2274: add blas/base/lsame.f](https://github.com/stdlib-js/stdlib/pull/2274)
 - [!2264: add C/Fortran implementation for blas/base/drotg](https://github.com/stdlib-js/stdlib/pull/2264)
 - [!2171: add blas/base/igamax](https://github.com/stdlib-js/stdlib/pull/2171)
+
+The above list consists of the PRs that I am working on, those that require review, or those that need changes.
 
 ### Current state
 
