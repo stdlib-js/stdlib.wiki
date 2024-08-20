@@ -1,6 +1,6 @@
 ## About me
 
-I am Jaysukh Makvana from Gujarat, India. I am a final year Bachelor of Technology student in the department of Computer Science and Technology at Indian Institute of Technology, Jodhpur. 
+I am Jaysukh Makvana from Surat, Gujarat, India. I am a final year Bachelor of Technology student in the department of Computer Science and Technology at Indian Institute of Technology, Jodhpur.
 
 ## Project overview
 
@@ -17,11 +17,35 @@ Referring the implementation of Complex64 and Complex128 arrays, I proposed addi
 
 ### Completed work
 
-TODO: include a list of links to all relevant PRs along with a short description for each. For small bug fix PRs, you can group them together and describe them as, e.g., "various maintenance work".
+- [#2292](https://github.com/stdlib-js/stdlib/pull/2292), [#2363](https://github.com/stdlib-js/stdlib/pull/2363), [#2376](https://github.com/stdlib-js/stdlib/pull/2376), [#2384](https://github.com/stdlib-js/stdlib/pull/2384), [#2385](https://github.com/stdlib-js/stdlib/pull/2385), [#2390](https://github.com/stdlib-js/stdlib/pull/2390), [#2413](https://github.com/stdlib-js/stdlib/pull/2413), [#2421](https://github.com/stdlib-js/stdlib/pull/2421), [#2432](https://github.com/stdlib-js/stdlib/pull/2432), [#2441](https://github.com/stdlib-js/stdlib/pull/2441), [#2472](https://github.com/stdlib-js/stdlib/pull/2472), [#2509](https://github.com/stdlib-js/stdlib/pull/2509), [#2557](https://github.com/stdlib-js/stdlib/pull/2557), [#2590](https://github.com/stdlib-js/stdlib/pull/2590), [#2607](https://github.com/stdlib-js/stdlib/pull/2607), [#2611](https://github.com/stdlib-js/stdlib/pull/2611) : These PRs added the implementation, documentation, tests and benchmarks of the all the prototypes that any typed array have to the BooleanArray.
+
+- These PRs added the assertion which is used for the BooleanArray for various purposes.
+
+  [#2299](https://github.com/stdlib-js/stdlib/pull/2299): `@stdlib/assert/is-booleanarray`
+
+  [#2401](https://github.com/stdlib-js/stdlib/pull/2401): `@stdlib/assert/is-same-booleanarray`
+
+- [#2306](https://github.com/stdlib-js/stdlib/pull/2306), [#2307](https://github.com/stdlib-js/stdlib/pull/2307), [#2308](https://github.com/stdlib-js/stdlib/pull/2308), [#2309](https://github.com/stdlib-js/stdlib/pull/2309), [#2310](https://github.com/stdlib-js/stdlib/pull/2310), [#2353](https://github.com/stdlib-js/stdlib/pull/2353), [#2354](https://github.com/stdlib-js/stdlib/pull/2354), [#2362](https://github.com/stdlib-js/stdlib/pull/2362), [#2369](https://github.com/stdlib-js/stdlib/pull/2369), [#2391](https://github.com/stdlib-js/stdlib/pull/2391), [#2392](https://github.com/stdlib-js/stdlib/pull/2392), [#2404](https://github.com/stdlib-js/stdlib/pull/2404), [#2419](https://github.com/stdlib-js/stdlib/pull/2419), [#2420](https://github.com/stdlib-js/stdlib/pull/2420), [#2422](https://github.com/stdlib-js/stdlib/pull/2422), [#2423](https://github.com/stdlib-js/stdlib/pull/2423), [#2424](https://github.com/stdlib-js/stdlib/pull/2424), [#2446](https://github.com/stdlib-js/stdlib/pull/2446), [#2447](https://github.com/stdlib-js/stdlib/pull/2447), [#2450](https://github.com/stdlib-js/stdlib/pull/2450), [#2452](https://github.com/stdlib-js/stdlib/pull/2452), [#2453](https://github.com/stdlib-js/stdlib/pull/2453), [#2459](https://github.com/stdlib-js/stdlib/pull/2459), [#2460](https://github.com/stdlib-js/stdlib/pull/2460), [#2461](https://github.com/stdlib-js/stdlib/pull/2461), [#2462](https://github.com/stdlib-js/stdlib/pull/2462), [#2470](https://github.com/stdlib-js/stdlib/pull/2470), [#2471](https://github.com/stdlib-js/stdlib/pull/2471), [#2473](https://github.com/stdlib-js/stdlib/pull/2473), [#2474](https://github.com/stdlib-js/stdlib/pull/2474), [#2486](https://github.com/stdlib-js/stdlib/pull/2486), [#2487](https://github.com/stdlib-js/stdlib/pull/2487), [#2488](https://github.com/stdlib-js/stdlib/pull/2488), [#2494](https://github.com/stdlib-js/stdlib/pull/2494), [#2556](https://github.com/stdlib-js/stdlib/pull/2556) : These PRs refactored the various pacages of array namespace and added boolean datatype support to them.
+
+- [#2357](https://github.com/stdlib-js/stdlib/pull/2357) : This PR added the `@stdlib/array/base/assert/is-booleanarray` package which is used to quick test whether a value is a BooleanArray.
+
+- [#2508](https://github.com/stdlib-js/stdlib/pull/2508), [#2513](https://github.com/stdlib-js/stdlib/pull/2513), [#2519](https://github.com/stdlib-js/stdlib/pull/2519), [#2520](https://github.com/stdlib-js/stdlib/pull/2520), [#2521](https://github.com/stdlib-js/stdlib/pull/2521), [#2522](https://github.com/stdlib-js/stdlib/pull/2522), [#2523](https://github.com/stdlib-js/stdlib/pull/2523), [#2524](https://github.com/stdlib-js/stdlib/pull/2524), [#2525](https://github.com/stdlib-js/stdlib/pull/2525), [#2526](https://github.com/stdlib-js/stdlib/pull/2526), : These PRs refactored the pacages of strided namespace and added boolean datatype support to them.
+
+- [#2297](https://github.com/stdlib-js/stdlib/pull/2297) : This PR added the `@stdlib/strided/base/reinterpret-boolean` package which is used to reinterpret BooleanArray as Uint8Array.
+
+- [#2505](https://github.com/stdlib-js/stdlib/pull/2505), [#2507](https://github.com/stdlib-js/stdlib/pull/2507), [#2550](https://github.com/stdlib-js/stdlib/pull/2550), [#2551](https://github.com/stdlib-js/stdlib/pull/2551), [#2552](https://github.com/stdlib-js/stdlib/pull/2552), [#2553](https://github.com/stdlib-js/stdlib/pull/2553), [#2554](https://github.com/stdlib-js/stdlib/pull/2554), [#2555](https://github.com/stdlib-js/stdlib/pull/2555), [#2571](https://github.com/stdlib-js/stdlib/pull/2571), [#2572](https://github.com/stdlib-js/stdlib/pull/2572), [#2574](https://github.com/stdlib-js/stdlib/pull/2574), [#2586](https://github.com/stdlib-js/stdlib/pull/2586), [#2587](https://github.com/stdlib-js/stdlib/pull/2587), [#2588](https://github.com/stdlib-js/stdlib/pull/2588), [#2589](https://github.com/stdlib-js/stdlib/pull/2589), [#2598](https://github.com/stdlib-js/stdlib/pull/2598) : These PRs refactored the various pacages of ndarray namespace and added boolean datatype support to them.
+
+- These PRs added the some packages for ndarray namespace.
+
+  [#2575](https://github.com/stdlib-js/stdlib/pull/2575): `@stdlib/ndarray/base/assert/is-boolean-data-type`
+
+  [#2604](https://github.com/stdlib-js/stdlib/pull/2604): `@stdlib/ndarray/base/mskfilter`
+
+- [#2281](https://github.com/stdlib-js/stdlib/pull/2281), [#2282](https://github.com/stdlib-js/stdlib/pull/2282), [#2283](https://github.com/stdlib-js/stdlib/pull/2283), [#2431](https://github.com/stdlib-js/stdlib/pull/2431), [#2489](https://github.com/stdlib-js/stdlib/pull/2489) : These PRs includes the various maintainence work like fix the documentation or examples for various packages.
 
 ### Current state
 
-TODO: add a summary of the current state of the project.
+Curretly, project having support of BooleanAray across the entire array, strided and ndarray namespaces.
 
 ### What remains
 
@@ -33,4 +57,4 @@ TODO: add a summary of any unexpected challenges that you faced, along with any 
 
 ## Conclusion
 
-TODO: add a report summary and include any acknowledgments (e.g., shout outs to contributors/maintainers who helped out along the way, etc).
+This summer has been an incredible learning experience. Through this program, I have gained valuable insights into various aspects of feature development within a codebase. I've learned how to write and implement tests to ensure code correctness, add benchmarks to assess performance efficiency, and, most importantly, write clean and readable code. I am deeply grateful to [Athan Reines](https://github.com/kgryte) and [Philipp Burckhardt](https://github.com/Planeshifter) for providing me with this opportunity. I would also like to extend my heartfelt thanks to my mentors, [Athan Reines](https://github.com/kgryte) and [Pranav Goswami](https://github.com/Pranavchiku), for reviewing my work, providing valuable feedback and being readliy available for the discussions.
