@@ -21,11 +21,59 @@ napi_value stdlib_math_base_napi_ll_d( napi_env env, napi_callback_info info, do
 ```
 - Replacing certain functions used in reference implementations with their stdlib equivalents. For instance, replacing [`scalbn`](https://svnweb.freebsd.org/base/release/12.2.0/lib/msun/src/s_scalbn.c?revision=367086&view=markup) in [`FreeBSD` implementation for `rempio2`](https://svnweb.freebsd.org/base/release/12.2.0/lib/msun/src/e_rem_pio2.c?revision=367086&view=markup) by [`ldexp`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/math/base/special/ldexp), which is the appropriate stdlib equivalent.<br>
 
-...
+and a few more tweaks to follow the conventions used in stdlib.
+
+In order to develop single-precision implementations, certain conventions and methods were followed, some of which include:
+- Choosing an appropriate reference implementation.
+- Modifying tests to suit single-precision calculations, along with changing the range of the test fixtures.<br> For example,
+In [`math/base/special/ln`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/math/base/special/ln), for testing subnormal inputs, we use the range as:
+```julia
+x = range( 1.0e-309, stop = 1.0e-312, length = 500 );
+```
+But, in [`math/base/special/lnf`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/math/base/special/lnf), we use a smaller range, as it is only for single-precision values.
+```julia
+x = range( 1.0e-39, stop = 1.40129846e-45, length = 500 );
+```
+- Modifying the algorithm to align with single-precision arithmetic, whether it is casting expressions to `float32` after each arithmetic operation in `JavaScript` using [`float64ToFloat32`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/number/float64/base/to-float32), or using a suffix `f` for every decimal number in `C`.
+<br>For example,<br>
+
+Double-precision in `JavaScript`:
+```javascript
+var a = 2.5;
+var b = 1.5e3;
+
+var c = a + b;
+```
+Single-precision in `JavaScript`:
+```javascript
+var float64ToFloat32 = require( '@stdlib/number/float64/base/to-float32' );
+
+var a = 2.5;
+var b = 1.5e3;
+
+var c = float64ToFloat32( float64ToFloat32( a ) + float64ToFloat32( b ) );
+```
+
+Double-precision in `C`:
+```c
+double a = 2.5;
+double b = 1.5e3;
+
+double c = a + b;
+```
+Single-precision in `C`:
+```c
+float a = 2.5f;
+float b = 1.5e3f;
+
+float c = a + b;
+```
+
+Along with these, I also made updates in existing packages to make sure they are up to the mark.
 
 ## Project recap
 
-TODO: add a summary of what you did.
+TODO: add a summary of what you did
 
 ### Completed work
 
