@@ -45,11 +45,11 @@ Referring the implementation of Complex64 and Complex128 arrays, I proposed addi
 
 ### Current state
 
-Curretly, project having support of BooleanAray across the entire array, strided and ndarray namespaces.
+As a result of the work completed, the project now includes a `BooleanArray` with all the necessary prototypes that a typed array should have. The boolean datatype support has been integrated across all relevant packages within the array, strided, and ndarray namespaces. Additionally, the required assertion utilities for boolean data types and arrays have been implemented. Moreover, the ndarray now features `mskfilter` and `mskreject` APIs, which provide advanced functionality for fancy ndarray indexing.
 
 ### What remains
 
-TODO: add a summary of what remains left to do. If there is a tracking issue, include a link to that issue.
+For the remaining tasks, I need to implement the mskput API for ndarray and develop higher-level APIs for both mskfilter and mskreject. Additionally, I need to add the C-implementation for all three APIs. These enhancements will significantly contribute to the overall robustness and versatility of the project.
 
 ## Challenges and lessons learned
 
