@@ -8,7 +8,7 @@ In linear algebra, BLAS routines are predominantly employed to perform operation
 - Add JavaScript implementation.
 - Add C implementation.
 - Re-implementing BLAS subroutines using the existing [lapack-netlib](https://www.netlib.org/lapack/explore-html/dd/d52/group__iamax_ga68e936c3ea980ed3916cc159f969b440.html#ga68e936c3ea980ed3916cc159f969b440) Fortran implementation to free-form the current version of Fortran-95.
-• Write node.js bindings to allow calling BLAS routines in compiled C/ Fortran
+- Write node.js bindings to allow calling BLAS routines in compiled C/ Fortran
 from JavaScript.
 
 The approach I followed for the project was the same as mentioned in the proposal. Start with the Level 1 routines. In each level, the priority will be first real, followed by complex datatypes, and further inside real for real double precision, followed by real single precision, and similarly for complex double and single-precision. I proposed to complete a single routine in 2 PRs one for the Js implementation and the other for the C/Fortran implementation, but with practice and understanding, I did the entire implementation in a single PR thus reducing the reviewing time as well. 
