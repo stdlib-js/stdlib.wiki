@@ -87,9 +87,9 @@ TODO: include a list of links to all relevant PRs along with a short description
 
 Everything that I did till now can be categorized in four major categories:
 - [Adding C implementations for various base special mathematical functions.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-c-implementations-for-various-base-special-mathematical-functions)
-- [Adding single-precision variants of pre-existing functions.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-c-implementations-for-various-base-special-mathematical-functions)
-- [Adding new packages.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-c-implementations-for-various-base-special-mathematical-functions)
-- [Various other maintenance work.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-c-implementations-for-various-base-special-mathematical-functions)
+- [Adding single-precision variants of pre-existing functions.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-single-precision-variants-of-pre-existing-functions)
+- [Adding new packages.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-new-packages)
+- [Various other maintenance work.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#various-other-maintenance-work)
 
 Let us have an overview for each one of them:
 
