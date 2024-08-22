@@ -160,6 +160,22 @@ Let us have an overview for each one of them:
 - [feat: add C implementation for `math/base/special/exp2`](https://github.com/stdlib-js/stdlib/pull/2277)
 - [feat: add C implementation for `math/base/special/lcm`](https://github.com/stdlib-js/stdlib/pull/2276)
 - [feat: add C implementation for `math/base/special/fibonacci-index`](https://github.com/stdlib-js/stdlib/pull/2272)
+- [feat: add C implementation for `math/base/special/gamma-lanczos-sum-expg-scaled`](https://github.com/stdlib-js/stdlib/pull/1980)
+- [feat: add C implementation for `math/base/special/modf`](https://github.com/stdlib-js/stdlib/pull/1934)
+- [feat: add C implementation for `math/base/special/fast/pow-int`](https://github.com/stdlib-js/stdlib/pull/1919)
+- [feat: add C implementation for `math/base/special/fast/hypot`](https://github.com/stdlib-js/stdlib/pull/1910)
+- [feat: add C implementation for `math/base/special/fast/acosh`](https://github.com/stdlib-js/stdlib/pull/1897)
+- [feat: add C implementation for `math/base/special/fast/abs`](https://github.com/stdlib-js/stdlib/pull/1894)
+- [feat: add C implementation for `math/base/special/boxcox1p`](https://github.com/stdlib-js/stdlib/pull/1883)
+- [feat: add C implementation for `math/base/special/asecd`](https://github.com/stdlib-js/stdlib/pull/1880)
+- [feat: add C implementation for `math/base/special/acotd`](https://github.com/stdlib-js/stdlib/pull/1879)
+- [feat: add C implementation for `math/base/special/acosd`](https://github.com/stdlib-js/stdlib/pull/1871)
+- [feat: add C implementation for `math/base/special/boxcox`](https://github.com/stdlib-js/stdlib/pull/1870)
+- [feat: add C implementation for `math/base/special/bernoulli`](https://github.com/stdlib-js/stdlib/pull/1860)
+- [feat: add C implementation for `math/base/special/gammasgn`](https://github.com/stdlib-js/stdlib/pull/1841)
+- [feat: add C implementation for `math/base/special/gamma-lanczos-sum`](https://github.com/stdlib-js/stdlib/pull/1834)
+- [feat: add C implementation for `math/base/special/csch`](https://github.com/stdlib-js/stdlib/pull/1819)
+- 
 
 #### Adding single-precision variants of pre-existing functions:
 
@@ -176,6 +192,7 @@ Let us have an overview for each one of them:
 - [feat: add `math/base/special/acscf`](https://github.com/stdlib-js/stdlib/pull/2111)
 - [feat: add `math/base/special/acosf`](https://github.com/stdlib-js/stdlib/pull/2083)
 - [feat: add `math/base/special/atanf`](https://github.com/stdlib-js/stdlib/pull/2054)
+- [feat: add `math/base/special/asinf`](https://github.com/stdlib-js/stdlib/pull/2030)
 
 #### Adding new packages:
 
@@ -190,7 +207,9 @@ Let us have an overview for each one of them:
 - [feat: add `constants/float32/phi`](https://github.com/stdlib-js/stdlib/pull/2249)
 - [feat: add `math/base/special/kernel-log1p`](https://github.com/stdlib-js/stdlib/pull/2144)
 - [feat: add `constants/float32/two-pi`](https://github.com/stdlib-js/stdlib/pull/2126)
-
+- [feat: add `constants/float32/fourth-pi`](https://github.com/stdlib-js/stdlib/pull/2046)
+- [feat: add `constants/float32/pi`](https://github.com/stdlib-js/stdlib/pull/2042)
+- [feat: add `constants/float32/half-pi`](https://github.com/stdlib-js/stdlib/pull/1953)
 
 #### Various other maintenance work:
 
@@ -253,6 +272,11 @@ Let us have an overview for each one of them:
 - [refactor: decrease tolerance and clean-up `math/base/special/asind`](https://github.com/stdlib-js/stdlib/pull/2138)
 - [refactor: generated fixtures using `asec`, updated `package.json`](https://github.com/stdlib-js/stdlib/pull/2123)
 - [fix: correctly handle signed zeroes in `math/base/special/atanf`](https://github.com/stdlib-js/stdlib/pull/2115)
+- [fix: corrected include directory name for `constants/float32/half-pi`](https://github.com/stdlib-js/stdlib/pull/1976)
+- [refactor: add support for ratios evaluating as `infinity` in `math/base/tools/evalrational-compile-c`](https://github.com/stdlib-js/stdlib/pull/1970)
+- [refactor: update `blas/ext/base/sapxsum` to follow current project conventions](https://github.com/stdlib-js/stdlib/pull/1850)
+- [fix: remove invalid examples in `native.js` for `stdlib/math/base/special/fibonacci`](https://github.com/stdlib-js/stdlib/pull/1814)
+
 
 ### Current state
 
