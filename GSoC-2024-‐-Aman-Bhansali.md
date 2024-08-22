@@ -104,10 +104,10 @@ The same follows for the other Level 2 routines as mentioned above the operation
 
 There exist sets such as:
 
-`SGEMV` - where A is an MXN matrix.
-`SSYMV` - where A is an NXN matrix.
-`STPMV` - where A is an NXN matrix supplied as a packed form
-`STBMV` - where A is an NXN band matrix
+-   `SGEMV` - where A is an MXN matrix.
+-   `SSYMV` - where A is an NXN matrix.
+-   `STPMV` - where A is an NXN matrix supplied as a packed form
+-   `STBMV` - where A is an NXN band matrix
 
 After getting a few of the real single and double-precision routines over the finish line, I moved on to implementing a Level 3 routine: matrix-matrix multiplication ([`sgemm`](https://www.netlib.org/lapack/explore-html/dd/d09/group__gemm_ga8cad871c590600454d22564eff4fed6b.html#ga8cad871c590600454d22564eff4fed6b)). This proved to be one of the most complex and challenging packages I worked on.
 
