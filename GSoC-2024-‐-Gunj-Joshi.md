@@ -141,12 +141,41 @@ Let us have an overview for each one of them:
 - [feat: add C implementation for `math/base/special/tand`](https://github.com/stdlib-js/stdlib/pull/2411)
 - [feat: add C implementation for `math/base/special/havercos`](https://github.com/stdlib-js/stdlib/pull/2410)
 - [feat: add C implementation for `math/base/special/haversin`](https://github.com/stdlib-js/stdlib/pull/2408)
+- [feat: add C implementation for `math/base/special/secd`](https://github.com/stdlib-js/stdlib/pull/2406)
+- [feat: add C implementation for `math/base/special/versin`](https://github.com/stdlib-js/stdlib/pull/2398)
+- [feat: add C implementation for `math/base/special/vercos`](https://github.com/stdlib-js/stdlib/pull/2397)
+- [feat: add C implementation for `math/base/special/cosd`](https://github.com/stdlib-js/stdlib/pull/2393)
+- [feat: add C implementation for `math/base/special/hacovercos`](https://github.com/stdlib-js/stdlib/pull/2388)
+- [feat: add C implementation for `math/base/special/hacoversin`](https://github.com/stdlib-js/stdlib/pull/2387)
+- [feat: add C implementation for `math/base/special/cscd`](https://github.com/stdlib-js/stdlib/pull/2378)
+- [feat: add C implementation for `math/base/special/covercos`](https://github.com/stdlib-js/stdlib/pull/2377)
+- [feat: add C implementation for `math/base/special/cot`](https://github.com/stdlib-js/stdlib/pull/2374)
+- [feat: add C implementation for `math/base/special/tan`](feat: add C implementation for math/base/special/tan)
+- [feat: add C implementation for `math/base/special/csc`](feat: add C implementation for math/base/special/csc)
+- [feat: add C implementation for `math/base/special/coversin`](https://github.com/stdlib-js/stdlib/pull/2361)
+- [feat: add C implementation for `math/base/special/cos`](https://github.com/stdlib-js/stdlib/pull/2352)
+- [feat: add C implementation for `math/base/special/sin`](https://github.com/stdlib-js/stdlib/pull/2349)
+- [feat: add C implementation for `math/base/special/spence`](https://github.com/stdlib-js/stdlib/pull/2298)
+- [feat: add C implementation for `math/base/special/rempio2`](https://github.com/stdlib-js/stdlib/pull/2279)
+- [feat: add C implementation for `math/base/special/exp2`](https://github.com/stdlib-js/stdlib/pull/2277)
+- [feat: add C implementation for `math/base/special/lcm`](https://github.com/stdlib-js/stdlib/pull/2276)
+- [feat: add C implementation for `math/base/special/fibonacci-index`](https://github.com/stdlib-js/stdlib/pull/2272)
 
 #### Adding single-precision variants of pre-existing functions:
 
 - [feat: add `math/base/assert/is-integerf`](https://github.com/stdlib-js/stdlib/pull/2762)
 - [feat: add `math/base/special/roundf`](https://github.com/stdlib-js/stdlib/pull/2725)
--
+- [feat: add `math/base/special/lnf`](https://github.com/stdlib-js/stdlib/pull/2315)
+- [feat: add `math/base/special/asecdf`](https://github.com/stdlib-js/stdlib/pull/2199)
+- [feat: add `math/base/special/rcbrtf`](https://github.com/stdlib-js/stdlib/pull/2185)
+- [feat: add `math/base/special/acscdf`](https://github.com/stdlib-js/stdlib/pull/2148)
+- [feat: add `math/base/special/asindf`](https://github.com/stdlib-js/stdlib/pull/2132)
+- [feat: add `math/base/special/rad2degf`](https://github.com/stdlib-js/stdlib/pull/2127)
+- [feat: add `math/base/special/asecf`](https://github.com/stdlib-js/stdlib/pull/2120)
+- [feat: add `math/base/special/acotf`](https://github.com/stdlib-js/stdlib/pull/2117)
+- [feat: add `math/base/special/acscf`](https://github.com/stdlib-js/stdlib/pull/2111)
+- [feat: add `math/base/special/acosf`](https://github.com/stdlib-js/stdlib/pull/2083)
+- [feat: add `math/base/special/atanf`](https://github.com/stdlib-js/stdlib/pull/2054)
 
 #### Adding new packages:
 
@@ -158,7 +187,10 @@ Let us have an overview for each one of them:
 - [feat: add `constants/float64/max-safe-nth-factorial`](https://github.com/stdlib-js/stdlib/pull/2633)
 - [feat: add `math/base/special/fmod`](https://github.com/stdlib-js/stdlib/pull/2562)
 - [feat: add a function for `dii_d` in `math/base/napi/ternary`](https://github.com/stdlib-js/stdlib/pull/2546)
-- 
+- [feat: add `constants/float32/phi`](https://github.com/stdlib-js/stdlib/pull/2249)
+- [feat: add `math/base/special/kernel-log1p`](https://github.com/stdlib-js/stdlib/pull/2144)
+- [feat: add `constants/float32/two-pi`](https://github.com/stdlib-js/stdlib/pull/2126)
+
 
 #### Various other maintenance work:
 
@@ -205,8 +237,22 @@ Let us have an overview for each one of them:
 - [test: add missing tests for `math/base/special/cosd`](https://github.com/stdlib-js/stdlib/pull/2418)
 - [test: add missing tests for `math/base/special/tand`](https://github.com/stdlib-js/stdlib/pull/2417)
 - [docs: use correct function name in example in `math/base/special/hacoversin`](https://github.com/stdlib-js/stdlib/pull/2409)
-- 
-
+- [docs: use descriptive variable names for `math/base/special/sin`](https://github.com/stdlib-js/stdlib/pull/2373)
+- [docs: use significand mask in `math/base/special/rempio2`](https://github.com/stdlib-js/stdlib/pull/2366)
+- [docs: remove long comment from `math/base/special/coversin`](https://github.com/stdlib-js/stdlib/pull/2364)
+- [refactor: reduce tolerance, correct castings for `math/base/special/lnf`](https://github.com/stdlib-js/stdlib/pull/2356)
+- [refactor: use constant packages, remove `stdint`](https://github.com/stdlib-js/stdlib/pull/2355)
+- [docs: style corrections for `math/base/special/lcm`](https://github.com/stdlib-js/stdlib/pull/2296)
+- [refactor: use signed integers for `math/base/special/log2`, as per `FreeBSD`](https://github.com/stdlib-js/stdlib/pull/2295)
+- [refactor: use signed integers for `math/base/special/log10`, as per `FreeBSD`](https://github.com/stdlib-js/stdlib/pull/2294)
+- [refactor: update `math/base/special/log10` to follow `FreeBSD` version `12.2.0`](https://github.com/stdlib-js/stdlib/pull/2215)
+- [refactor: update `math/base/special/rcbrt`](https://github.com/stdlib-js/stdlib/pull/2189)
+- [docs: fix example return value in `math/base/special/rcbrt`](https://github.com/stdlib-js/stdlib/pull/2186)
+- [refactor: update `math/base/special/log10` to `freeBSD` version `12.2.0`](https://github.com/stdlib-js/stdlib/pull/2176)
+- [refactor: update `math/base/special/log2` to follow `FreeBSD` version `12.2.0`](https://github.com/stdlib-js/stdlib/pull/2172)
+- [refactor: decrease tolerance and clean-up `math/base/special/asind`](https://github.com/stdlib-js/stdlib/pull/2138)
+- [refactor: generated fixtures using `asec`, updated `package.json`](https://github.com/stdlib-js/stdlib/pull/2123)
+- [fix: correctly handle signed zeroes in `math/base/special/atanf`](https://github.com/stdlib-js/stdlib/pull/2115)
 
 ### Current state
 
