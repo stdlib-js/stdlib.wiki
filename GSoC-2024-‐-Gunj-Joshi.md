@@ -9,7 +9,7 @@ The goals of my project included adding `C` implementations for various base spe
 - [Cephes](https://svnweb.freebsd.org/base/release/)
 - [Boost](https://github.com/boostorg/math/tree/develop/include/boost/math/special_functions) and a few others.
 
-The approach for developing a certain C implementation from the reference implementation to its stdlib equivalent included quite a few things, out of which some are as follows:
+The approach for developing a certain `C` implementation from the reference implementation to its stdlib equivalent included quite a few things, out of which some are as follows:
 - Using a relevant [`napi`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/@stdlib/math/base/napi/) function, in order to match the function signature.<br><br>For instance, [`binomcoef`](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/math/base/special/binomcoef), has the following signature:
 ```c
 double stdlib_base_binomcoef( const int64_t n, const int64_t k ) {
