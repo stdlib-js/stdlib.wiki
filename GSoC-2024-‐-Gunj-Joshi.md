@@ -176,6 +176,7 @@ Let us have an overview for each one of them:
 - [feat: add C implementation for `math/base/special/negafibonacci`](https://github.com/stdlib-js/stdlib/pull/1813)
 - [feat: add C implementation for `math/base/assert/is-nonnegative-integer`](https://github.com/stdlib-js/stdlib/pull/1746)
 - [feat: add C implementation for `math/base/special/ellipe`](https://github.com/stdlib-js/stdlib/pull/1452)
+- [feat: add C implementation for `math/base/special/riemann-zeta`](https://github.com/stdlib-js/stdlib/pull/2737)
 
 #### Adding single-precision variants of pre-existing functions:
 
@@ -193,6 +194,12 @@ Let us have an overview for each one of them:
 - [feat: add `math/base/special/acosf`](https://github.com/stdlib-js/stdlib/pull/2083)
 - [feat: add `math/base/special/atanf`](https://github.com/stdlib-js/stdlib/pull/2054)
 - [feat: add `math/base/special/asinf`](https://github.com/stdlib-js/stdlib/pull/2030)
+- [feat: add `math/base/special/minf`](https://github.com/stdlib-js/stdlib/pull/2820)
+- [feat: add `math/base/special/maxf`](https://github.com/stdlib-js/stdlib/pull/2816)
+- [feat: add `math/base/special/xlogyf`](https://github.com/stdlib-js/stdlib/pull/2813)
+- [feat: add `math/base/special/logf`](https://github.com/stdlib-js/stdlib/pull/2809)
+- [feat: add `math/base/special/ldexpf`](https://github.com/stdlib-js/stdlib/pull/2805)
+- [feat: add `math/base/special/acotdf`](https://github.com/stdlib-js/stdlib/pull/2799)
 
 #### Adding new packages:
 
@@ -212,6 +219,7 @@ Let us have an overview for each one of them:
 - [feat: add `constants/float32/half-pi`](https://github.com/stdlib-js/stdlib/pull/1953)
 - [feat: add `assert/is-well-formed-string`](https://github.com/stdlib-js/stdlib/pull/1388)
 - [feat: add `assert/is-negative-finite`](https://github.com/stdlib-js/stdlib/pull/1356)
+- [feat: add `constants/float32/max-safe-nth-factorial`](https://github.com/stdlib-js/stdlib/pull/2821)
 
 #### Various other maintenance work:
 
@@ -279,6 +287,9 @@ Let us have an overview for each one of them:
 - [refactor: update `blas/ext/base/sapxsum` to follow current project conventions](https://github.com/stdlib-js/stdlib/pull/1850)
 - [fix: remove invalid examples in `native.js` for `stdlib/math/base/special/fibonacci`](https://github.com/stdlib-js/stdlib/pull/1814)
 - [chore: added message for successful initialization](https://github.com/stdlib-js/stdlib/pull/1401)
+- [refactor: use `stdlib_base_fmod` instead of built-in in `math/base/special/gcd`](https://github.com/stdlib-js/stdlib/pull/2815)
+- [refactor: use stdlib `fmod` and `DDD_D` `napi` function in `math/base/special/wrap`](https://github.com/stdlib-js/stdlib/pull/2814)
+- [refactor: use stdlib equivalent instead of built-in, fix indentation in `math/base/special/ldexp`](https://github.com/stdlib-js/stdlib/pull/2781)
 
 ### Current state
 
