@@ -86,10 +86,10 @@ In order to develop the `C` implementations or to add single-precision packages,
 TODO: include a list of links to all relevant PRs along with a short description for each. For small bug fix PRs, you can group them together and describe them as, e.g., "various maintenance work".
 
 Everything that I did till now can be categorized in four major categories:
-- Adding C implementations for various base special mathematical functions.
-- Adding single-precision variants of pre-existing functions.
-- Adding new packages
-- Various other maintenance work
+- [Adding C implementations for various base special mathematical functions.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-c-implementations-for-various-base-special-mathematical-functions)
+- [Adding single-precision variants of pre-existing functions.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-c-implementations-for-various-base-special-mathematical-functions)
+- [Adding new packages.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-c-implementations-for-various-base-special-mathematical-functions)
+- [Various other maintenance work.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-c-implementations-for-various-base-special-mathematical-functions)
 
 Let us have an overview for each one of them:
 
@@ -178,7 +178,6 @@ Let us have an overview for each one of them:
 - [feat: add C implementation for `math/base/special/negafibonacci`](https://github.com/stdlib-js/stdlib/pull/1813)
 - [feat: add C implementation for `math/base/assert/is-nonnegative-integer`](https://github.com/stdlib-js/stdlib/pull/1746)
 - [feat: add C implementation for `math/base/special/ellipe`](https://github.com/stdlib-js/stdlib/pull/1452)
-- 
 
 #### Adding single-precision variants of pre-existing functions:
 
@@ -282,7 +281,6 @@ Let us have an overview for each one of them:
 - [refactor: update `blas/ext/base/sapxsum` to follow current project conventions](https://github.com/stdlib-js/stdlib/pull/1850)
 - [fix: remove invalid examples in `native.js` for `stdlib/math/base/special/fibonacci`](https://github.com/stdlib-js/stdlib/pull/1814)
 - [chore: added message for successful initialization](https://github.com/stdlib-js/stdlib/pull/1401)
-
 
 ### Current state
 
