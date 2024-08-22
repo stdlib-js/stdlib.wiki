@@ -105,7 +105,42 @@ Let us have an overview for each one of them:
 - [feat: add C implementation for `math/base/special/binomcoef`](https://github.com/stdlib-js/stdlib/pull/2729)
 - [feat: add C implementation for `math/base/special/sinc`](https://github.com/stdlib-js/stdlib/pull/2705)
 - [feat: add C implementation for `math/base/special/fresnel`](https://github.com/stdlib-js/stdlib/pull/2689)
-- 
+- [feat: add C implementation for `math/base/special/sincospi`](https://github.com/stdlib-js/stdlib/pull/2687)
+- [feat: add C implementation for `math/base/special/fresnelc`](https://github.com/stdlib-js/stdlib/pull/2680)
+- [feat: add C implementation for `math/base/special/besselj1`](https://github.com/stdlib-js/stdlib/pull/2679)
+- [feat: add C implementation for `math/base/special/fresnels`](https://github.com/stdlib-js/stdlib/pull/2675)
+- [feat!: add C implementation for `math/base/special/truncsd`](https://github.com/stdlib-js/stdlib/pull/2666)
+- [feat: add C implementation for `math/base/special/truncb`](https://github.com/stdlib-js/stdlib/pull/2665)
+- [feat: add C implementation for `math/base/special/gamma-delta-ratio`](https://github.com/stdlib-js/stdlib/pull/2662)
+- [feat: add C implementation for `math/base/special/powm1`](https://github.com/stdlib-js/stdlib/pull/2660)
+- [feat: add C implementation for `math/base/special/binet`](https://github.com/stdlib-js/stdlib/pull/2653)
+- [feat: add C implementation for `math/base/special/cosm1`](https://github.com/stdlib-js/stdlib/pull/2651)
+- [feat: add C implementation for `math/base/special/sincos`](https://github.com/stdlib-js/stdlib/pull/2646)
+- [feat: add C implementation for `math/base/special/gammaln`](https://github.com/stdlib-js/stdlib/pull/2636)
+- [feat!: add C implementation for `math/base/special/ceilsd`](https://github.com/stdlib-js/stdlib/pull/2631)
+- [feat: add C implementation for `math/base/special/ceilb`](https://github.com/stdlib-js/stdlib/pull/2627)
+- [feat: add C implementation for `math/base/special/ceil10`](https://github.com/stdlib-js/stdlib/pull/2626)
+- [feat: add C implementation for `math/base/special/floorb`](https://github.com/stdlib-js/stdlib/pull/2620)
+- [feat: add C implementation for `math/base/special/floor10`](https://github.com/stdlib-js/stdlib/pull/2619)
+- [feat: add C implementation for `math/base/special/factorial`](https://github.com/stdlib-js/stdlib/pull/2618)
+- [feat: add C implementation for `math/base/special/cospi`](https://github.com/stdlib-js/stdlib/pull/2612)
+- [feat: add C implementation for `math/base/special/sinpi`](https://github.com/stdlib-js/stdlib/pull/2610)
+- [feat: add C implementation for `math/base/special/floorsd`](https://github.com/stdlib-js/stdlib/pull/2603)
+- [feat: add C implementation for `math/base/special/ceil2`](https://github.com/stdlib-js/stdlib/pull/2602)
+- [feat: add C implementation for `math/base/special/truncn`](https://github.com/stdlib-js/stdlib/pull/2569)
+- [feat: add C implementation for `math/base/special/roundb`](https://github.com/stdlib-js/stdlib/pull/2544)
+- [feat: add C implementation for `math/base/special/round10`](https://github.com/stdlib-js/stdlib/pull/2538)
+- [feat: add C implementation for `math/base/special/round2`](https://github.com/stdlib-js/stdlib/pull/2537)
+- [feat: add C implementation for `math/base/special/digamma`](https://github.com/stdlib-js/stdlib/pull/2533)
+- [feat: add C implementation for `math/base/special/beta`](https://github.com/stdlib-js/stdlib/pull/2512)
+- [feat: add C implementation for `math/base/special/gamma`](https://github.com/stdlib-js/stdlib/pull/2504)
+- [feat: add C implementation for `math/base/special/floor2`](https://github.com/stdlib-js/stdlib/pull/2503)
+- [feat: add C implementation for `math/base/special/trunc10`](https://github.com/stdlib-js/stdlib/pull/2451)
+- [feat: add C implementation for `math/base/special/cotd`](https://github.com/stdlib-js/stdlib/pull/2443)
+- [feat: add C implementation for `math/base/special/trunc2`](https://github.com/stdlib-js/stdlib/pull/2436)
+- [feat: add C implementation for `math/base/special/tand`](https://github.com/stdlib-js/stdlib/pull/2411)
+- [feat: add C implementation for `math/base/special/havercos`](https://github.com/stdlib-js/stdlib/pull/2410)
+- [feat: add C implementation for `math/base/special/haversin`](https://github.com/stdlib-js/stdlib/pull/2408)
 
 #### Adding single-precision variants of pre-existing functions:
 
@@ -120,7 +155,10 @@ Let us have an overview for each one of them:
 - [feat: add `constants/float32/max-base2-exponent-subnormal`](https://github.com/stdlib-js/stdlib/pull/2749)
 - [feat: add `constants/float32/max-base2-exponent`](https://github.com/stdlib-js/stdlib/pull/2748)
 - [feat: add `LL_D` in `math/base/napi/binary`](https://github.com/stdlib-js/stdlib/pull/2726)
--
+- [feat: add `constants/float64/max-safe-nth-factorial`](https://github.com/stdlib-js/stdlib/pull/2633)
+- [feat: add `math/base/special/fmod`](https://github.com/stdlib-js/stdlib/pull/2562)
+- [feat: add a function for `dii_d` in `math/base/napi/ternary`](https://github.com/stdlib-js/stdlib/pull/2546)
+- 
 
 #### Various other maintenance work:
 
@@ -146,7 +184,29 @@ Let us have an overview for each one of them:
 - [test: add missing tests, return `NaN` in `math/base/special/powm1`](https://github.com/stdlib-js/stdlib/pull/2701)
 - [style: correct spacing and return format in `math/base/special/fresnel`](https://github.com/stdlib-js/stdlib/pull/2700)
 - [docs: remove `stdint` include, return F`loat64Array` in `math/base/special/sincospi`](https://github.com/stdlib-js/stdlib/pull/2699)
+- [docs: remove unused include from example in `math/base/special/gamma/README.md`](https://github.com/stdlib-js/stdlib/pull/2677)
+- [refactor: use `max-safe-nth-factorial` package in `math/base/special/factorial`](https://github.com/stdlib-js/stdlib/pull/2676)
+- [docs: add `@private` tag in `math/base/special/sincos/lib/native.js`](https://github.com/stdlib-js/stdlib/pull/2672)
+- [docs: use correct comments for variables in `math/base/special/cosm1/test`](https://github.com/stdlib-js/stdlib/pull/2657)
+- [refactor: perform explicit cast](https://github.com/stdlib-js/stdlib/pull/2642)
+- [test: fix tests for native implementation in `math/base/special/ceilsd`](https://github.com/stdlib-js/stdlib/pull/2641)
+- [refactor: remove extra `if` block, use `b` instead of base in `math/base/special/floorsd`](https://github.com/stdlib-js/stdlib/pull/2632)
+- [fix: remove unused include in `math/base/special/factorial`](https://github.com/stdlib-js/stdlib/pull/2624)
+- [docs: use correct notes in `math/base/special/cospi` function descriptions](https://github.com/stdlib-js/stdlib/pull/2623)
+- [refactor: make base argument compulsory in `math/base/special/floorsd`](https://github.com/stdlib-js/stdlib/pull/2617)
+- [test: add tests for negative values in `math/base/special/fmod`](https://github.com/stdlib-js/stdlib/pull/2600)
+- [docs: use correct function name in `math/base/special/gamma-lanczos-sum-expg-scaled/README.md`](https://github.com/stdlib-js/stdlib/pull/2580)
+- [docs: use correct function name in `math/base/special/gamma-lanczos-sum/README.md`](https://github.com/stdlib-js/stdlib/pull/2579)
+- [docs: update `boost` version in `math/base/special/digamma`](https://github.com/stdlib-js/stdlib/pull/2577)
+- [refactor: use stdlib equivalent of `pow` in `math/base/special/roundn`](https://github.com/stdlib-js/stdlib/pull/2539)
+- [docs: add missing `@private` in `math/base/special/round/lib/native.js`](https://github.com/stdlib-js/stdlib/pull/2536)
+- [docs: use correct function name for `math/base/special/gamma_lanczos_sum`](https://github.com/stdlib-js/stdlib/pull/2506)
+- [test: add missing test for `math/base/special/cotd`](https://github.com/stdlib-js/stdlib/pull/2449)
+- [test: add missing tests for `math/base/special/cosd`](https://github.com/stdlib-js/stdlib/pull/2418)
+- [test: add missing tests for `math/base/special/tand`](https://github.com/stdlib-js/stdlib/pull/2417)
+- [docs: use correct function name in example in `math/base/special/hacoversin`](https://github.com/stdlib-js/stdlib/pull/2409)
 - 
+
 
 ### Current state
 
