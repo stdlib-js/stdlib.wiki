@@ -95,7 +95,7 @@ Let us have an overview for each one of them:
 
 - [feat: add C implementation for `math/base/special/bessely0`](https://github.com/stdlib-js/stdlib/pull/2780)
 - [feat: add C implementation for `math/base/special/besselj0`](https://github.com/stdlib-js/stdlib/pull/2774)
-- [feat: add C implementation for math/base/special/binomcoefln](https://github.com/stdlib-js/stdlib/pull/2769)
+- [feat: add C implementation for `math/base/special/binomcoefln`](https://github.com/stdlib-js/stdlib/pull/2769)
 - [feat: add C implementation for `math/base/special/trigamma`](https://github.com/stdlib-js/stdlib/pull/2751)
 - [feat: add C implementation for `math/base/special/betaln`](https://github.com/stdlib-js/stdlib/pull/2743)
 - [feat: add C implementation for `math/base/special/gamma1pm1`](https://github.com/stdlib-js/stdlib/pull/2741)
