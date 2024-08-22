@@ -83,8 +83,6 @@ In order to develop the `C` implementations or to add single-precision packages,
 
 ### Completed work
 
-TODO: include a list of links to all relevant PRs along with a short description for each. For small bug fix PRs, you can group them together and describe them as, e.g., "various maintenance work".
-
 Everything that I did till now can be categorized in four major categories:
 - [Adding C implementations for various base special mathematical functions.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-c-implementations-for-various-base-special-mathematical-functions)
 - [Adding single-precision variants of pre-existing functions.](https://github.com/stdlib-js/stdlib/wiki/GSoC-2024-%E2%80%90-Gunj-Joshi#adding-single-precision-variants-of-pre-existing-functions)
