@@ -27,33 +27,43 @@ sswap( N, x, strideX, offsetX, y, strideY, offsetY )
 This additional offset parameter in the ndarray implementation gives the user the freedom to select their starting index for the operation along with the stride.
 
 After completing the Level 1 routines, I switched to working on Level 2 routines, which involve matrix-vector operations. At this stage, things became more interesting and, at the same time, challenging to work on. My approach remained systematic, starting with the real single and double precision routines and commencing with their native Js implementations based on the reference Fortran implementation. 
-At this stage, both code and R&D became equally important, leading to an extensive round of refactoring and discussions with Athan, during which we figured out a way to implement modern BLAS routines. The existing reference Lapack implementation is Fortran-based and hence follows a column-major layout by default. However, in Js, we can provide the user with the freedom to choose whether they want to pass the matrix in a row-major or column-major order. This flexibility is important since matrices are represented as arrays in JavaScript, ensuring contiguous memory allocation. However, the key innovation comes after this.
+
+At this stage, both code and R&D became equally important, leading to an extensive round of refactoring and discussions with project mentors, during which we figured out a way to implement modern BLAS routines. The existing reference LAPACK implementation is Fortran-based and hence follows a column-major layout by default. However, in JavaScript, we can provide the user with the freedom to choose whether they want to pass the matrix in a row-major or column-major order. This flexibility is important since matrices are represented as arrays in JavaScript, ensuring contiguous memory allocation. However, the key innovation comes after this.
 
 Let's take a small example:
+
 ```
 A = [ 1, 2, 3 ]
     [ 4, 5, 6 ] (2X3)
 A = [ 1, 2, 3, 4, 5, 6 ] (row-major)
 A = [ 1, 4, 2, 5, 3, 6 ] (column-major)
 ```
+
 Native Implementation Signature:
+
 ```Fortran
 sgemv( trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
 ```
+
 ```js
 sgemv( order, trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
 ```
+
 Similar to the ndarray implementation for the Level 1 routine, we have an offset parameter associated with the matrix and the vector. Additionally, there are use cases where we need to perform operations on a specific submatrix within a larger global matrix. To accommodate this, our ndarray implementation includes the following parameters:
+
 - sa1: stride along the first dimension of matrix A.
 - sa2: stride along the second dimension of matrix A.
 
 These parameters give users full flexibility to utilize the BLAS implementation as needed, even allowing for negative stride values depending on the use case. At each stage of implementation, the idea was to reduce code duplication and maintain cache optimality. 
 
 Ndarray Implementation Signature:
+
 ```js
 sgemv( trans, M, N, alpha, A, strideA1, strideA2, offsetA, x, strideX, offsetX, beta, y, strideY, offsetY )
 ```
+
 A short example to understand how stride parameters for matrix `A` operate:
+
 ```
 A = [ 999.0, 6.0,   999.0, 5.0,   999.0 ], 
     [ 999.0, 999.0, 999.0, 999.0, 999.0 ], 
@@ -62,36 +72,52 @@ A = [ 999.0, 6.0,   999.0, 5.0,   999.0 ],
     [ 999.0, 2.0,   999.0, 1.0,   999.0 ]
 
 A = [ 999.0, 6.0, 999.0, 5.0, 999.0, 999.0, 999.0, 999.0, 999.0, 999.0, 999.0, 4.0, 999.0, 3.0, 999.0, 999.0, 999.0, 999.0, 999.0, 999.0, 999.0, 2.0, 999.0, 1.0, 999.0 ] (row-major)
+```
+
 Now let's say our required sub-matrix for operation is:
+
+```
 A = [ 1, 2 ],
     [ 3, 4 ],
     [ 5, 6 ]
+```
+
 Hence, the stride parameters along with offset give flexibility here.
+
+```
 sa1 = -10
 sa2 = -2
 offsetA = 23
+```
 
 With the initial offset, we reach the position of 1 in the array representation, and using the sa1 (1-->3) and sa2 (1-->2) we perform the required operation seamlessly.
-```
-Once the implementation was ready for a package, the next step was adding test suites. However, most existing BLAS implementation test suites were neither comprehensive nor extensive. Therefore, the objective shifted toward developing a thorough test suite for each package, ensuring 100% code coverage when I began by designing examples on paper. Also, given our unique ndarray implementation covering all edge cases, particularly validating how the custom strides, offsets, and other parameters interacted was important. Thus, each of the possible combinations for the variation of the parameters involved was checked, and now we can claim that we have a robust test suite available for our routines. 
+
+Once the implementation was ready for a package, the next step was adding test suites. However, most existing BLAS implementation test suites were neither comprehensive nor extensive. Therefore, the objective shifted toward developing a thorough test suite for each package, ensuring 100% code coverage began by designing examples on paper. Also, given our unique ndarray implementation covering all edge cases, particularly validating how the custom strides, offsets, and other parameters interacted was important. Thus, each of the possible combinations for the variation of the parameters involved was checked, and now we can claim that we have a robust test suite available for our routines. 
 
 The same follows for the other Level 2 routines as mentioned above the operation might look similar but the matrix representation varied along packages.
+
 There exist sets such as:
+
 `SGEMV` - where A is an MXN matrix.
 `SSYMV` - where A is an NXN matrix.
 `STPMV` - where A is an NXN matrix supplied as a packed form
 `STBMV` - where A is an NXN band matrix
 
 After getting a few of the real single and double-precision routines over the finish line, I moved on to implementing a Level 3 routine: matrix-matrix multiplication ([`sgemm`](https://www.netlib.org/lapack/explore-html/dd/d09/group__gemm_ga8cad871c590600454d22564eff4fed6b.html#ga8cad871c590600454d22564eff4fed6b)). This proved to be one of the most complex and challenging packages I worked on.
+
 Most existing implementations stick closely to the native Fortran approach, but we took it further by adding support for the ndarray. This made the task further more complex, as we had to balance flexibility with performance. The key challenge was to ensure our ndarray implementation could smoothly handle different matrix formats while still matching the performance of the Fortran-based routines. 
+
 Ndarray Implementation Signature:
+
 ```js
 sgemm( transA, transB, M, N, K, alpha, A, strideA1, strideA2, offsetA, strideB1, strideB2, offsetB, beta, strideC1, strideC2, offsetC )
 ```
-Maintaining cache optimality here was difficult since we have around 5 parameters that vary simultaneously: transA, transB, [strideA1, strideA2], [strideB1, strideB2], and [strideC1, strideC2]. 
-This led to an extensive discussion phase and eventually with Athan's help the package was implemented. Benchmarks and test suites are both highly extensive and cover all the possible combinations for the varying parameters.
 
-This summarizes my entire workflow, though there were times when to reduce code duplication, we created independent packages and, based on that, refactored the existing implementations again. This again serves as a quick recap of my work furthermore, for almost every package there exists a story of the implementation.
+Maintaining cache optimality here was difficult since we have around 5 parameters that vary simultaneously: `transA`, `transB`, `[strideA1, strideA2]`, `[strideB1, strideB2]`, and `[strideC1, strideC2]`. 
+
+This led to an extensive discussion phase and eventually with mentor help the package was implemented. Benchmarks and test suites are both highly extensive and cover all the possible combinations for the varying parameters.
+
+This summarizes my entire workflow. There were times when, to reduce code duplication, we created independent packages and, based on that, refactored the existing implementations again. This again serves as a quick recap of my work furthermore, for almost every package there exists a story of the implementation.
 
 ### Completed work
 
@@ -141,33 +167,40 @@ dgemm.ndarray( transA, transB, M, N, K, alpha, A, strideA1, strideA2, offsetA, B
 sgemm.ndarray( transA, transB, M, N, K, alpha, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, beta, C, strideC1, strideC2, offsetC )
 ```
 Due, to multiple varying parameters it was difficult to follow the standard implementation, and hence the implementation for this routine contains two additional functions the naive approach wherein the matrix multiplication operation is performed using a naive algorithm which is cache-optimal when `A` is row-major and `B` is column-major. The other allows matrix multiplication using loop tiling. 
-The test suite and benchmarks for this routine are highly extensive, they both contain all the possible conditions and tests wherein the code needs to be validated. 
+
+The test suite and benchmarks for this routine are highly extensive; they both contain all the possible conditions and tests wherein the code needs to be validated. 
 
 
 - [!2753: feat: add blas/base/dtrsv](https://github.com/stdlib-js/stdlib/commit/09afa7cf3cf2aa5c578aff1b2e51acf818853e0e)
 - [!2752: feat: add blas/base/strsv](https://github.com/stdlib-js/stdlib/commit/1bf4328be6bc0f6aa4fb988ec84f768a9fc50594)
 
-The above two routines solve one of the systems of equations `A*x = b` or `A^T*x = b` where `b` and `x` are `N` element vectors and `A` is an `N` by `N` unit, or non-unit, upper or lower triangular matrix. The reference lapack implementation contains parameters:
+The above two routines solve one of the systems of equations `A*x = b` or `A^T*x = b` where `b` and `x` are `N` element vectors and `A` is an `N` by `N` unit, or non-unit, upper or lower triangular matrix. The reference LAPACK implementation contains parameters:
+
 ```Fortran
 dtrsv( uplo, trans, diag, N, A, lda, x, strideX )
 strsv( uplo, trans, diag, N, A, lda, x, strideX )
 ```
+
 Native Js implementation:
+
 ```js
 dtrsv( order, uplo, trans, diag, N, A, lda, x, strideX )
 strsv( order, uplo, trans, diag, N, A, lda, x, strideX )
 ```
+
 Ndarray Implementation:
+
 ```js
 dtrsv.ndarray( uplo, trans, diag, N, A, strideA1, strideA2, offsetA, x, strideX, offsetX )
 strsv.ndarray( uplo, trans, diag, N, A, strideA1, strideA2, offsetA, x, strideX, offsetX )
 ```
+
 A unit triangular matrix implies when for the matrix the diagonal elements are 1. Here the ndarray implementation provides the algorithm with the flexibility to perform operations on matrices passed in any form. This can be thought of as a global matrix containing the `A` matrix within it. These can have immense use cases a few of which I have mentioned above.
 
 - [!2654: feat: add blas/base/dgemv](https://github.com/stdlib-js/stdlib/commit/1a0368b9aa6733bb153cd09ad91fc27200180027)
 - [!2365: feat: add blas/base/sgemv](https://github.com/stdlib-js/stdlib/commit/81c0e52e0e1ab5367c464b8cdc6a56d8bd2ea4fa)
 
-The above two routines perform one of the matrix-vector operations `y = α*A*x + β*y` or `y = α*A^T*x + β*y`, where `α` and `β` are scalars, `x` and `y` are vectors, and `A` is an `M` by `N` matrix. The reference lapack implementation contains parameters:
+The above two routines perform one of the matrix-vector operations `y = α*A*x + β*y` or `y = α*A^T*x + β*y`, where `α` and `β` are scalars, `x` and `y` are vectors, and `A` is an `M` by `N` matrix. The reference LAPACK implementation contains parameters:
 ```Fortran
 dgemv( trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
 sgemv( trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
@@ -184,7 +217,7 @@ Ndarray Js implementation:
 dgemv( trans, M, N, alpha, A, strideA1, strideA2, offsetA, x, strideX, offsetX, beta, y, strideY, offsetY )
 sgemv( trans, M, N, alpha, A, strideA1, strideA2, offsetA, x, strideX, offsetX, beta, y, strideY, offsetY )
 ```
-One important fact to understand in all these implementations is that for example here since we pass out input matrix as a vector along with the order parameter, we get an advantage of symmetry in the code structure as well. 
+One important fact to understand in all these implementations is that, for example here, since we pass an input matrix as a vector along with the order parameter, we get an advantage of symmetry in the code structure as well. 
 For instance: 
 ```
 For operation: y = α*A*x + β*y
@@ -254,17 +287,17 @@ The above two routines perform the symmetric rank 2 operation `A = α*x*y^T + α
 
 - [!2573: feat: add blas/base/scasum](https://github.com/stdlib-js/stdlib/commit/3dda09be640b5ee96278691de75d35a61b2ecfe8)
 
-This routine is the Level 1 complex single-precision routine which computes the sum of the absolute values of the real and imaginary components of a single-precision complex floating-point vector. The reference lapack implementation:
+This routine is the Level 1 complex single-precision routine which computes the sum of the absolute values of the real and imaginary components of a single-precision complex floating-point vector. The reference LAPACK implementation:
 ```Fortran
 scasum( N, cx, strideCX )
 ```
-Thus, the native Js implementation follows the same signature while we introduce an offset parameter for cx, in the ndarray implementation. To perform computation upon the complex vector we use `reinterpret` which as the name suggests reinterpret a [Complex64Array](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/array/complex64) as a [Float32Array](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/array/float32). Once done the operation is simply on a real vector with `stride = strideCX*2`, and `offset = offsetCX*2`. Here the output is a real single-precision value storing the result. Since this package does not depend on any other `blas/base` routines its C/Fortran implementations are also available. The structure of the package is similar as I mentioned in my proposal in detail. 
+Thus, the native JavaScript implementation follows the same signature while we introduce an offset parameter for cx, in the ndarray implementation. To perform computation upon the complex vector we use `reinterpret` which as the name suggests reinterpret a [Complex64Array](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/array/complex64) as a [Float32Array](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/array/float32). Once done the operation is simply on a real vector with `stride = strideCX*2`, and `offset = offsetCX*2`. Here the output is a real single-precision value storing the result. Since this package does not depend on any other `blas/base` routines its C/Fortran implementations are also available. The structure of the package is similar as I mentioned in my proposal in detail. 
 
 - [!2468: feat: add blas/base/zaxpy](https://github.com/stdlib-js/stdlib/commit/85ffc1a73bdcabdfc4c2a550e398a285eae49ebb)
 - [!2121: feat: add blas/base/caxpy](https://github.com/stdlib-js/stdlib/commit/7d65943604945f9a9e3ad63267c9d91a8c26da2c)
 
-The above two routines scale a double/single-precision complex floating-point vector by a double-precision complex floating-point constant and add the result to a double-precision complex floating-point vector. The Js implementation for these routines is available, since the operation depends on `dcabs1` and `scabs1` the C/Fortran implementation remains due to the ongoing tooling work.
-The reference lapack implementation:
+The above two routines scale a double/single-precision complex floating-point vector by a double-precision complex floating-point constant and add the result to a double-precision complex floating-point vector. The JavaScript implementation for these routines is available, since the operation depends on `dcabs1` and `scabs1` the C/Fortran implementation remains due to the ongoing tooling work.
+The reference LAPACK implementation:
 ```Fortran
 zaxpy( N, za, zx, strideZX, zy, strideZY )
 caxpy( N, ca, cx, strideCX, cy, strideCY )
@@ -297,7 +330,7 @@ Ndarray implementation for `srot`
 ```js
 srot( N, x, strideX, offsetX, y, strideY, offsetY c, s )
 ```
-For the native implementations we want to support positive and negative stride values, and nothing else as we native implementations follow the lapack reference implementation or BLAS.
+For the native implementations we want to support positive and negative stride values, and nothing else, as our native implementations follow the LAPACK reference implementation or BLAS.
 ```
 x = [ 1, 2, 3 ]
 for strideX = 1, we take offsetX = 0.
@@ -323,7 +356,7 @@ The above two PRs add additional test cases to ensure complete code coverage for
 - [!2266: feat: add blas/base/drotm](https://github.com/stdlib-js/stdlib/commit/51608dce38bc73594242644c3b732c37ed3dfbe8)
 - [!2267: feat: add blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/ad36a034d88d65ae6a68a4f79122f5867c02c596)
 
-The above two routines apply a modified Givens plane rotation. These are Level 1 real double and single-precision routines. These routines do not depend on any other `blas/base` routine and are implemented entirely with their Js, C, and Fortran implementations. 
+The above two routines apply a modified Givens plane rotation. These are Level 1 real double and single-precision routines. These routines do not depend on any other `blas/base` routine and are implemented entirely with their JavaScript, C, and Fortran implementations. 
 
 - [!2448: fix: update C examples and description for blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/15ea69be968a9dbc98310ad06a79f53759841ffc)
 - [!2445: fix: perform float32 emulation in blas/base/srotm](https://github.com/stdlib-js/stdlib/commit/1c950922dbe073c352ceec63a25b3d6972f9d668)
@@ -337,12 +370,12 @@ This is a crucial PR, I started working on this before GSOC and then completed t
 - [!2253: feat: add blas/base/zscal](https://github.com/stdlib-js/stdlib/commit/76e73a51987ac45b78b3f5011806c57ca33c1951)
 - [!2104: feat: add blas/base/cscal](https://github.com/stdlib-js/stdlib/commit/b40f5c33aaf2113c73f8f0811c8d1cdc9fbfde53)
 
-The above two routines scale a double/single-precision complex floating-point vector by a single-precision complex floating-point constant. Here the output is the complex input array passed i.e. `zx` or `cx`. Since these are independent of the other `blas/base` routines the Js, C, and Fortran versions are implemented entirely.
+The above two routines scale a double/single-precision complex floating-point vector by a single-precision complex floating-point constant. Here the output is the complex input array passed i.e. `zx` or `cx`. Since these are independent of the other `blas/base` routines the JavaScript, C, and Fortran versions are implemented entirely.
 
 - [!2204: feat: add blas/base/dcabs1](https://github.com/stdlib-js/stdlib/commit/a4748fb7a658f89c268388389355ed87b5a06f84)
 - [12204: feat: add blas/base/scabs1](https://github.com/stdlib-js/stdlib/commit/70864faabdacdb25caa2a7ee75bd0fcc7ba478c9)
 
-The above two routines compute the sum of the absolute values of the real and imaginary components of a single-precision complex floating-point number. These are standalone packages and are thus implemented entirely with their Js, C, and Fortran implementations and have their usage in other packages such as `dzasum`, `caxpy`, `zaxpy` and other complex routines as well.
+The above two routines compute the sum of the absolute values of the real and imaginary components of a single-precision complex floating-point number. These are standalone packages and are thus implemented entirely with their JavaScript, C, and Fortran implementations and have their usage in other packages such as `dzasum`, `caxpy`, `zaxpy` and other complex routines as well.
 
 The list above consists of PRs that are merged after the commencement of the GSOC period. There are a few routines which I worked and were merged before this period such as that for `srot`, `drot`, etc.
 
@@ -362,20 +395,25 @@ The above list consists of the PRs that I am working on, those that require revi
 ### Current state
 
 As previously mentioned, we have fully implemented all real single- and double-precision Level 1 routines, including their JavaScript, C, and Fortran versions. For the complex single and double-precision routines, approximately 5 out of 11 remain in each category, with ongoing infrastructure work as discussed. 
+
 For Level 2 routines, we have implemented nearly all real single- and double-precision routines in JavaScript, while ongoing tooling development is still pending their implementation in C and Fortran. For Level 3 routines, we have implemented the single and double-precision matrix multiplication routines (sgemm and dgemm), with approximately 5 packages left in each category. Issue [#2039: RFC: Add BLAS bindings and implementations for linear algebra](https://github.com/stdlib-js/stdlib/issues/2039) tracks the progress of these implementations. 
 
 ### What remains
 
 As previously mentioned, we still need to implement 5 out of 11 complex single- and double-precision Level 1 routines. We can implement these once the tooling work is complete.
+
 In Level 2, we need to implement the complex single and double-precision routines, as well as the C and Fortran implementations for real single and double-precision.
+
 For Level 3, around 5 packages remain, while the gemm routine awaits C and Fortran implementations. I will persist in my efforts to complete the implementation of the entire BLAS routine set.
 
 ## Challenges and lessons learned
 
-I faced a few challenges, and I would like to discuss a few here. Maintaining stdlib code standards was the first challenge I faced after understanding the entire code flow. When multiple people work on related topics, it becomes crucial to maintain standards to ensure a consistent user experience across all packages. Gradually, as I worked on multiple packages and carefully considered the feedback on each of my PRs, I was able to overcome this challenge. Special thanks to Athan for correcting me and guiding me at each stage. 
+I faced a few challenges, and I would like to discuss a few here. Maintaining stdlib code standards was the first challenge I faced after understanding the entire code flow. When multiple people work on related topics, it becomes crucial to maintain standards to ensure a consistent user experience across all packages. Gradually, as I worked on multiple packages and carefully considered the feedback on each of my PRs, I was able to overcome this challenge. Special thanks to mentors for correcting me and guiding me at each stage. 
+
 The other challenge was that, as discussed above, there are packages that depend on other packages, and adding their C/Fortran implementations was not possible hence, this was unexpected at the start of the project, and we need to work on the infrastructure to support that. Since this project was extensive and hence at numerous stages required discussions, there was not a single moment during the course of the project where I felt blocked every time there was something to work upon. 
 
 The most important lessons that I learned throughout were:
+
 - Doing something is not enough; striving for perfection is what turns ordinary into excellence.
 - Always seek improvement—continuously think, read, and explore new possibilities to optimize your work and expand its use cases.
  
