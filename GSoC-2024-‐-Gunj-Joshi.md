@@ -175,6 +175,9 @@ Let us have an overview for each one of them:
 - [feat: add C implementation for `math/base/special/gammasgn`](https://github.com/stdlib-js/stdlib/pull/1841)
 - [feat: add C implementation for `math/base/special/gamma-lanczos-sum`](https://github.com/stdlib-js/stdlib/pull/1834)
 - [feat: add C implementation for `math/base/special/csch`](https://github.com/stdlib-js/stdlib/pull/1819)
+- [feat: add C implementation for `math/base/special/negafibonacci`](https://github.com/stdlib-js/stdlib/pull/1813)
+- [feat: add C implementation for `math/base/assert/is-nonnegative-integer`](https://github.com/stdlib-js/stdlib/pull/1746)
+- [feat: add C implementation for `math/base/special/ellipe`](https://github.com/stdlib-js/stdlib/pull/1452)
 - 
 
 #### Adding single-precision variants of pre-existing functions:
@@ -210,6 +213,8 @@ Let us have an overview for each one of them:
 - [feat: add `constants/float32/fourth-pi`](https://github.com/stdlib-js/stdlib/pull/2046)
 - [feat: add `constants/float32/pi`](https://github.com/stdlib-js/stdlib/pull/2042)
 - [feat: add `constants/float32/half-pi`](https://github.com/stdlib-js/stdlib/pull/1953)
+- [feat: add `assert/is-well-formed-string`](https://github.com/stdlib-js/stdlib/pull/1388)
+- [feat: add `assert/is-negative-finite`](https://github.com/stdlib-js/stdlib/pull/1356)
 
 #### Various other maintenance work:
 
@@ -276,6 +281,7 @@ Let us have an overview for each one of them:
 - [refactor: add support for ratios evaluating as `infinity` in `math/base/tools/evalrational-compile-c`](https://github.com/stdlib-js/stdlib/pull/1970)
 - [refactor: update `blas/ext/base/sapxsum` to follow current project conventions](https://github.com/stdlib-js/stdlib/pull/1850)
 - [fix: remove invalid examples in `native.js` for `stdlib/math/base/special/fibonacci`](https://github.com/stdlib-js/stdlib/pull/1814)
+- [chore: added message for successful initialization](https://github.com/stdlib-js/stdlib/pull/1401)
 
 
 ### Current state
