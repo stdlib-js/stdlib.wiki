@@ -284,16 +284,24 @@ Let us have an overview for each one of them:
 
 ### Current state
 
-TODO: add a summary of the current state of the project.
+As of now, except a few, most of the base special mathematical functions have their `C` implementations. The single-precision variants for some of them have also been developed.
 
 ### What remains
 
-TODO: add a summary of what remains left to do. If there is a tracking issue, include a link to that issue.
+Some of the packages are yet to get their `C` implementations. Also, the single-precision implementations of some of them also remains. <br> This [tracking issue](https://github.com/stdlib-js/stdlib/issues/649) lists down every package, indicating what has been already done and what remains. 
+
+Apart from these, some automation and scaffolding work also waits for getting started.
+
+Hopefully, I would be continuing all this (and much more) even after the GSoC program ends!
 
 ## Challenges and lessons learned
 
-TODO: add a summary of any unexpected challenges that you faced, along with any lessons learned during the course of your project.
+Indeed, there were some challenges, but also a lot of lessons that I learned from them. Challenges such as replicating the exact workflow of the reference implementations, checking the intermediate values at every step, when the intended results didn't came always had my back. Along with that, some minor mistakes always found their way into my PRs. 
+
+But all this changed with time. Today, when I look back at my [first-ever PR to stdlib](https://github.com/stdlib-js/stdlib/pull/1356), I realize, that I've came a long way in a few months. I believe, this was one of the most important lessons that I learned. I didn't knew much about the working of stdlib, just as any other new contributor. But, what always works is to keep working and learning.
 
 ## Conclusion
 
-TODO: add a report summary and include any acknowledgments (e.g., shout outs to contributors/maintainers who helped out along the way, etc).
+All of this would not have been possible without [Athan Reines](https://github.com/kgryte) and [Philipp Burckhardt](https://github.com/planeshifter). The journey that I talked about, when I was a new contributor, and now, that I have made some progress - credits go to both of them as well. Be it explaining things and concepts that I was confused about, or be it patiently listening to my doubts and queries every time, they always stood my back. Thanks to [Pranav Goswami](https://github.com/Pranavchiku) as well, for helping out.
+
+Overall, I had a wonderful experience, and would be more than happy to keep working for the development of stdlib. Thanks!
