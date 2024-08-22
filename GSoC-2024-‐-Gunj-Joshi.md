@@ -296,7 +296,7 @@ Hopefully, I would be continuing all this (and much more) even after the GSoC pr
 
 Indeed, there were some challenges, but also a lot of lessons that I learned from them. Challenges such as replicating the exact workflow of the reference implementations, adjusting tolerance levels, checking the intermediate values at every step, when the intended results didn't came always had my back. Along with that, some minor mistakes always found their way into my PRs. 
 
-But all this changed with time. Today, when I look back at my [first-ever PR to stdlib](https://github.com/stdlib-js/stdlib/pull/1356), I realize, that I've came a long way in a few months. I believe, this was one of the most important lessons that I learned. I didn't knew much about the working of stdlib, just as any other new contributor. But, what always works is to keep working and learning.
+But all this changed with time. Today, when I look back at my [first-ever PR to stdlib](https://github.com/stdlib-js/stdlib/pull/1356), I realize, that I've came a long way in a few months. I believe, this was one of the most important lessons that I learned. I didn't knew much about the working of stdlib, just as any other new contributor. But, being consistent and always learning from past mistakes always helps!
 
 ## Conclusion
 
