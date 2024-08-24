@@ -146,24 +146,22 @@ My work on the REPL started before the official coding period began. Before that
 
   - [#2463](https://github.com/stdlib-js/stdlib/pull/2463) - feat: add UX to cycle through completions in the REPL
 
-  The new engine allows highlighted completions, persisted drawer, and the ability to cycle through the completions using arrow keys.
+    The new engine allows highlighted completions, persisted drawer, and the ability to cycle through the completions using arrow keys.
 
-  ![completer](https://github.com/user-attachments/assets/3f7f742e-bcb3-4de6-aed5-d55f21b8de12)
+    ![completer](https://github.com/user-attachments/assets/3f7f742e-bcb3-4de6-aed5-d55f21b8de12)
 
     **Implementation details**:
     1. A renderer for the drawer view creates the grid-like view from available completions, with a maintained current completion index highlighted using ANSI escape sequences.
     2. Keypress events like up/down/left/right are tracked for navigation, and with each movement, the drawer is re-rendered and the selected completion is inserted to the current line.
     3. The engine is also receptive to `SIGWINCH` events meaning the terminal can be resized without any distortion.
 
-  ***
-
   - [#2493](https://github.com/stdlib-js/stdlib/pull/2493) - feat: add fuzzy completions extension in the REPL
 
-  Fuzzy matching involves finding approximate completions that the user might be trying to type. This is different than fuzzy search as the length of the final completion shouldn't affect its relevancy.
+    Fuzzy matching involves finding approximate completions that the user might be trying to type. This is different than fuzzy search as the length of the final completion shouldn't affect its relevancy.
 
-  ![fuzzy](https://github.com/user-attachments/assets/456cf22f-d015-4107-a33b-09eaad239648)
+    ![fuzzy](https://github.com/user-attachments/assets/456cf22f-d015-4107-a33b-09eaad239648)
 
-  I wrote a fuzzy matching algorithm taking the following variables into account:
+    I wrote a fuzzy matching algorithm taking the following variables into account:
 
     1. Casing mismatch - *Low penalty*
     2. The first letter doesn't match - *Medium penalty*
@@ -171,7 +169,7 @@ My work on the REPL started before the official coding period began. Before that
     4. Gap before the input was first encountered in the completion - *Low penalty* (as it already incurred the penalty from the 2nd clause)
     5. Missing character from the input in the completion - *High penalty*. This is generally not taken into account in most fuzzy completion algorithms but it can help detect spelling mistakes. The only downside being it increases the time complexity of the algorithm as we would still have to traverse the completion string even after a character was found to be missing.
 
-  The fuzzy matching algorithm is based on a penalty-based scoring mechanism that negatively scores the completions for unfavorable characteristics in the completion string (mentioned above) that would make it a less ideal match for the input.
+    The fuzzy matching algorithm is based on a penalty-based scoring mechanism that negatively scores the completions for unfavorable characteristics in the completion string (mentioned above) that would make it a less ideal match for the input.
 
 
 - **General Bug Fixes**
