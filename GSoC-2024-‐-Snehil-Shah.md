@@ -136,7 +136,7 @@ My work on the REPL started before the official coding period began. Before that
   │ 32.54 │ true │  null │
   └───────┴──────┴───────┘
   ```
-  The plotter also supports the one-of-a-kind, wrapping tables which allows breaking the table into segmented sub-tables when given appropriate `maxOutputWidth` prop values.
+  The plotter also supports the one-of-a-kind wrapping tables, which allows breaking the table into segmented sub-tables when given appropriate `maxOutputWidth` prop values.
 
   Implementing this API has been tedious (as evident from the PR footprint) mainly because of the number of properties and signatures it needs, to parse various datatypes and support this level of configurability.
 
