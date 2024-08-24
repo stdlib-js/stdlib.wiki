@@ -53,7 +53,11 @@ For the remaining tasks, I need to implement the mskput API for ndarray and deve
 
 ## Challenges and lessons learned
 
-TODO: add a summary of any unexpected challenges that you faced, along with any lessons learned during the course of your project.
+I encountered several challenges during my work on this project, and I'd like to highlight a few key ones. One of them was maintaining the strict code standards of the stdlib after gaining a comprehensive understanding of the code flow. With multiple contributors working on related areas, adhering to these standards is essential for ensuring a consistent user experience across all packages. Over time, as I worked on various packages and carefully incorporated feedback on my PRs, I was able to overcome this hurdle.
+
+Another challenge I encountered during this project was implementing new features for ndarray, a task that was unfamiliar to me based on my prior experience. To overcome this, I focused on understanding the ndarray implementation workflow. Replicating the exact process of reference implementations, adjusting tolerance levels, and meticulously checking intermediate values when the results were not as expected proved to be essential learning opportunities.
+
+Throughout the project, I gained valuable insights. One key lesson was the importance of tackling new tasks by thoroughly understanding the implementation process and learning from reference implementations, which is essential for growth. Additionally, learning from continuous feedback and avoiding mistakes in subsequent work proved to be a crucial lesson for me.
 
 ## Conclusion
 
