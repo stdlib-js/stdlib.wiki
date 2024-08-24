@@ -71,10 +71,10 @@ My work on the REPL started before the official coding period began. Before that
     ![syntax](https://github.com/user-attachments/assets/5af44178-e02d-43c2-bf82-2f53ccdd4a92)
 
     **Implementation details**:
-    1. With every keypress, capture the updated line.
-    2. Check if the updated line is changed. This is a short caching mechanism to avoid perf drag during events like moving left/right in the REPL.
+    1. With every keypress, we capture the updated line.
+    2. We then check if the updated line is changed. This is a short caching mechanism to avoid perf drag during events like moving left/right in the REPL.
     3. Tokenization. To support various token types, a good tokenizer is crucial. We use *acorn* to parse the line into an abstract syntax tree. During parsing, we keep a record of basic tokens like comments, operators, punctuation, strings, numbers, and regexps.
-       To resolve, declarations, we resolve all declarations (functions, classes, variables etc) in the local scope (not yet added to global context) by traversing the AST.
+       To resolve declarations, we resolve all declarations (functions, classes, variables etc) in the local scope (not yet added to global context) by traversing the AST.
        To resolve all identifiers, we resolve the scopes in the order local > command > global. 
        To resolve member expressions, we recursively traverse (and compute where needed) the global context to tokenize each member.
     4. Highlight. Each of the token types is then colored accordingly using ANSI escape sequences, and the line is re-rendered with the highlighted line.
@@ -106,10 +106,10 @@ My work on the REPL started before the official coding period began. Before that
     Implementing this is not as easy as it seems. Initially, I thought, just updating the `_rli` instance and using escape sequences with the updated lines by tracking each up/down keypress event would do the trick. But internally, `readline` refreshes the stream after operations like left/right/delete etc. This meant, if we were at line 2 and the stream was refreshed, everything below that line was gone. So, to actually implement this, we had to implement manual rendering with each keypress event.
 
     **Implementation details**:
-    1. Track each keypress event like up/down/right/left, backspace (for continuous deletion), and CTRL+O (for manually adding a new line), if the input is a multi-line input.
-    2. Maintain line and cursor indices, and highlighted line buffers to store rendering data.
-    3. After every keypress event, visually render the remaining lines below the current line.
-    4. Maintain the final `_cmd` buffer for final execution.
+    1. We track each keypress event like up/down/right/left, backspace (for continuous deletion), and CTRL+O (for manually adding a new line).
+    2. We also maintain line & cursor indices, and highlighted line buffers to store rendering data.
+    3. After every keypress event, we visually render the remaining lines below the current line.
+    4. Finally, we maintain the final `_cmd` buffer for final execution.
 
   - [#2531](https://github.com/stdlib-js/stdlib/pull/2531) - feat: allow cycling through multiline commands using up/down in the REPL
 
