@@ -245,7 +245,7 @@ The REPL still is in constant development and one of the areas it is currently l
 
 ## Challenges and lessons learned
 
-stdlib has really high coding standards with rigorous style guides and project conventions. Adapting and mastering the art of writing *stdlib-standard* code has definitely become one of the most valuable learning experiences in my life and career to come. All in all, I'm never writing a function without a function doc ever again :).
+stdlib has really high coding standards with rigorous style guides and project conventions. Adapting and mastering the art of writing *stdlib-standard* code has definitely become one of the most valuable learning experiences in my life and career to come. All in all, I'm never writing a function without a docstring ever again :).
 
 ## Conclusion
 
