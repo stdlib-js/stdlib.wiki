@@ -89,6 +89,8 @@ My work on the REPL started before the official coding period began. Before that
 
   ![showcase](https://github.com/user-attachments/assets/cd30fc4e-0dce-49fb-af98-9a47055386d5)
 
+  Here's a [blog](https://blog.stdlib.io/welcoming-colors-to-the-repl/) I wrote announcing this.
+
   **Maintenance work**:
   - [#2284](https://github.com/stdlib-js/stdlib/pull/2284) - fix: resolve bug with unrecognized keywords in the REPL's syntax-highlighter
   - [#2290](https://github.com/stdlib-js/stdlib/pull/2290) - fix: resolve clashes between syntax-highlighter & auto-closer in the REPL
@@ -235,16 +237,25 @@ My work on the REPL started before the official coding period began. Before that
 
 ### Current state
 
-TODO: add a summary of the current state of the project.
+The REPL has seen many changes in these past few months and I can confidently say it's in a strong position now among other interactive environments for scientific computing. We have achieved feature parity on most grounds with popular environments like *Ipython*, *Python*, and *Julia*.
 
 ### What remains
 
-TODO: add a summary of what remains left to do. If there is a tracking issue, include a link to that issue.
+The REPL still is in constant development and one of the areas it is currently lacking in is tests! As the REPL grows, having tests would ensure nothing is breaking and all the moving parts are moving as they should. There are also many more features to be implemented. Here is the *ever-growing* [list](https://github.com/stdlib-js/stdlib/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen+label%3AREPL) of issues tracking this. 
 
 ## Challenges and lessons learned
 
-TODO: add a summary of any unexpected challenges that you faced, along with any lessons learned during the course of your project.
+stdlib has really high coding standards with rigorous style guides and project conventions. Adapting and mastering the art of writing *stdlib-standard* code has definitely become one of the most valuable learning experiences in my life and career to come. All in all, I'm never writing a function without a function doc ever again :).
 
 ## Conclusion
 
-TODO: add a report summary and include any acknowledgments (e.g., shout outs to contributors/maintainers who helped out along the way, etc).
+Concluding this report, the *stdlib-experience* is one of a kind and I feel lucky to have been a part of it. I learned a lot and I look forward to learning more aiming to be a core contributor to stdlib one day.
+
+### Acknowledgements
+
+I would like to thank [@planeshifter](https://github.com/planeshifter) for the insightful 1:1 sessions and for being an amazing mentor, and [@kgryte](https://github.com/kgryte) for the countless learning experiences.
+
+Time for some shout-outs:
+
+- [@tudor-pagu](https://github.com/tudor-pagu): Worked on implementing completion-previews ([#1832](https://github.com/stdlib-js/stdlib/pull/1832)) in the REPL.
+
