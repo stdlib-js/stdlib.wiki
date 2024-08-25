@@ -257,5 +257,5 @@ I would like to thank [@planeshifter](https://github.com/planeshifter) for the i
 
 Time for some shout-outs:
 
-- [@tudor-pagu](https://github.com/tudor-pagu): Worked on implementing completion-previews ([#1832](https://github.com/stdlib-js/stdlib/pull/1832)) in the REPL.
+- [@tudor-pagu](https://github.com/tudor-pagu): Worked on implementing completion-previews in the REPL ([#1832](https://github.com/stdlib-js/stdlib/pull/1832)).
 
