@@ -394,6 +394,10 @@ The list above consists of PRs that are merged after the commencement of the GSO
 
 Open PRs:
 
+- [!2827: add blas/base/dtpmv](https://github.com/stdlib-js/stdlib/pull/2827)
+- [!2825: add blas/base/stpmv](https://github.com/stdlib-js/stdlib/pull/2825)
+- [!2823: add blas/base/dtpsv](https://github.com/stdlib-js/stdlib/pull/2823)
+- [!2822: add blas/base/stpsv](https://github.com/stdlib-js/stdlib/pull/2822)
 - [!2803: add blas/base/dspr2](https://github.com/stdlib-js/stdlib/pull/2803)
 - [!2801: add blas/base/sspr2](https://github.com/stdlib-js/stdlib/pull/2801)
 - [!2767: add blas/base/sger](https://github.com/stdlib-js/stdlib/pull/2767)
