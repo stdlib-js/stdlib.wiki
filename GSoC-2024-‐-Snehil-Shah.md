@@ -89,7 +89,7 @@ My work on the REPL started before the official coding period began. Before that
 
   ![showcase](https://github.com/user-attachments/assets/cd30fc4e-0dce-49fb-af98-9a47055386d5)
 
-  Here's a [blog](https://blog.stdlib.io/welcoming-colors-to-the-repl/) I wrote announcing this.
+  P.S. Here's a [blog](https://blog.stdlib.io/welcoming-colors-to-the-repl/) I wrote announcing this.
 
   **Maintenance work**:
   - [#2284](https://github.com/stdlib-js/stdlib/pull/2284) - fix: resolve bug with unrecognized keywords in the REPL's syntax-highlighter
