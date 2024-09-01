@@ -204,7 +204,7 @@ My work on the REPL started before the official coding period began. Before that
 
   - [#2739](https://github.com/stdlib-js/stdlib/pull/2739) - feat: add support for custom keybindings and editor actions in the REPL
 
-  This PR adds support for configuring in-built `readline` editor actions and also implements some new ones inspired by Julia.
+  This PR adds support for configuring in-built `readline` editor actions and also implements some new ones inspired by *Julia*.
  
   **Implementation details**:
 
