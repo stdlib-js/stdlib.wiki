@@ -237,11 +237,11 @@ My work on the REPL started before the official coding period began. Before that
 
 ### Current state
 
-The REPL has seen many changes in these past few months and I can confidently say it's in a strong position now among other interactive environments for scientific computing. We have achieved feature parity on most grounds with popular environments like *Ipython*, *Python*, and *Julia*.
+The REPL has seen many changes in these past few months and I can confidently say it's in a strong position now among other interactive environments for scientific computing. We have achieved feature parity on most grounds with popular environments like *IPython*, *Python*, and *Julia*.
 
 ### What remains
 
-The REPL still is in constant development and one of the areas it is currently lacking in is tests! As the REPL grows, having tests would ensure nothing is breaking and all the moving parts are moving as they should. There are also many more features to be implemented. Here is the *ever-growing* [list](https://github.com/stdlib-js/stdlib/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen+label%3AREPL) of issues tracking this. 
+The REPL still is in constant development and one of the areas it is currently lacking in is tests! As the REPL grows, having tests would ensure nothing is breaking and all the moving parts are moving as they should. There are also many more features to be implemented. Here's the *ever-growing* [list](https://github.com/stdlib-js/stdlib/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen+label%3AREPL) of issues tracking this. 
 
 ## Challenges and lessons learned
 
