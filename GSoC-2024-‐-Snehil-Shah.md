@@ -49,10 +49,11 @@ My work on the REPL started before the official coding period began. Before that
 
   **Implementation details**:
 
-  1. The first step is detecting a *pageable* output. We do this by checking if the number of rows in the output is greater than the height of the terminal stream (including space for the input command).
-  2. Then we write the page UI and maintain the page indexing. During paging mode, the entire REPL is frozen and is only receptive to pager controls and `SIGINT` interrupts.
-  3. As we receive the page up/down controls, we update the indices and re-render the page UI.
-  4. We also listen to `SIGWINCH` events to make it receptive to terminal resizes.
+  1. Before implementing the pager, we made our own custom output stream and piped it to the actual output, so as to avoid messing with the user's readable stream.
+  2. The first step is detecting a *pageable* output. We do this by checking if the number of rows in the output is greater than the height of the terminal stream (including space for the input command).
+  3. Then we write the page UI and maintain the page indexing. During paging mode, the entire REPL is frozen and is only receptive to pager controls and `SIGINT` interrupts.
+  4. As we receive the page up/down controls, we update the indices and re-render the page UI.
+  5. We also listen to `SIGWINCH` events to make it receptive to terminal resizes.
 
   **Maintenance work**:
   - [#2205](https://github.com/stdlib-js/stdlib/pull/2205) - fix: remove `SIGWINCH` listener upon closing the REPL
