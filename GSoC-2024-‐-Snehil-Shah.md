@@ -254,7 +254,7 @@ Concluding this report, the *stdlib-experience* is one of a kind and I feel luck
 
 ### Acknowledgements
 
-I would like to thank [@planeshifter](https://github.com/planeshifter) for the insightful 1:1 sessions and for being an amazing mentor, and [@kgryte](https://github.com/kgryte) for the countless learning experiences.
+I would like to thank [@Planeshifter](https://github.com/planeshifter) for the insightful 1:1 sessions and for being an amazing mentor, and [@kgryte](https://github.com/kgryte) for the countless learning experiences.
 
 Time for some shout-outs:
 
