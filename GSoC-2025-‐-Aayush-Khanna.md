@@ -1,6 +1,6 @@
 ## About me
 
-TODO: add a short description of who you are and where you are from.
+Hey there! I'm Aayush Khanna from Noida, Uttar Pradesh, India. I am a third year undergrad pursuing civil engineering at the Indian institute of Technology (BHU), Varanasi. I am interested in all things related to tech in general!! more recently, I've been trying to learn more about how interpreters work.
 
 ## Project overview
 
