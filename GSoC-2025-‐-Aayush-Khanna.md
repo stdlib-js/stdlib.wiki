@@ -6,11 +6,10 @@ Hey there! I'm Aayush Khanna from Noida, Uttar Pradesh, India. I am a third year
 
 My project aims to advance the state of LAPACK routines in stdlib, by extending conventional LAPACK APIs which ensures easy compatibility with stdlib ndarrays and adding support for both row-major (C-style) and column-major (Fortran-style) storage layouts.
 
-I started off by parsing the LAPACK source code into a directed graph where the nodes represent a LAPACK routine and the edges represent dependencies between these routines. To pick out which routines to work on first, I performed a topological sorting and started working on the ones with no dependencies. I've documented the process in [this repository](https://github.com/aayush0325/lapack-parse)!
 
 ## Project recap
 
-TODO: add a summary of what you did.
+I started off by parsing the LAPACK source code into a directed graph where the nodes represent a LAPACK routine and the edges represent dependencies between these routines. To pick out which routines to work on first, I performed a topological sorting and started working on the ones with no dependencies. I've documented the process in [this repository](https://github.com/aayush0325/lapack-parse)!
 
 ### Completed work
 
