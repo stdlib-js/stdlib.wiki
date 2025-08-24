@@ -4,7 +4,7 @@ Hey there! I'm Aayush Khanna from Noida, Uttar Pradesh, India. I am a third year
 
 ## Project overview
 
-TODO: add a description of the project goals and technical approach.
+My project aims to advance the state of LAPACK routines in stdlib, by extending conventional LAPACK APIs which ensures easy compatibility with stdlib ndarrays and adding support for both row-major (C-style) and column-major (Fortran-style) storage layouts.
 
 ## Project recap
 
