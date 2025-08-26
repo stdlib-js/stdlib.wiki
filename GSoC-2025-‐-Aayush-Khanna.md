@@ -4,12 +4,25 @@ Hey there! I'm Aayush Khanna from Noida, Uttar Pradesh, India. I am a third year
 
 ## Project overview
 
-My project aims to advance the state of LAPACK routines in stdlib, by extending conventional LAPACK APIs which ensures easy compatibility with stdlib ndarrays and adding support for both row-major (C-style) and column-major (Fortran-style) storage layouts. The project covers both lower level helper routines and higher level user facing routines. To further optimize these routines, techniques such as loop reordering and loop tiling were be used. A lot of time was spent on benchmarking and testing of these routines against the actual LAPACK implementations as well! 
-
+My project aims to advance the state of LAPACK routines in stdlib, by extending conventional LAPACK APIs which ensures easy compatibility with stdlib ndarrays and adding support for both row-major (C-style) and column-major (Fortran-style) storage layouts. The project covers both lower level helper routines and higher level user facing routines. To further optimize these routines, techniques such as loop reordering and loop tiling were be used. A lot of time was spent on benchmarking and testing of these routines against the actual LAPACK implementations as well! The initial goal was to cover all LAPACK routines up to `dgeev` but we didn't quite make it there unfortunately.
 
 ## Project recap
 
 I started off by parsing the LAPACK source code into a directed graph where the nodes represent a LAPACK routine and the edges represent dependencies between these routines. To pick out which routines to work on first, I performed a topological sorting and started working on the ones with no dependencies. I've documented the process in [this repository](https://github.com/aayush0325/lapack-parse)!
+
+After that I started implementing these routines one by one, my workflow consisted of writing a base API that took strides and offsets as input parameters, this was to be kept private and not exported. Then I would make the ndarray wrappers over that and another API that was consistent with the LAPACK function signature.
+
+To ensure consistency with the LAPACK function signatures, we have had to use a single element `Float64Array` to pass elements by value, for example in `dlacn2` the LAPACK API is:
+
+```fortran
+SUBROUTINE DLACN2( N, V, X, ISGN, EST, KASE, ISAVE )
+```
+
+where `KASE` is an integer value that changes repeatedly between multiple function calls to `dlacn2`. Hence, to pass the variables by reference we used a single-element typed array, that would make out JavaScript API to be:
+
+```javascript
+function dlacn2( N, V, strideV, offsetV, X, strideX, offsetX, ISGN, strideISGN, offsetISGN, EST, offsetEST, KASE, offsetKASE, ISAVE, strideISAVE, offsetISAVE )
+```
 
 ### Completed work
 
