@@ -68,7 +68,11 @@ TODO: add a summary of the current state of the project.
 
 ### What remains
 
-TODO: add a summary of what remains left to do. If there is a tracking issue, include a link to that issue.
+There are around 1700 LAPACK routines in all, while we obviously cannot cover them all in a 12 week project, my work provides a proof of concept for various types of LAPACK routines.
+
+A lot of LAPACK routines are yet to be implemented, the correct order to implement them can be seen by the topological sort that I performed.
+
+Apart from that I would love to work on adding the C and Fortran implementations of these routines and high level ndarray wrappers to make these routines production ready!
 
 ## Challenges and lessons learned
 
