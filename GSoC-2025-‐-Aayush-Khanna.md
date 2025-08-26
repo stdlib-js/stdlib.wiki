@@ -48,24 +48,32 @@ and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
 - [feat: add `lapack/base/dorm2r`](https://github.com/stdlib-js/stdlib/pull/7797)
 - [feat: add `lapack/base/dorg2r`](https://github.com/stdlib-js/stdlib/pull/7784)
 - [feat: add `lapack/base/dlaqr5`](https://github.com/stdlib-js/stdlib/pull/7686)
-- https://github.com/stdlib-js/stdlib/pull/7612
-- https://github.com/stdlib-js/stdlib/pull/7596
-- https://github.com/stdlib-js/stdlib/pull/7540
-- https://github.com/stdlib-js/stdlib/pull/7515
-- https://github.com/stdlib-js/stdlib/pull/7492
-- https://github.com/stdlib-js/stdlib/pull/7438
-- https://github.com/stdlib-js/stdlib/pull/7833
-- https://github.com/stdlib-js/stdlib/pull/7275
-- https://github.com/stdlib-js/stdlib/pull/7195
-- https://github.com/stdlib-js/stdlib/pull/7109
-- https://github.com/stdlib-js/stdlib/pull/7035
-- https://github.com/stdlib-js/stdlib/pull/6598
-- https://github.com/stdlib-js/stdlib/pull/5882
+- [feat: add `lapack/base/dlaqr1`](https://github.com/stdlib-js/stdlib/pull/7612)
+- [feat: add `lapack/base/dlartg`](https://github.com/stdlib-js/stdlib/pull/7596)
+- [feat: add `lapack/base/dlarfif`](https://github.com/stdlib-js/stdlib/pull/7540)
+- [feat: add `lapack/base/dlascl`](https://github.com/stdlib-js/stdlib/pull/7515)
+- [feat: add `lapack/base/dlanv2`](https://github.com/stdlib-js/stdlib/pull/7492)
+- [feat: add `lapack/base/dlacn2`](https://github.com/stdlib-js/stdlib/pull/7438)
+- [feat: add `lapack/base/dlatrs`](https://github.com/stdlib-js/stdlib/pull/7275)
+- [feat: add `lapack/base/dlange`](https://github.com/stdlib-js/stdlib/pull/7195)
+- [feat: add `lapack/base/dlarfg`](https://github.com/stdlib-js/stdlib/pull/7109)
+- [feat: add `lapack/base/dgebak`](https://github.com/stdlib-js/stdlib/pull/7035)
+- [feat: add `lapack/base/dppequ`](https://github.com/stdlib-js/stdlib/pull/6598)
+- [feat: add `lapack/base/dgtts2`](https://github.com/stdlib-js/stdlib/pull/5882)
+- [feat: add `lapack/base/dladiv`](https://github.com/stdlib-js/stdlib/pull/7916)
+- [feat: add assign and strided methods to `complex/float64/base/div`](https://github.com/stdlib-js/stdlib/pull/7771)
+- [feat: add `lapack/base/dladiv2`](https://github.com/stdlib-js/stdlib/pull/7755)
+- [feat: add `lapack/base/dlaset`](https://github.com/stdlib-js/stdlib/pull/7467)
+- [docs: update param description in `blas/base/dtrsv`](https://github.com/stdlib-js/stdlib/pull/7384)
+- [chore: minor cleanup in `lapack/base/dgttrf`](https://github.com/stdlib-js/stdlib/pull/7383)
+- [feat: add `lapack/base/dlapy3`](https://github.com/stdlib-js/stdlib/pull/7144)
+- [feat: add `lapack/base/dlapy2`](https://github.com/stdlib-js/stdlib/pull/7120)
+- [feat: add `lapack/base/iladlc`](https://github.com/stdlib-js/stdlib/pull/7083)
+- [feat: add `lapack/base/iladlr`](https://github.com/stdlib-js/stdlib/pull/7076)
 
 ### Current state
 
 I'm still working on `dlaqr5` and `dorm2r` but other than that, the JavaScript implementations of all routines that are listed above are complete.
-
 
 ### What remains
 
@@ -88,3 +96,4 @@ I could have done a better job in estimating the timeline for the project as wel
 ## Conclusion
 
 This was a very fruitful project overall which has taught me a lot about various optimizations and was a very nice introduction to high performance numerical computing. Other than that, it's also helped me elevate my problem solving ability and helped me step outside my comfort zone. I would like to thank the Org admins [Athan Reines](https://github.com/kgryte) and [Phillip Buckhardt](https://github.com/Planeshifter) for the opportunity, guidance and support throughout this journey. I would also like to thank [Karan Anand](https://github.com/anandkaranubc), [Gunj Joshi](https://github.com/gunjjoshi), [Gururaj Gurram](https://github.com/gururaj1512) and [Shabareesh Shetty](https://github.com/ShabiShetty07) for their support as well. It's been almost a year since I opened my first PR to stdlib and this is a wonderful reminder of how far I've come and yet I've only scratched the surface. stdlib is a wonderful project that I hold very close to my heart, the people that I've met while contributing here are wonderful and I would definitely be active in the community after the GSoC period as well.
+
