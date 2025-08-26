@@ -63,7 +63,6 @@ and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
 - [feat: add `lapack/base/dppequ`](https://github.com/stdlib-js/stdlib/pull/6598)
 - [feat: add `lapack/base/dgtts2`](https://github.com/stdlib-js/stdlib/pull/5882)
 - [feat: add `lapack/base/dladiv`](https://github.com/stdlib-js/stdlib/pull/7916)
-- [feat: add `lapack/base/dladiv2`](https://github.com/stdlib-js/stdlib/pull/7755)
 - [feat: add `lapack/base/dlaset`](https://github.com/stdlib-js/stdlib/pull/7467)
 - [feat: add `lapack/base/dlapy3`](https://github.com/stdlib-js/stdlib/pull/7144)
 - [feat: add `lapack/base/dlapy2`](https://github.com/stdlib-js/stdlib/pull/7120)
