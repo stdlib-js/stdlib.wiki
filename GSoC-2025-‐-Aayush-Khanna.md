@@ -40,6 +40,8 @@ where `KASE` is an integer value that changes repeatedly between multiple functi
 function dlacn2( N, V, strideV, offsetV, X, strideX, offsetX, ISGN, strideISGN, offsetISGN, EST, offsetEST, KASE, offsetKASE, ISAVE, strideISAVE, offsetISAVE )
 ```
 
+and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
+
 ### Completed work
 
 TODO: include a list of links to all relevant PRs along with a short description for each. For small bug fix PRs, you can group them together and describe them as, e.g., "various maintenance work".
