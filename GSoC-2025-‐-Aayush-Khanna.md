@@ -72,7 +72,13 @@ TODO: add a summary of what remains left to do. If there is a tracking issue, in
 
 ## Challenges and lessons learned
 
-TODO: add a summary of any unexpected challenges that you faced, along with any lessons learned during the course of your project.
+The biggest challenge that I faced was trying to keep up with the weekly targets that I had set in the proposal. I massively underestimated the time it takes to implement a LAPACK routine as per stdlib standards and while I communicated this to my mentor early on, I will continue chipping away at these routines one by one after the GSoC period as well!
+
+Dealing with the intricacies of row-major and column-major storage layout is also something that I had to get used to. It took me a while to build the intuition to spot the loops which can be optimised further or where a matrix can be transposed and passed to another routine etc.
+
+The biggest lesson that I've learnt by this project is to be patient while solving a problem. A lot of times while working on complicated routines like `dlarfb` or `dlatrs` I felt the urge to give up but just then something would click. Working through these routines has really helped me step out of my comfort zone and helped me go deeper into the technical weeds of numerical computing! Which is why I chose this project in the first place.
+
+I could have done a better job in estimating the timeline for the project as well but I was not as familiar with implementing LAPACK routines as I am now which is why I ended up with a very unsustainable weekly plan.
 
 ## Conclusion
 
