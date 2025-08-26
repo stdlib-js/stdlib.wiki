@@ -10,9 +10,9 @@ My project aims to advance the state of LAPACK routines in stdlib, by extending 
 
 I started off by parsing the LAPACK source code into a directed graph where the nodes represent a LAPACK routine and the edges represent dependencies between these routines. To pick out which routines to work on first, I performed a topological sorting and started working on the ones with no dependencies. I've documented the process in [this repository](https://github.com/aayush0325/lapack-parse)!
 
-After that I started implementing these routines one by one, my workflow consisted of writing a base API that took strides and offsets as input parameters, this was to be kept private and not exported. Then I would make the ndarray wrappers over that and another API that was consistent with the LAPACK function signature.
+After that I started implementing these routines one by one, my workflow consisted of writing a base API that took strides and offsets as input parameters, this was to be kept private and not exported. Then I would make the ndarray wrappers over that and another API that was consistent with the LAPACK function signature. The testing and benchmarking of these routines was a very important part of the project, for testing I would compare the outputs of our implementation and the actual LAPACK routine in various different cases by storing them in a JSON format and using `tape` to write the tests for it. This process soon became very tedious so I ended up writing a script to auto-generate the `ndarray` test fixtures for a routine given the standard inputs. This script can be found [here](https://github.com/aayush0325/fixturegen). This saved us a lot of time and helped us to move faster.
 
-To ensure consistency with the LAPACK function signatures, we have had to use a single element `Float64Array` to pass elements by value, for example in `dlacn2` the LAPACK API is:
+To ensure consistency with the LAPACK function signatures, we have had to use a single element typed array to pass elements by value where needed, for example in `dlacn2` the LAPACK API is:
 
 ```fortran
 SUBROUTINE DLACN2( N, V, X, ISGN, EST, KASE, ISAVE )
