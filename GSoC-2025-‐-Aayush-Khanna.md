@@ -64,7 +64,8 @@ and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
 
 ### Current state
 
-TODO: add a summary of the current state of the project.
+I'm still working on `dlaqr5` and `dorm2r` but other than that, the JavaScript implementations of all routines that are listed above are complete.
+
 
 ### What remains
 
