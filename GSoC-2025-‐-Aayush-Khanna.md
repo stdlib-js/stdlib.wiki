@@ -12,6 +12,20 @@ I started off by parsing the LAPACK source code into a directed graph where the 
 
 After that I started implementing these routines one by one, my workflow consisted of writing a base API that took strides and offsets as input parameters, this was to be kept private and not exported. Then I would make the ndarray wrappers over that and another API that was consistent with the LAPACK function signature. The testing and benchmarking of these routines was a very important part of the project, for testing I would compare the outputs of our implementation and the actual LAPACK routine in various different cases by storing them in a JSON format and using `tape` to write the tests for it. This process soon became very tedious so I ended up writing a script to auto-generate the `ndarray` test fixtures for a routine given the standard inputs. This script can be found [here](https://github.com/aayush0325/fixturegen). This saved us a lot of time and helped us to move faster.
 
+The existing reference LAPACK implementation is Fortran-based and hence follows a column-major layout by default. However, in JavaScript, we can provide the user with the freedom to choose whether they want to pass the matrix in a row-major or column-major order. This flexibility is important since matrices are represented as arrays in JavaScript, ensuring contiguous memory allocation.
+
+We did this by representing a matrix in linear memory using strides and offsets. For example:
+
+```
+  A   = [ 1, 2, 3 ]
+        [ 4, 5, 6 ]
+        [ 7, 8, 9 ] (3X3)
+A_row = [ 1, 2, 3, 4, 5, 6, 7, 8, 9 ] (row-major)
+A_col = [ 1, 4, 7, 2, 5, 8, 3, 6, 9 ] (column-major)
+```
+
+here, we would define two strides to iterate over the two dimensions of the matrix, `strideA1` and `strideA2`. For row-major matrices `strideA1` would be greater than `strideA2` and the opposite otherwise. Note that swapping the strides and the dimensions of a matrix also gives us it's transpose. This allows for various optimizations which I'll talk about later.
+
 To ensure consistency with the LAPACK function signatures, we have had to use a single element typed array to pass elements by value where needed, for example in `dlacn2` the LAPACK API is:
 
 ```fortran
