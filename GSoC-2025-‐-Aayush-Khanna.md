@@ -69,7 +69,7 @@ and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
 - [feat: add `lapack/base/iladlc`](https://github.com/stdlib-js/stdlib/pull/7083)
 - [feat: add `lapack/base/iladlr`](https://github.com/stdlib-js/stdlib/pull/7076)
 
-#### Cleanup
+#### Cleanup and maintainance
 
 - [feat: add assign and strided methods to `complex/float64/base/div`](https://github.com/stdlib-js/stdlib/pull/7771)
 - [chore: minor cleanup in `lapack/base/dgttrf`](https://github.com/stdlib-js/stdlib/pull/7383)
