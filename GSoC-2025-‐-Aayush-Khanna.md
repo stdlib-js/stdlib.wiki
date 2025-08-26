@@ -44,6 +44,8 @@ and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
 
 ### Completed work
 
+#### LAPACK routines
+
 - [feat: add `lapack/base/dlarfb`](https://github.com/stdlib-js/stdlib/pull/7833)
 - [feat: add `lapack/base/dorm2r`](https://github.com/stdlib-js/stdlib/pull/7797)
 - [feat: add `lapack/base/dorg2r`](https://github.com/stdlib-js/stdlib/pull/7784)
@@ -61,15 +63,19 @@ and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
 - [feat: add `lapack/base/dppequ`](https://github.com/stdlib-js/stdlib/pull/6598)
 - [feat: add `lapack/base/dgtts2`](https://github.com/stdlib-js/stdlib/pull/5882)
 - [feat: add `lapack/base/dladiv`](https://github.com/stdlib-js/stdlib/pull/7916)
-- [feat: add assign and strided methods to `complex/float64/base/div`](https://github.com/stdlib-js/stdlib/pull/7771)
 - [feat: add `lapack/base/dladiv2`](https://github.com/stdlib-js/stdlib/pull/7755)
 - [feat: add `lapack/base/dlaset`](https://github.com/stdlib-js/stdlib/pull/7467)
-- [docs: update param description in `blas/base/dtrsv`](https://github.com/stdlib-js/stdlib/pull/7384)
-- [chore: minor cleanup in `lapack/base/dgttrf`](https://github.com/stdlib-js/stdlib/pull/7383)
 - [feat: add `lapack/base/dlapy3`](https://github.com/stdlib-js/stdlib/pull/7144)
 - [feat: add `lapack/base/dlapy2`](https://github.com/stdlib-js/stdlib/pull/7120)
 - [feat: add `lapack/base/iladlc`](https://github.com/stdlib-js/stdlib/pull/7083)
 - [feat: add `lapack/base/iladlr`](https://github.com/stdlib-js/stdlib/pull/7076)
+
+#### Cleanup
+
+- [feat: add assign and strided methods to `complex/float64/base/div`](https://github.com/stdlib-js/stdlib/pull/7771)
+- [chore: minor cleanup in `lapack/base/dgttrf`](https://github.com/stdlib-js/stdlib/pull/7383)
+- [docs: update param description in `blas/base/dtrsv`](https://github.com/stdlib-js/stdlib/pull/7384)
+
 
 ### Current state
 
