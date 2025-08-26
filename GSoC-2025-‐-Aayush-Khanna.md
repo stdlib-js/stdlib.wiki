@@ -44,23 +44,23 @@ and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
 
 ### Completed work
 
-https://github.com/stdlib-js/stdlib/pull/7833
-https://github.com/stdlib-js/stdlib/pull/7797
-https://github.com/stdlib-js/stdlib/pull/7784
-https://github.com/stdlib-js/stdlib/pull/7686
-https://github.com/stdlib-js/stdlib/pull/7612
-https://github.com/stdlib-js/stdlib/pull/7596
-https://github.com/stdlib-js/stdlib/pull/7540
-https://github.com/stdlib-js/stdlib/pull/7515
-https://github.com/stdlib-js/stdlib/pull/7492
-https://github.com/stdlib-js/stdlib/pull/7438
-https://github.com/stdlib-js/stdlib/pull/7833
-https://github.com/stdlib-js/stdlib/pull/7275
-https://github.com/stdlib-js/stdlib/pull/7195
-https://github.com/stdlib-js/stdlib/pull/7109
-https://github.com/stdlib-js/stdlib/pull/7035
-https://github.com/stdlib-js/stdlib/pull/6598
-https://github.com/stdlib-js/stdlib/pull/5882
+- https://github.com/stdlib-js/stdlib/pull/7833
+- https://github.com/stdlib-js/stdlib/pull/7797
+- https://github.com/stdlib-js/stdlib/pull/7784
+- https://github.com/stdlib-js/stdlib/pull/7686
+- https://github.com/stdlib-js/stdlib/pull/7612
+- https://github.com/stdlib-js/stdlib/pull/7596
+- https://github.com/stdlib-js/stdlib/pull/7540
+- https://github.com/stdlib-js/stdlib/pull/7515
+- https://github.com/stdlib-js/stdlib/pull/7492
+- https://github.com/stdlib-js/stdlib/pull/7438
+- https://github.com/stdlib-js/stdlib/pull/7833
+- https://github.com/stdlib-js/stdlib/pull/7275
+- https://github.com/stdlib-js/stdlib/pull/7195
+- https://github.com/stdlib-js/stdlib/pull/7109
+- https://github.com/stdlib-js/stdlib/pull/7035
+- https://github.com/stdlib-js/stdlib/pull/6598
+- https://github.com/stdlib-js/stdlib/pull/5882
 
 ### Current state
 
