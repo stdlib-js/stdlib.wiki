@@ -44,7 +44,7 @@ and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
 
 ### Completed work
 
-- https://github.com/stdlib-js/stdlib/pull/7833
+- [feat: add `lapack/base/dlarfb`](https://github.com/stdlib-js/stdlib/pull/7833)
 - https://github.com/stdlib-js/stdlib/pull/7797
 - https://github.com/stdlib-js/stdlib/pull/7784
 - https://github.com/stdlib-js/stdlib/pull/7686
