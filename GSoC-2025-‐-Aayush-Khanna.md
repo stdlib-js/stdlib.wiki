@@ -50,7 +50,7 @@ and `KASE[ offsetKASE ]` represents the element that we're passing by reference.
   Applies a block reflector to a general rectangular matrix from either the left or right side. This routine is crucial for blocked QR factorization algorithms, where multiple Householder reflectors are grouped together to improve cache efficiency and computational performance. It's an essential building block for high-performance implementations of QR decomposition and related matrix factorizations.
 
 - [feat: add `lapack/base/dorm2r`](https://github.com/stdlib-js/stdlib/pull/7797)  
-  Multiplies a general matrix by the orthogonal matrix Q from an LQ factorization determined by `dgelqf`. This routine is fundamental for solving overdetermined linear least squares problems and computing matrix pseudoinverses. The routine supports multiplication from either the left or right side and can apply Q or its transpose, making it versatile for various numerical algorithms.
+  Multiplies a general matrix by the orthogonal matrix Q from a QR factorization determined by `dgeqrf`. The routine supports multiplication from either the left or right side and can apply Q or its transpose, making it versatile for various numerical algorithms.
 
 - [feat: add `lapack/base/dorg2r`](https://github.com/stdlib-js/stdlib/pull/7784)  
   Generates all or part of the orthogonal matrix Q from a QR factorization computed by `dgeqrf`. This routine reconstructs the explicit Q matrix from the Householder reflectors stored in the output of QR factorization. It's essential when you need the actual orthogonal matrix for applications like computing orthonormal bases, solving linear systems, or performing eigenvalue computations.
