@@ -198,10 +198,10 @@ c_sgemv_ndarray( trans, M, N, alpha, \*A, sa1, sa2, oa, \*X, sx, ox, beta, \*Y, 
   - [6566: feat: add c implementation for blas/base/dsyr](https://github.com/stdlib-js/stdlib/pull/6566)
   - [7127: feat: add c implementation for blas/base/ssyr](https://github.com/stdlib-js/stdlib/pull/7127)
 
-The above two routines perform the symmetric rank 1 operation `A = α*x*x^T + A` where `α` is a scalar, `x` is an `N` element vector, and `A` is an `N` by `N` symmetric matrix.
+The above two routines perform the symmetric rank 1 operation `A = α*x*x^T + A` where `α` is a scalar, `x` is an `N` element vector, and `A` is an `N` by `N` symmetric matrix. The reference LAPACK implementation contains parameters:
 ```
-dsyr( uplo, n, alpha, x, strideX, a, lda ) (double-precision)
-ssyr( uplo, n, alpha, x, strideX, a, lda )  (single-precision)
+dsyr( uplo, N, alpha, x, strideX, a, lda ) (double-precision)
+ssyr( uplo, N, alpha, x, strideX, a, lda )  (single-precision)
 ```
 Native C implementation:
 ```c
@@ -220,18 +220,18 @@ The above routine perform the rank 1 operation `A = α*x*y^T + A`, where `α` is
 
 Native JavaScript implementation:
 ```javascript
-gger( order, M, N, α, x, sx, y, sy, A, lda )
+gaxpy( N, alpha, x, strideX, y, strideY )
 ```
 Ndarray JavaScript implementation:
 ```javascript
-gger.ndarray( M, N, α, x, sx, ox, y, sy, oy, A, sa1, sa2, oa )
+gaxpy.ndarray( N, alpha, x, strideX, offsetX, y, strideY, offsetY )
 ```
 
 The intention of this implementation is to add accessor support for the generic package as we do in other generic packages. I wanted to maintain a clean structure of the packages before moving on to a new one.
 
   - [7287: feat: add blas/base/igamax](https://github.com/stdlib-js/stdlib/pull/7287)
 
-Find the index of the first element having the maximum absolute value.
+The above routine find the index of the first element having the maximum absolute value.
 
 Native JavaScript implementation:
 ```javascript
@@ -240,6 +240,47 @@ igamax( N, x, strideX )
 Ndarray JavaScript implementation:
 ```javascript
 igamax.ndarray( N, x, strideX, offsetX )
+```
+
+  - [7594: feat: add c implementation for blas/base/zaxpy](https://github.com/stdlib-js/stdlib/pull/7594)
+
+The above routine scale a double-precision complex floating-point vector by a double-precision complex floating-point constant and add the result to a double-precision complex floating-point vector. The reference LAPACK implementation contains parameters:
+```
+zaxpy( N, alpha, x, strideX, y, strideY ) (double-precision)
+```
+Native C implementation:
+```c
+c_zaxpy( N, alpha, \*X, strideX, \*Y, strideY )
+```
+Ndarray C implementation:
+```c
+c_zaxpy_ndarray( N, alpha, \*X, strideX, offsetX, \*Y, strideY, offsetY )
+```
+
+  - [7629: feat: add blas/base/gger](https://github.com/stdlib-js/stdlib/pull/7629)
+
+The above routine perform the rank 1 operation `A = α*x*y^T + A`, where `α` is a scalar, `x` is an `M` element vector, `y` is an `N` element vector, and `A` is an `M` by `N` matrix.
+
+Native JavaScript implementation:
+```javascript
+gger( order, M, N, α, x, sx, y, sy, A, lda )
+```
+Ndarray JavaScript implementation:
+```javascript
+gger.ndarray( M, N, α, x, sx, ox, y, sy, oy, A, sa1, sa2, oa )
+```
+
+  - [7697: feat: add blas/base/ggemv](https://github.com/stdlib-js/stdlib/pull/7697)
+
+The above two routines perform one of the matrix-vector operations `y = α*A*x + β*y` or `y = α*A^T*x + β*y`, where `α` and `β` are scalars, `x` and `y` are vectors, and `A` is an `M` by `N` matrix.
+
+Native JavaScript implementation:
+```javascript
+ggemv( order, trans, M, N, α, A, LDA, x, sx, β, y, sy )
+```
+Ndarray JavaScript implementation:
+```javascript
+ggemv.ndarray( trans, M, N, α, A, sa1, sa2, oa, x, sx, ox, β, y, sy, oy )
 ```
 
 ### Current state
