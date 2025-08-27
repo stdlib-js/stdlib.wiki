@@ -76,11 +76,76 @@ offsetA = 1
 ```
 With the initial offset, we reach the position of 1 in the array representation, and using the sa1 (1-->6) and sa2 (1-->2) we perform the required operation seamlessly.
 
-Once the implementation was ready for a package, the next step was adding test suites. However, most existing BLAS implementation test suites were neither comprehensive nor extensive. But again there were reference implementations for me done by previous contributors and that helped me to create comprehensive test suites. Also I have ensured 100% test coverage. Also, side by side, I tried to complete 100% test coverage for the existing packages. Also, given our unique ndarray implementation covering all edge cases, particularly validating how the custom strides, offsets, and other parameters interacted was important. Thus, each of the possible combinations for the variation of the parameters involved was checked, and now we can claim that we have a robust test suite available for our routines. Also, the test coverage report script command helped me a lot
+Once the implementation was ready for a package, the next step was adding test suites. However, most existing BLAS implementation test suites were neither comprehensive nor extensive. But again there were reference implementations for me done by previous contributors and that helped me to create comprehensive test suites. Also I have ensured 100% test coverage. Also, side by side, I tried to complete 100% test coverage for the existing packages. Also, given our unique ndarray implementation covering all edge cases, particularly validating how the custom strides, offsets, and other parameters interacted was important. Thus, each of the possible combinations for the variation of the parameters involved was checked, and now we can claim that we have a robust test suite available for our routines. Also, the test coverage report script command helped me a lot.
 
 Test coverage report command:
 ```javascript
+$ make test-cov TESTS_FILTER=".*/math/base/special/floorn/.*"
+```
 
+The one trick I used to use to generate test suited is writing my own custom C code using `cblas` and give my required inputs as parameters.
+
+This is the example custom code for:
+```c
+/**
+* Example usage of CBLAS zgemv
+*
+* Performs y := alpha*A*x + beta*y
+*/
+
+#include <stdio.h>
+#include <complex.h>
+#include <cblas.h>
+
+int main() {
+    // Matrix dimensions
+    int m = 2;  // rows
+    int n = 2;  // cols
+
+    // Scalars
+    double complex alpha = 1.0 + 0.0*I;
+    double complex beta  = 0.0 + 0.0*I;
+
+    // Matrix A (row-major order)
+    double complex A[] = {
+        1.0 + 1.0*I,  2.0 + 2.0*I,  3.0 + 3.0*I,
+        4.0 + 4.0*I
+    };
+
+    // Vector x (length n)
+    double complex x[] = { 1.0 + 2.0*I, 3.0 + 4.0*I };
+
+    // Vector y (length m)
+    double complex y[] = { 0.0 + 0.0*I, 0.0 + 0.0*I };
+
+    // Perform y := alpha*A*x + beta*y
+    // Using Row-major, No transpose
+    cblas_zgemv(
+        CblasRowMajor,     // Row-major storage
+        CblasNoTrans,      // No transpose
+        m, n,              // Dimensions of A
+        &alpha, A, n,      // alpha, A, lda = n
+        x, 1,              // x, incx
+        &beta, y, 1        // beta, y, incy
+    );
+
+    // Print result
+    printf("Result y = [%.2f%+.2fi, %.2f%+.2fi]\n",
+           creal(y[0]), cimag(y[0]),
+           creal(y[1]), cimag(y[1]));
+
+    return 0;
+}
+```
+
+The same follows for the other Level 2 routines as mentioned above the operation might look similar but the matrix representation varied along packages.
+
+There exist sets such as:
+
+ - SGEMV - where A is an MXN matrix.
+ - SSYMV - where A is an NXN matrix.
+ - STPMV - where A is an NXN matrix supplied as a packed form
+ - STBMV - where A is an NXN band matrix
 
 ### Completed work
 
