@@ -51,6 +51,36 @@ Similar to the ndarray implementation for the Level 1 routine, we have an offset
 These parameters give users full flexibility to utilize the BLAS implementation as needed, even allowing for negative stride values depending on the use case. At each stage of implementation, the idea was to reduce code duplication and maintain cache optimality.
 
 Ndarray implementation signature:
+```javascript
+sgemv( trans, M, N, alpha, A, strideA1, strideA2, offsetA, x, strideX, offsetX, beta, y, strideY, offsetY )
+```
+A short example to understand how stride parameters for matrix A operate:
+```
+A = [ 999.0, 1.0, 999.0, 2.0, 999.0, 3.0 ], 
+    [ 999.0, 4.0, 999.0, 5.0, 999.0, 6.0 ], 
+    [ 999.0, 7.0, 999.0, 8.0, 999.0, 9.0 ],
+
+A = [ 999.0, 1.0, 999.0, 2.0, 999.0, 3.0, 999.0, 4.0, 999.0, 5.0, 999.0, 6.0, 999.0, 7.0, 999.0, 8.0, 999.0, 9.0 ] (row-major)
+```
+Now let's say our required sub-matrix for operation is:
+```
+A = [ 1, 2, 3 ],
+    [ 4, 5, 6 ],
+    [ 7, 8, 9 ]
+```
+Hence, the stride parameters along with offset give flexibility here.
+```
+sa1 = 6
+sa2 = 2
+offsetA = 1
+```
+With the initial offset, we reach the position of 1 in the array representation, and using the sa1 (1-->6) and sa2 (1-->2) we perform the required operation seamlessly.
+
+Once the implementation was ready for a package, the next step was adding test suites. However, most existing BLAS implementation test suites were neither comprehensive nor extensive. But again there were reference implementations for me done by previous contributors and that helped me to create comprehensive test suites. Also I have ensured 100% test coverage. Also, side by side, I tried to complete 100% test coverage for the existing packages. Also, given our unique ndarray implementation covering all edge cases, particularly validating how the custom strides, offsets, and other parameters interacted was important. Thus, each of the possible combinations for the variation of the parameters involved was checked, and now we can claim that we have a robust test suite available for our routines. Also, the test coverage report script command helped me a lot
+
+Test coverage report command:
+```javascript
+
 
 ### Completed work
 
