@@ -21,7 +21,7 @@ Native Implementation Level 1 Signature:
 sswap( N, x, strideX, y, strideY )
 ```
 Ndarray Implementation Level 1 Signature:
-```
+```javascript
 sswap( N, x, strideX, offsetX, y, strideY, offsetY )
 ```
 This additional offset parameter in the ndarray implementation gives the user the freedom to select their starting index for the operation along with the stride.
