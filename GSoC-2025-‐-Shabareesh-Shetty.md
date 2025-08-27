@@ -283,6 +283,52 @@ Ndarray JavaScript implementation:
 ggemv.ndarray( trans, M, N, α, A, sa1, sa2, oa, x, sx, ox, β, y, sy, oy )
 ```
 
+  - [7738: feat: add blas/base/gsyr](https://github.com/stdlib-js/stdlib/pull/7697)
+
+The above two routines perform the symmetric rank 1 operation `A = α*x*x^T + A` where `α` is a scalar, `x` is an `N` element vector, and `A` is an `N` by `N` symmetric matrix.
+
+Native JavaScript implementation:
+```javascript
+gsyr( order, uplo, N, α, x, sx, A, LDA )
+```
+Ndarray JavaScript implementation:
+```javascript
+gsyr.ndarray( uplo, N, α, x, sx, ox, A, sa1, sa2, oa )
+```
+
+  - [7847: feat: add blas/base/ggemm](https://github.com/stdlib-js/stdlib/pull/7847)
+
+The above two routines perform the matrix-matrix operation `C = α*op(A)*op(B) + β*C` where `op(X)` is either `op(X) = X` or `op(X) = X^T`, `α` and `β` are scalars, `A`, `B`, and `C` are matrices, with `op(A)` an `M` by `K` matrix, `op(B)` a `K` by `N` matrix, and `C` an `M` by `N` matrix.
+
+Native JavaScript implementation:
+```javascript
+ggemm( ord, ta, tb, M, N, K, α, A, lda, B, ldb, β, C, ldc )
+```
+Ndarray JavaScript implementation:
+```javascript
+ggemm.ndarray( ta, tb, M, N, K, α, A, sa1, sa2, oa, B, sb1, sb2, ob, β, C, sc1, sc2, oc )
+```
+
+Apart from these implementations I also carried out some refactoring, cleanups, adding test cases and so on. These were not that critical to implement but were required to maintain a clean `BLAS` repository.
+
+These are the list of things I did:
+- [7124: test: add test cases for blas/base/dgemv](https://github.com/stdlib-js/stdlib/pull/7124)
+- [7125: test: add test cases for blas/base/sgemv](https://github.com/stdlib-js/stdlib/pull/7125)
+- [7128: test: add test cases for blas/base/dsyr](https://github.com/stdlib-js/stdlib/pull/7128)
+- [7131: test: add test cases for blas/base/ssyr](https://github.com/stdlib-js/stdlib/pull/7131)
+- [7132: test: add test cases for blas/base/dsyr2](https://github.com/stdlib-js/stdlib/pull/7132)
+- [7133: test: add test cases for blas/base/ssyr2](https://github.com/stdlib-js/stdlib/pull/7133)
+- [7163: test: add test cases for blas/base/dtrmv](https://github.com/stdlib-js/stdlib/pull/7163)
+- [7164: test: add test cases for blas/base/strmv](https://github.com/stdlib-js/stdlib/pull/7164)
+- [7165: test: add test cases for blas/base/dtrsv](https://github.com/stdlib-js/stdlib/pull/7165)
+- [7166: test: add test cases for blas/base/strsv](https://github.com/stdlib-js/stdlib/pull/7166)
+- [7168: docs: change package naming and examples for complex/float32/base/sub](https://github.com/stdlib-js/stdlib/pull/7168)
+- [7169: docs: change package naming and examples for complex/float32/base/add](https://github.com/stdlib-js/stdlib/pull/7169)
+- [7176: docs: change variable naming for blas/base/scnrm2](https://github.com/stdlib-js/stdlib/pull/7176)
+- [7180: docs: change examples for complex/float64/base/div](https://github.com/stdlib-js/stdlib/pull/7180)
+- [7190: test: change structure of fixtures for blas/base/dtrmv](https://github.com/stdlib-js/stdlib/pull/7190)
+- [7191: docs: change examples for complex/float64/base/mul-add](https://github.com/stdlib-js/stdlib/pull/7191)
+
 ### Current state
 
 TODO: add a summary of the current state of the project.
