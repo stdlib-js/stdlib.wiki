@@ -214,6 +214,33 @@ c_dsyr_ndarray( uplo, N, alpha, \*X, sx, ox, \*A, sa1, sa2, oa )
 c_ssyr_ndarray( uplo, N, alpha, \*X, sx, ox, \*A, sa1, sa2, oa )
 ```
 
+  - [7244: feat: add support for accessor arrays blas/base/gaxpy](https://github.com/stdlib-js/stdlib/pull/7244)
+
+The above routine perform the rank 1 operation `A = α*x*y^T + A`, where `α` is a scalar, `x` is an `M` element vector, `y` is an `N` element vector, and `A` is an `M` by `N` matrix.
+
+Native JavaScript implementation:
+```javascript
+gger( order, M, N, α, x, sx, y, sy, A, lda )
+```
+Ndarray JavaScript implementation:
+```javascript
+gger.ndarray( M, N, α, x, sx, ox, y, sy, oy, A, sa1, sa2, oa )
+```
+
+The intention of this implementation is to add accessor support for the generic package as we do in other generic packages. I wanted to maintain a clean structure of the packages before moving on to a new one.
+
+  - [7287: feat: add blas/base/igamax](https://github.com/stdlib-js/stdlib/pull/7287)
+
+Find the index of the first element having the maximum absolute value.
+
+Native JavaScript implementation:
+```javascript
+igamax( N, x, strideX )
+```
+Ndarray JavaScript implementation:
+```javascript
+igamax.ndarray( N, x, strideX, offsetX )
+```
 
 ### Current state
 
