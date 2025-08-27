@@ -147,6 +147,8 @@ There exist sets such as:
  - STPMV - where A is an NXN matrix supplied as a packed form
  - STBMV - where A is an NXN band matrix
 
+After getting a few of the real single and double-precision routines over the finish line, I moved on to implementing a Level 2 complex routine: ([zher](https://www.netlib.org/lapack/explore-html/dc/d82/group__her_gaf848c3e119d49365476615e0850bbe5b.html)). This was one of the most challenging part for me as there were no reference implementations and that was the reason I wanted to implement these, so that I can create reference implementations for the future. I also tried to implement ([zher2](https://netlib.org/lapack/explore-html//dd/de5/group__her2_ga565bc80dabd392f5a1cb900768b21db4.html)) which is another complex Level 2 routine.
+
 ### Completed work
 
 TODO: include a list of links to all relevant PRs along with a short description for each. For small bug fix PRs, you can group them together and describe them as, e.g., "various maintenance work".
