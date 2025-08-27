@@ -161,6 +161,13 @@ Ndarray implementation signature:
 dsymm( side, uplo, M, N, α, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, β, C, strideC1, strideC2, offsetC )
 ```
 
+Also during this period I also implemented some generic packages too which was out of the scope of the tracking issue [#2039](https://github.com/stdlib-js/stdlib/issues/2039) but it is really important for us, in the process of building higher level APIs. I moved to implement this as my mentors suggested me and after implementing some, I understood the importance of it.
+
+Ndarray implementation signature:
+```javascript
+gger.ndarray( M, N, α, x, strideX, offsetX, y, strideY, offsetY, A, strideA1, strideA2, offsetA )
+```
+
 In the meantime, I also made some mistakes, got the roadmap from the mentors, took a step back, changed my implementation techniques and I again come back stronger. One of the mistake was I used to implement routines in a rush without getting reviewed, with guidance and understanding, I slowed down a bit and started doing taking some steps to reduce error and get better implementation.
 
 This is what my GSoC workflow looks like. Each and every package I implemented has different stories behind. As well as many of them has various supports from the mentors. The thing I liked the most in this workflow is the shift in the thinking of my mind from finding problems and thinking the solution to actually implementing it and testing it out.
@@ -169,7 +176,44 @@ This is what my GSoC workflow looks like. Each and every package I implemented h
 
 Merged PRs:
  
+  - [7013: feat: add c implementation for blas/base/dgemv](https://github.com/stdlib-js/stdlib/pull/7013)
   - [6984: feat: add c implementation for blas/base/sgemv](https://github.com/stdlib-js/stdlib/pull/6984)
+
+The above two routines perform one of the matrix-vector operations `y = α*A*x + β*y` or `y = α*A^T*x + β*y`, where `α` and `β` are scalars, `x` and `y` are vectors, and `A` is an `M` by `N` matrix. The reference LAPACK implementation contains parameters:
+```
+dgemv( trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY ) (double-precision)
+sgemv( trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY ) (single-precision)
+```
+Native C implementation:
+```c
+c_dgemv( layout, trans, M, N, alpha, \*A, LDA, \*X, strideX, beta, \*Y, strideY )
+c_sgemv( layout, trans, M, N, alpha, \*A, LDA, \*X, strideX, beta, \*Y, strideY )
+```
+Ndarray C implementation:
+```c
+c_dgemv_ndarray( trans, M, N, alpha, \*A, sa1, sa2, oa, \*X, sx, ox, beta, \*Y, sy, oy )
+c_sgemv_ndarray( trans, M, N, alpha, \*A, sa1, sa2, oa, \*X, sx, ox, beta, \*Y, sy, oy )
+```
+
+  - [6566: feat: add c implementation for blas/base/dsyr](https://github.com/stdlib-js/stdlib/pull/6566)
+  - [7127: feat: add c implementation for blas/base/ssyr](https://github.com/stdlib-js/stdlib/pull/7127)
+
+The above two routines perform the symmetric rank 1 operation `A = α*x*x^T + A` where `α` is a scalar, `x` is an `N` element vector, and `A` is an `N` by `N` symmetric matrix.
+```
+dsyr( uplo, n, alpha, x, strideX, a, lda ) (double-precision)
+ssyr( uplo, n, alpha, x, strideX, a, lda )  (single-precision)
+```
+Native C implementation:
+```c
+c_dsyr( layout, uplo, N, alpha, \*X, sx, \*A, LDA )
+c_ssyr( layout, uplo, N, alpha, \*X, sx, \*A, LDA )
+```
+Ndarray C implementation:
+```c
+c_dsyr_ndarray( uplo, N, alpha, \*X, sx, ox, \*A, sa1, sa2, oa )
+c_ssyr_ndarray( uplo, N, alpha, \*X, sx, ox, \*A, sa1, sa2, oa )
+```
+
 
 ### Current state
 
