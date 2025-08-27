@@ -385,6 +385,18 @@ This is the list of things I did:
 - [7829: docs: fix function alias in example](https://github.com/stdlib-js/stdlib/pull/7829)
 - [7895: test: add user reference matrix](https://github.com/stdlib-js/stdlib/pull/7895)
 
+The list above consists of PRs that are merged after the commencement of the GSoC period. There are a few routines which I worked and were merged before this period such as that for csscal, etc.
+
+Open PRs:
+  - [6847: feat: add blas/base/zdotc](https://github.com/stdlib-js/stdlib/pull/6847)
+  - [6862: feat: add blas/base/dtbmv](https://github.com/stdlib-js/stdlib/pull/6862)
+  - [7016: feat: add c implementation for blas/base/dtrmv](https://github.com/stdlib-js/stdlib/pull/7016)
+  - [7086: feat: add c and fortran implementation for blas/base/zdscal](https://github.com/stdlib-js/stdlib/pull/7086)
+  - [7119: feat: add blas/base/zher](https://github.com/stdlib-js/stdlib/pull/7119)
+  - [7157: feat: add c implementation for blas/base/dtrsv](https://github.com/stdlib-js/stdlib/pull/7157)
+  - [7257: feat: add blas/base/zher2](https://github.com/stdlib-js/stdlib/pull/7257)
+  - [7284: feat: add blas/base/grot](https://github.com/stdlib-js/stdlib/pull/7284)
+
 ### Current state
 
 TODO: add a summary of the current state of the project.
