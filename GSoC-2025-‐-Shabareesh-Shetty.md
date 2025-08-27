@@ -311,7 +311,7 @@ ggemm.ndarray( ta, tb, M, N, K, α, A, sa1, sa2, oa, B, sb1, sb2, ob, β, C, sc1
 
 Apart from these implementations I also carried out some refactoring, cleanups, adding test cases and so on. These were not that critical to implement but were required to maintain a clean `BLAS` repository.
 
-These are the list of things I did:
+This is the list of things I did:
 - [7124: test: add test cases for blas/base/dgemv](https://github.com/stdlib-js/stdlib/pull/7124)
 - [7125: test: add test cases for blas/base/sgemv](https://github.com/stdlib-js/stdlib/pull/7125)
 - [7128: test: add test cases for blas/base/dsyr](https://github.com/stdlib-js/stdlib/pull/7128)
@@ -328,6 +328,20 @@ These are the list of things I did:
 - [7180: docs: change examples for complex/float64/base/div](https://github.com/stdlib-js/stdlib/pull/7180)
 - [7190: test: change structure of fixtures for blas/base/dtrmv](https://github.com/stdlib-js/stdlib/pull/7190)
 - [7191: docs: change examples for complex/float64/base/mul-add](https://github.com/stdlib-js/stdlib/pull/7191)
+- [7192: docs: change examples for complex/float64/base/sub](https://github.com/stdlib-js/stdlib/pull/7192)
+- [7193: docs: change variable naming for blas/base/scasum](https://github.com/stdlib-js/stdlib/pull/7193)
+- [7196: docs: update examples for complex/float64/base/scale](https://github.com/stdlib-js/stdlib/pull/7196)
+- [7207: refactor: rename variable in blas/base/saxpy](https://github.com/stdlib-js/stdlib/pull/7207)
+- [7208: refactor: rename variable in blas/base/sdsdot](https://github.com/stdlib-js/stdlib/pull/7208)
+- [7209: refactor: rename variable in blas/base/srotg](https://github.com/stdlib-js/stdlib/pull/7209)
+- [7210: refactor: rename variable in blas/base/sdot](https://github.com/stdlib-js/stdlib/pull/7210)
+- [7212: refactor: rename variable in blas/base/sasumpw](https://github.com/stdlib-js/stdlib/pull/7212)
+- [7213: refactor: rename variable in blas/base/scusumkbn](https://github.com/stdlib-js/stdlib/pull/7213)
+- [7248: refactor: rename variable in blas/base/snansumkbn](https://github.com/stdlib-js/stdlib/pull/7248)
+- [7249: refactor: rename variable in blas/base/snansumkbn2](https://github.com/stdlib-js/stdlib/pull/7249)
+- [7250: refactor: rename variable in blas/base/](https://github.com/stdlib-js/stdlib/pull/7250)
+- [7252: test: change structure of fixtures for blas/base/strmv](https://github.com/stdlib-js/stdlib/pull/7252)
+- [7253: docs: update examples for complex/float64/base/add](https://github.com/stdlib-js/stdlib/pull/7253)
 
 ### Current state
 
