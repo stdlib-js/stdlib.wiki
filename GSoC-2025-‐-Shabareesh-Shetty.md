@@ -14,7 +14,44 @@ I tried to implement the same approach as I mentioned in the [proposal](https://
 
 ## Project recap
 
-During the community bonding period, I began coding by focusing on the BLAS Level 2 routines, as outlined in tracking issue [#2039](https://github.com/stdlib-js/stdlib/issues/2039). I initially started with C implementation of the Level 2 packages because I started gaining grip on the C implementations in the pre GSoC period and also because they had a higher priority. The complex routines at the initial stages were challenging to grasp, but after working on a few packages, I became used to them. Implementing C/Fortran was initially challenging, but with understanding and practice, things became easier eventually. Thus, single- and double-precision routines were implemented entirely within the decided timeframe. The complex single- and double-precision routines that are independent of other BLAS routines have also been fully implemented, including their C and Fortran implementations. However, due to the ongoing development of the tooling required for integrating packages across C and Fortran, a few of the complex Level 1 routines remain.
+During the community bonding period, I began coding by focusing on the BLAS Level 2 routines, which involve matrix-vector operations, as outlined in tracking issue [#2039](https://github.com/stdlib-js/stdlib/issues/2039). I initially started with C implementation of the Level 2 packages because I started gaining grip on the C implementations in the pre GSoC period and also because they had a higher priority. Parallelly, I tried to implement level 1 complex routines and it went better than I expected. Implementing Fortran was initially challenging, but when I started reading the existing code as well as with some practice it seemed to be bit easier than before. Also I have made contributions for the JavaScript implementation which I had a good grip, but those were less prioritized as some of them required R&D, as they were new types of packaged especially banded matrices.
+
+Native Implementation Level 1 Signature:
+```javascript
+sswap( N, x, strideX, y, strideY )
+```
+Ndarray Implementation Level 1 Signature:
+```
+sswap( N, x, strideX, offsetX, y, strideY, offsetY )
+```
+This additional offset parameter in the ndarray implementation gives the user the freedom to select their starting index for the operation along with the stride.
+
+There were only 2 packages remaining to be implemented in level 1 real routines and I tried cover those and they are in the reviewing stage.
+
+In level 2 routines, we have an additional parameter which is `order`. The existing reference LAPACK implementation is Fortran-based and hence follows a column-major layout by default. However, in JavaScript, we can provide the user with the freedom to choose whether they want to pass the matrix in a row-major or column-major order. This flexibility is important since matrices are represented as arrays in JavaScript, ensuring contiguous memory allocation. However, the key innovation comes after this. It became a bit easy for me as there were existing similar implementations in the repository, but things became challenging when moving to banded matrices.
+
+This is a small example:
+```
+A = [ 1, 2, 3 ]
+    [ 4, 5, 6 ] (2X3)
+A = [ 1, 2, 3, 4, 5, 6 ] (row-major)
+A = [ 1, 4, 2, 5, 3, 6 ] (column-major)
+```
+Native Implementation Level 2 Signature:
+```javascript
+sgemv( trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
+```
+```javascript
+sgemv( order, trans, M, N, alpha, A, lda, x, strideX, beta, y, strideY )
+```
+Similar to the ndarray implementation for the Level 1 routine, we have an offset parameter associated with the matrix and the vector. Additionally, there are use cases where we need to perform operations on a specific submatrix within a larger global matrix. To accommodate this, our ndarray implementation includes the following parameters:
+
+ - sa1: stride along the first dimension of matrix A.
+ - sa2: stride along the second dimension of matrix A.
+These parameters give users full flexibility to utilize the BLAS implementation as needed, even allowing for negative stride values depending on the use case. At each stage of implementation, the idea was to reduce code duplication and maintain cache optimality.
+
+Ndarray implementation signature:
+
 ### Completed work
 
 TODO: include a list of links to all relevant PRs along with a short description for each. For small bug fix PRs, you can group them together and describe them as, e.g., "various maintenance work".
