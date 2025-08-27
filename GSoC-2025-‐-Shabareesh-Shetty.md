@@ -309,6 +309,19 @@ Ndarray JavaScript implementation:
 ggemm.ndarray( ta, tb, M, N, K, α, A, sa1, sa2, oa, B, sb1, sb2, ob, β, C, sc1, sc2, oc )
 ```
 
+Out of the scope of `BLAS`, I have made a contribution in other repository too.
+
+  - [7301: feat: refactor and add native addon for complex/float64/conj(https://github.com/stdlib-js/stdlib/pull/7301)
+
+The above package return the [complex conjugate][complex-conjugate] of a double-precision complex floating-point number.
+
+JavaScript implementation:
+```javascript
+conj( z )
+```
+
+This contribution is done to add native adding as it was missing in this package.
+
 Apart from these implementations I also carried out some refactoring, cleanups, adding test cases and so on. These were not that critical to implement but were required to maintain a clean `BLAS` repository.
 
 This is the list of things I did:
@@ -342,6 +355,35 @@ This is the list of things I did:
 - [7250: refactor: rename variable in blas/base/](https://github.com/stdlib-js/stdlib/pull/7250)
 - [7252: test: change structure of fixtures for blas/base/strmv](https://github.com/stdlib-js/stdlib/pull/7252)
 - [7253: docs: update examples for complex/float64/base/add](https://github.com/stdlib-js/stdlib/pull/7253)
+- [7264: docs: update examples for complex/float64/base/identity](https://github.com/stdlib-js/stdlib/pull/7264)
+- [7265: docs: update examples for complex/float64/base/mul](https://github.com/stdlib-js/stdlib/pull/7265)
+- [7266: docs: update examples for complex/float64/base/div](https://github.com/stdlib-js/stdlib/pull/7266)
+- [7267: docs: update examples for complex/float64/base/mul-add](https://github.com/stdlib-js/stdlib/pull/7267)
+- [7270: docs: update examples for complex/float64/base/neg](https://github.com/stdlib-js/stdlib/pull/7270)
+- [7271: docs: update examples for complex/float64/base/sub](https://github.com/stdlib-js/stdlib/pull/7271)
+- [7288: docs: update examples for complex/float32/base/add](https://github.com/stdlib-js/stdlib/pull/7288)
+- [7289: docs: update examples for complex/float32/base/identity](https://github.com/stdlib-js/stdlib/pull/7289)
+- [7290: docs: update examples for complex/float32/base/mul](https://github.com/stdlib-js/stdlib/pull/7290)
+- [7291: docs: update examples for complex/float32/base/neg](https://github.com/stdlib-js/stdlib/pull/7291)
+- [7292: docs: update examples for complex/float32/base/scale](https://github.com/stdlib-js/stdlib/pull/7292)
+- [7293: docs: update examples for complex/float32/base/sub](https://github.com/stdlib-js/stdlib/pull/7293)
+- [7294: docs: update examples for complex/float32/conj](https://github.com/stdlib-js/stdlib/pull/7294)
+- [7295: docs: update examples for complex/float64/conj](https://github.com/stdlib-js/stdlib/pull/7295)
+- [7399: docs: update jsdoc for blas/base/csscal](https://github.com/stdlib-js/stdlib/pull/7399)
+- [7401: fix: use appropriate variable in error message](https://github.com/stdlib-js/stdlib/pull/7401)
+- [7449: test: update test expected values](https://github.com/stdlib-js/stdlib/pull/7449)
+- [7536: docs: fix data type](https://github.com/stdlib-js/stdlib/pull/7536)
+- [7557: test: add appropriate values in test cases](https://github.com/stdlib-js/stdlib/pull/7557)
+- [7631: docs: use appropriate data type in string interpolation](https://github.com/stdlib-js/stdlib/pull/7631)
+- [7689: refactor: update include header guards for blas/base/dsyr](https://github.com/stdlib-js/stdlib/pull/7689)
+- [7691: docs: fix method invocation in example](https://github.com/stdlib-js/stdlib/pull/7691)
+- [7708: refactor: update include header guards for single precision complex package](https://github.com/stdlib-js/stdlib/pull/7708)
+- [7709: refactor: update include header guards for double precision complex package](https://github.com/stdlib-js/stdlib/pull/7709)
+- [7710: refactor: update include header guards for single precision real package](https://github.com/stdlib-js/stdlib/pull/7710)
+- [7711: refactor: update include header guards for double precision real package](https://github.com/stdlib-js/stdlib/pull/7711)
+- [7732: bench: update parameters for ndarray benchmarking](https://github.com/stdlib-js/stdlib/pull/7732)
+- [7829: docs: fix function alias in example](https://github.com/stdlib-js/stdlib/pull/7829)
+- [7895: test: add user reference matrix](https://github.com/stdlib-js/stdlib/pull/7895)
 
 ### Current state
 
