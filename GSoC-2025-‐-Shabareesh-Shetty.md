@@ -149,9 +149,27 @@ There exist sets such as:
 
 After getting a few of the real single and double-precision routines over the finish line, I moved on to implementing a Level 2 complex routine: ([zher](https://www.netlib.org/lapack/explore-html/dc/d82/group__her_gaf848c3e119d49365476615e0850bbe5b.html)). This was one of the most challenging part for me as there were no reference implementations and that was the reason I wanted to implement these, so that I can create reference implementations for the future. I also tried to implement ([zher2](https://netlib.org/lapack/explore-html//dd/de5/group__her2_ga565bc80dabd392f5a1cb900768b21db4.html)) which is another complex Level 2 routine.
 
+Ndarray implementation signature:
+```javascript
+zher( uplo, N, α, x, strideX, offsetX, A, sa1, sa2, offsetA )
+```
+
+After doing some work here, I moved to level 3 real routines, in the beginning it felt quite difficult, but thanks to the reference package `dgemm` as well as guidance from mentors, as time went it became easier and I implemented for all level 3 real routines as per the tracking issue [#2039](https://github.com/stdlib-js/stdlib/issues/2039) and they are in the reviewing stages. The challenging part was building test suites but I tried figure out those with my custom code as well as mentor guidance.
+
+Ndarray implementation signature:
+```javascript
+dsymm( side, uplo, M, N, α, A, strideA1, strideA2, offsetA, B, strideB1, strideB2, offsetB, β, C, strideC1, strideC2, offsetC )
+```
+
+In the meantime, I also made some mistakes, got the roadmap from the mentors, took a step back, changed my implementation techniques and I again come back stronger. One of the mistake was I used to implement routines in a rush without getting reviewed, with guidance and understanding, I slowed down a bit and started doing taking some steps to reduce error and get better implementation.
+
+This is what my GSoC workflow looks like. Each and every package I implemented has different stories behind. As well as many of them has various supports from the mentors. The thing I liked the most in this workflow is the shift in the thinking of my mind from finding problems and thinking the solution to actually implementing it and testing it out.
+
 ### Completed work
 
-TODO: include a list of links to all relevant PRs along with a short description for each. For small bug fix PRs, you can group them together and describe them as, e.g., "various maintenance work".
+Merged PRs:
+ 
+  - [6984: feat: add c implementation for blas/base/sgemv](https://github.com/stdlib-js/stdlib/pull/6984)
 
 ### Current state
 
