@@ -254,18 +254,18 @@ A utility for resolving the correct **input casting data type** for a binary ope
 
 ## Completed Work
 
-#### 1. Array Convenience Wrappers
+**1. Array Convenience Wrappers**
 
 * **Status**: Completed, except for a few packages.
 * **PRs**: [Array Packages](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/stats/array)  
 * **Pending Packages**: `cumax`, `cumaxabs`, `cumin`, `cuminabs`
 
-#### 2. C ndarray Implementation
+**2. C ndarray Implementation**
 
 * **Status**: Completed.
 * **PRs**: [C ndarray Interface Implementation](https://github.com/stdlib-js/stdlib/pulls?page=1&q=is%3Apr+author%3Agururaj1512+add+C+ndarray+interface)  
 
-#### 3. Lower-Level ndarray Reduction Kernels
+**3. Lower-Level ndarray Reduction Kernels**
 
 * **Status**: Few packages are still to be worked on.
 * **PRs**:  
@@ -274,29 +274,29 @@ A utility for resolving the correct **input casting data type** for a binary ope
   * [binary-input-casting-dtype](https://github.com/stdlib-js/stdlib/pull/7904)  
   * [binary-reduce-strided1d-dispatch-factory](https://github.com/stdlib-js/stdlib/pull/7950)
 
-#### 4. Generic Datatype Packages in `stats/strided/*`
+**4. Generic Datatype Packages in `stats/strided/*`**
 
 * **Status**: Completed.  
 * **Notes**: Added accessor array support to all generic datatype packages.
 
 ## Current State
 
-#### 1. Array Convenience Wrappers
+**1. Array Convenience Wrappers**
 
 * **Pending**: `cumax`, `cumaxabs`, `cumin`, `cuminabs` remain due to unclear behavior.
 
-#### 2. C ndarray Implementation
+**2. C ndarray Implementation**
 
 * **Pending**: `snanvariance*` and `snanstdev*` blocked by reliance on `blas/ext/base/snannsumpw`.  
 * **Issue**: Numerical safety concerns since float32 max safe integer is too small for large arrays.
 
-#### 3. Migration
+**3. Migration**
 
 * **Pending**: Some packages still need migration from `stats/base/*` to `stats/strided/*`.
 
 ## What Remains
 
-#### 1D ndarray Packages, High-Level ndarray Reduction APIs
+**1D ndarray Packages, High-Level ndarray Reduction APIs**
 
 * **PRs**: [ndarray Packages](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/stats/base/ndarray), [Reduction APIs](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/stats/base)
 * **Note**: The **1D ndarray packages** goes hand-in-hand with building **high-level ndarray reduction APIs** in the stats/* namespace, which simplify multi-dimensional computations. These APIs are key to simplifying multi-dimensional reductions, but are progressing at a slower pace.
