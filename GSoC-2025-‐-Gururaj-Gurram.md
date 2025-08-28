@@ -42,7 +42,7 @@ The C ndarray implementation introduces an additional **offset parameter**, allo
 
 Concurrently, I worked on adding **accessor array support** for all generic packages that lacked it. Accessor arrays reduce friction for both developers and consumers by enabling clean, consistent, and efficient data manipulation without exposing the internal representation of arrays.
 
-* #### Example: Accessor Array Support
+* **Example**: Accessor Array Support
 
     ```javascript
     var toAccessorArray = require( '@stdlib/array/base/to-accessor-array' );
@@ -65,7 +65,7 @@ Once accessor array support and C ndarray implementations were in place, the nex
 
 Following the migration, I worked on adding **1D array convenience wrappers** in the `stats/array/*` namespace for all the strided packages in `stats/strided/*`. These wrappers simplify usage by allowing developers to directly pass a standard array without needing to manage strides and offsets explicitly. This significantly improves ease of use while still leveraging the performance and robustness of the underlying strided implementations.
 
-* #### Example
+* **Example**
 
     ```javascript
     var max = require( '@stdlib/stats/array/max' );
@@ -82,7 +82,7 @@ This approach ensures that developers can access statistical functions with mini
 
 The next step involved introducing **1D ndarray implementations** within `stats/base/ndarray/*`. These functions were not just standalone utilities but served as the **foundation for higher-level reduction APIs** in `stats/*`. By leveraging low-level utilities such as `numelDimension`, `getStride`, `getOffset`, and `getData`, they ensured that statistical operations could be seamlessly extended to work over one or more dimensions of an ndarray. In this way, the 1D ndarray packages acted as the building blocks upon which flexible, multi-dimensional reduction routines were constructed. This design avoided code duplication, promoted modularity, and allowed **stdlib** to support advanced reduction operations while maintaining high performance and consistency across its statistical ecosystem.
 
-* #### Example
+* **Example**
 
     ```javascript
     var ndarray = require( '@stdlib/ndarray/base/ctor' );
@@ -110,7 +110,7 @@ The key goal was to create a clean abstraction layer over `stats/base/ndarray/*`
    * `dtype`: enforce output dtype for consistency  
 3. **Accessor & Strided Arrays**: Ensured reductions work seamlessly with accessor arrays and strided layouts, keeping the APIs versatile.
 
-* #### Example
+* **Example**
 
     ```javascript
     var ndarray2array = require( '@stdlib/ndarray/to-array' );
@@ -165,7 +165,7 @@ Another significant addition during this project was the implementation of the *
 
 Here, `μX` and `μY` represent the population means, and `Δ` is the hypothesized difference in means (commonly `0`).
 
-* #### Example
+* **Example**
 
     ```javascript
     var Results = require( '@stdlib/stats/base/ztest/two-sample/results/float64' );
@@ -189,7 +189,7 @@ To enable efficient reductions across specified dimensions of two input ndarrays
 
 This kernel enables binary reduction operations over strided 1D slices of higher-dimensional arrays. It generalizes functionality to support reduction along specific axes of two input ndarrays, producing a reduced output.
 
-* #### Example
+* **Example**
 
     ```javascript
     var Float64Array = require( '@stdlib/array/float64' );
@@ -237,7 +237,7 @@ A **constructor utility** that provides a structured interface for performing bi
 
 A utility for resolving the correct **input casting data type** for a binary operation, ensuring type promotion rules are consistently applied. This is critical for maintaining precision and correctness in mixed-type computations.
 
-* #### Example
+* **Example**
 
     ```javascript
     var binaryInputCastingDataType = require( '@stdlib/ndarray/base/binary-input-casting-dtype' );
