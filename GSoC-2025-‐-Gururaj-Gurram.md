@@ -101,7 +101,7 @@ Building on the 1D **ndarray** implementations, the next step was designing **hi
 
 The key goal was to create a clean abstraction layer over `stats/base/ndarray/*` routines, extending them to handle multi-dimensional reductions. The design ensured consistency with `stdlib`’s API principles—predictable signatures, strong error handling, and support for diverse `dtype` policies—while leaving room for future extensions like higher moments and percentiles.
 
-#### Technical Approach
+**Technical Approach**
 
 1. **Dispatch Mechanism**: Usage of `unary-reduce-strided1d-dispatch-factory` to dynamically select the appropriate kernel implementation (e.g., `dmax`, `smax`, or generic fallback) based on input dtype.
 2. **Options Handling**: Added optional parameters (`dims`, `keepdims`, `dtype`) to give users fine-grained control:
@@ -185,7 +185,7 @@ By implementing `ztest2`, **stdlib** now offers a reliable tool for comparing tw
 
 To enable efficient reductions across specified dimensions of two input ndarrays, I worked on extending the support for **binary reduction kernels**. While unary reduction functionality already existed, this work introduced the ability to perform reductions via **one-dimensional strided array binary reduction functions**. This included the development of the following core components:
 
-#### 1. `@stdlib/ndarray/base/binary-reduce-strided1d`
+**1. `@stdlib/ndarray/base/binary-reduce-strided1d`**
 
 This kernel enables binary reduction operations over strided 1D slices of higher-dimensional arrays. It generalizes functionality to support reduction along specific axes of two input ndarrays, producing a reduced output.
 
@@ -225,15 +225,15 @@ This kernel enables binary reduction operations over strided 1D slices of higher
     // returns [ [ 30.0, 174.0, 446.0 ] ]
     ```
 
-#### 2. `binary-reduce-strided1d-dispatch-factory`
+**2. `binary-reduce-strided1d-dispatch-factory`**
 
 A **factory function** for creating binary reduction operations that are tailored to specific input/output ndarray dtypes. It generates optimized functions that dispatch to the appropriate underlying kernel.
 
-#### 3. `binary-reduce-strided1d-dispatch`
+**3. `binary-reduce-strided1d-dispatch`**
 
 A **constructor utility** that provides a structured interface for performing binary reductions. It leverages the factory to ensure the correct routine is called depending on input/output dtypes.
 
-#### 4. `binary-input-casting-dtype`
+**4. `binary-input-casting-dtype`**
 
 A utility for resolving the correct **input casting data type** for a binary operation, ensuring type promotion rules are consistently applied. This is critical for maintaining precision and correctness in mixed-type computations.
 
