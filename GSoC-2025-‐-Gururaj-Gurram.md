@@ -301,10 +301,18 @@ A utility for resolving the correct **input casting data type** for a binary ope
 * **PRs**: [ndarray Packages](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/stats/base/ndarray), [Reduction APIs](https://github.com/stdlib-js/stdlib/tree/develop/lib/node_modules/%40stdlib/stats/base)
 * **Note**: The **1D ndarray packages** goes hand-in-hand with building **high-level ndarray reduction APIs** in the stats/* namespace, which simplify multi-dimensional computations. These APIs are key to simplifying multi-dimensional reductions, but are progressing at a slower pace.
 
-## Challenges and lessons learned
+## Challenges and Lessons Learned
 
-TODO: add a summary of any unexpected challenges that you faced, along with any lessons learned during the course of your project.
+Initially, while working on the C ndarray implementations and adding accessor array support for the generic dtype packages, the tasks were relatively straightforward due to clear objectives and a proper understanding of the work. The only significant challenge arose while working with `blas/ext/base/snannsumpw`, which is used in `snanvariance*` and `snanstdev*`. This remains unresolved and continues to be a blocker.  
+
+In contrast, the array convenience wrappers in `stats/array/*`, the 1D ndarray packages in `stats/base/ndarray/*`, and the higher-level reduction APIs in `stats/*` were simple to implement and did not present major difficulties.  
+
+Certain statistical packages, such as `ztest2`, required additional research to fully understand their working and implementation. However, this made the task intellectually engaging and rewarding.  
+
+The lower-level ndarray reduction kernels in `ndarray/base/*` posed more of a challenge. At first, they were difficult to grasp, but as I progressed, the connections between components became clearer. Larger packages like `binary-reduce-strided1d`, which handled multi-dimensional reductions, were particularly complex and tedious due to their extensive documentation and implementation. Nevertheless, subsequent layers such as `binary-reduce-strided1d-dispatch` and `binary-reduce-strided1d-dispatch-factory` were more straightforward, building directly on top of the initial work.  
+
+Overall, these challenges taught me the importance of breaking down complex problems, leveraging documentation effectively, and seeking timely guidance when necessary. I also learned that even initially overwhelming tasks can become manageable once the underlying design patterns and abstractions are understood.
 
 ## Conclusion
 
-TODO: add a report summary and include any acknowledgments (e.g., shout outs to contributors/maintainers who helped out along the way, etc).
+This project gave me the opportunity to contribute across multiple layers of the `stdlib` ecosystem, from C ndarray implementations and convenience wrappers to high-level statistical APIs and low-level reduction kernels. Along the way, I faced both straightforward tasks and challenging blockers, each of which strengthened my understanding of numerical computing and library design. I am deeply grateful to **[@kgryte](https://github.com/kgryte)** and **[@Planeshifter](https://github.com/Planeshifter)** for providing this opportuninty, constant guidance and support, and to **[@gunjjoshi](https://github.com/gunjjoshi)** for the constructive guidance during our weekly 1:1 sessions. I would also like to thank **[@aayush0325](https://github.com/aayush0325)**, **[@anandkaranubc](https://github.com/anandkaranubc)**, **[@headlessNode](https://github.com/headlessNode)**, and **[@ShabiShett07](https://github.com/ShabiShett07)** for their collaborative spirit and engaging discussions, which made the journey both insightful and enjoyable. I will truly miss the weekly standups. Overall, this has been a rewarding experience that has not only expanded my technical skills but also reinforced my motivation to keep contributing to open source.
