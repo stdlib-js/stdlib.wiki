@@ -26,7 +26,7 @@ In short, the project was about turning abstract mathematical definitions into r
 
 One of the main highlights of my project was **adding support for single-precision implementations** of mathematical functions in both JavaScript and C.
 
-**Why is this important?**
+#### Why is this important?
 
 JavaScript has only one numeric type: **`Number`**, which is always a **64-bit double-precision floating-point value** (IEEE-754). That means whether you’re adding two integers, working with decimals, or doing heavy numerical computing, JavaScript always allocates `64` bits.
 
@@ -205,7 +205,7 @@ int main() {
 
 Another improvement I worked on was adding support for **ULP (Units in the Last Place) difference testing**.
 
-**What is ULP?**
+#### What is ULP?
 
 ULP measures how many “steps” apart two floating-point numbers are in memory. Instead of comparing numbers by absolute or relative error, ULP comparison asks: *are these two numbers adjacent (or very close) in their binary representation?*
 
@@ -243,7 +243,7 @@ t.strictEqual( ulpdiff( y, expected[ i ] ) <= 1, true, 'returns expected value' 
 
 This says: “the result is within 1 ULP of the expected value,” which is a very natural way to measure correctness in floating-point math.
 
-**Where it applies**
+#### Where it applies
 
 I added ULP support for a wide range of types, including:
 
@@ -336,7 +336,7 @@ This refactor makes the examples **shorter, prettier, and more consistent**.
 
 All single-precision and double-precision implementations that are completed or in progress are tracked under the main tracking issue: [Tracking Issue #649](https://github.com/stdlib-js/stdlib/issues/649)
 
-**Implementation PRs**
+### Implementation PRs
 
 A selection of merged implementation PRs includes:
 
@@ -392,7 +392,7 @@ A selection of merged implementation PRs includes:
 
 > Note: Only merged PRs are listed here. Several others are currently in review or being updated.
 
-**ULP Difference & Refactorings**
+### ULP Difference & Refactorings
 
 Additional work on ULP difference support and related refactorings can be found in these PRs:
 
