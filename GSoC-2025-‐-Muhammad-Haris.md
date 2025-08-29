@@ -156,7 +156,7 @@ A few functions still remain to be implemented, as outlined in the [tracking iss
 
 ## Challenges and lessons learned
 
-One of the main challenges was the sheet effort required in implementing implementing functions which require specialized kernels. Each kernel brought with it a heavy workload — documentation, testing, and benchmarking across up to 10 dimensions — which significantly increased the time required for each function. This demanded not only the technical ability but also persistence and patience.
+One of the main challenges was the sheer effort required in implementing implementing functions which require specialized kernels. Each kernel brought with it a heavy workload — documentation, testing, and benchmarking across up to 10 dimensions — which significantly increased the time required for each function. This demanded not only the technical ability but also persistence and patience.
 
 Another challenge was thinking about overall design: it was not always obvious where each piece of the overall machinery should fit and how it would contribute to the bigger picture of the `stdlib` ecosystem. Because user-level functions often required building multiple layers of lower-level machinery, I gained a stronger appreciation for how much effort and foresight goes into API design.
 
