@@ -164,6 +164,6 @@ Another challenge was thinking about overall design: it was not always obvious w
 
 This has truly been a great journey. I am very grateful for the opportunity to contribute and grow through this experience.
 
-I want to thank @kgryte and @Planeshifter for creating such a welcoming community and for their support and guidance whenever I needed it. In particular, @kgryte has been an incredible source of both technical help and motivation, and I truly appreciate the time and effort he dedicated to mentoring me.
+I want to thank [@kgryte](https://github.com/kgryte) and [@Planeshifter](https://github.com/Planeshifter) for creating such a welcoming community and for their support and guidance whenever I needed it. In particular, @kgryte has been an incredible source of both technical help and motivation, and I truly appreciate the time and effort he dedicated to mentoring me.
 
-I would also like to congratulate @aayush0325, @anandkaranubc, @ShabiShett07, and @gururaj1515 on successfully completing their GSoC projects, and I wish them all the best in their future endeavors.
+I would also like to congratulate [@aayush0325](https://github.com/aayush0325), [@anandkaranubc](https://github.com/anandkaranubc), [@ShabiShett07](https://github.com/ShabiShett07), and [@gururaj1512](https://github.com/gururaj1512) on successfully completing their GSoC projects, and I wish them all the best in their future endeavors.
