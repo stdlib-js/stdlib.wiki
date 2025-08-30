@@ -428,12 +428,33 @@ Level 3 single and double precision complex packages:
 - All the 9 packages are remaining to be implemented
 
 Note: 1. I have not mentioned the WebAssembly implementations as there are bunch of implementations remaining.
-      2. I have also not mentioned implementations that have blockers because we need to clear them first.
+
+2. I have also not mentioned implementations that have blockers because we need to clear them first.
 
 ## Challenges and lessons learned
 
-TODO: add a summary of any unexpected challenges that you faced, along with any lessons learned during the course of your project.
+Each new implementation had different challenges and lessons, but when I see my works during my initial days, the lessons that I have learnt has changed me a lot.
+
+Some of the major coding lessons that I have learnt:
+- Double checking of the codes
+- Commit messages need to be comprehensive
+
+Apart from these I have learnt many best practices, techniques as well as a bunch of technical and mathematical knowledge.
+
+There were times when I was stuck in problems for 3-4 days and then my mentors would help me out.
+
+Some lessons turned into habits for me. Now I spend times reading documentations, codebases and figure out things.
+
+This was a transformation in my mindset!
 
 ## Conclusion
 
-TODO: add a report summary and include any acknowledgments (e.g., shout outs to contributors/maintainers who helped out along the way, etc).
+Each and every step in this journey has amazing stories behind it! The lessons I have learnt, the guidance I have got, the difficulties I have faced, the connections I have built, all together bought me a long way ahead.
+
+I really want to thank Athan for the constant support and guidance till the end of the program. Learnt many lessons from him and they gave me amazing results not only in coding but also in my day to day life.
+
+Also thanks to Aman for his insights and sharing his experiences on BLAS and he too helped me a lot during this overall journey.
+
+Thanks to all the GSoC 2025 contributors for being joyful and interactive. All of them were very talented and this motivated me to work hard to cope up with them.
+
+stdlib gave me a lot more than what I expected, increased my capabilities and gave me a broad spectrum of knowledge to me. I look forward to still be a part of this amazing organization!
