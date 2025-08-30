@@ -396,14 +396,39 @@ Open PRs:
   - [7157: feat: add c implementation for blas/base/dtrsv](https://github.com/stdlib-js/stdlib/pull/7157)
   - [7257: feat: add blas/base/zher2](https://github.com/stdlib-js/stdlib/pull/7257)
   - [7284: feat: add blas/base/grot](https://github.com/stdlib-js/stdlib/pull/7284)
+  - [7359: feat: add blas/base/dtrsm](https://github.com/stdlib-js/stdlib/pull/7359)
+  - [7366: feat: add blas/base/dtrmm](https://github.com/stdlib-js/stdlib/pull/7366)
+  - [7382: feat: add blas/base/dsymm](https://github.com/stdlib-js/stdlib/pull/7382)
+  - [7412: feat: add blas/base/dsyrk](https://github.com/stdlib-js/stdlib/pull/7412)
+  - [7437: feat: add blas/base/dsyr2k](https://github.com/stdlib-js/stdlib/pull/7437)
+
+Also I have some draft PRs left, these PRs are left as draft because they depend on the approval of other PRs and also to make reviewing process easier.
 
 ### Current state
 
-TODO: add a summary of the current state of the project.
+We have progressed a lot in the BLAS. Currently, Level 1 real packages are almost implemented. Coming to the level 1 complex packages we have almost implemented that too, there are 2 packages that need some work to be done. Similarly to the level 2 real packages, there are implementations for them too. While coming to the level 2 complex packages there we have progressed slightly with implementation for 4 packages `zher`, `zher2`, `cher` and `cher2`. While we come to the level real 3 packages, we have implementation for all the packages, but we have not made progress in level 3 complex packages but we are in progress of that by implementing `zgemm`.
+
+Note: Open PRs, Draft PRs that are on the finish line as well as merged PRs are included under the implementation.
 
 ### What remains
 
-TODO: add a summary of what remains left to do. If there is a tracking issue, include a link to that issue.
+Though there was good progress in BLAS still we have works remaining to do on BLAS.
+
+Level 1 single precision complex packages:
+- Implementation of `crotg`
+- C/FORTRAN implementation of `csscal`
+
+Level 1 double precision complex packages:
+- Implementation of `zrotg`
+
+Level 2 single and double precision complex packages:
+- As I have mentioned earlier only 2/17 packages are implemented currently
+
+Level 3 single and double precision complex packages:
+- All the 9 packages are remaining to be implemented
+
+Note: 1. I have not mentioned the WebAssembly implementations as there are bunch of implementations remaining.
+      2. I have also not mentioned implementations that have blockers because we need to clear them first.
 
 ## Challenges and lessons learned
 
