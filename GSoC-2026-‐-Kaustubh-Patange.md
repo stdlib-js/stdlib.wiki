@@ -73,12 +73,12 @@ offsetA = 5
 Not every package was already in this shape when I started. dsymv still carried order and LDA in its ndarray implementation, and I reviewed the refactor that moved it onto the stride-based form, a useful way to watch the migration happen from the reviewing side rather than the implementing side.
 
 The other Level 2 routines follow the same pattern, but what changes between them is how the matrix is stored and how much of it is read:
-```
-DGEMV - where A is a general MXN matrix.
-DSYMV - where A is an NXN symmetric matrix and only one triangle is referenced.
-DSPMV - where A is an NXN symmetric matrix supplied in packed form, as a single contiguous triangle.
-DTRMV - where A is an NXN triangular matrix whose diagonal may be implicitly one and never read.
-```
+
+- DGEMV - where A is a general MXN matrix.
+- DSYMV - where A is an NXN symmetric matrix and only one triangle is referenced.
+- DSPMV - where A is an NXN symmetric matrix supplied in packed form, as a single contiguous triangle.
+- DTRMV - where A is an NXN triangular matrix whose diagonal may be implicitly one and never read.
+
 The packed and triangular variants took the longest. Packing destroys the regular stride pattern, since consecutive rows of the stored triangle have different lengths, so the index mapping is arithmetic rather than a pair of multiplications. The triangular routines brought a compensation, though: a row-major problem over the upper triangle turns out to be exactly a column-major problem over the lower triangle, so recognising that identity lets one loop nest cover four combinations of uplo and layout instead of one.
 
 Running alongside the implementation work was the migration of the option arguments from strings to enumerated constants. These had been validated with boolean predicates such as isMatrixTriangle, which report whether a value is acceptable but hand back nothing, so every caller downstream keeps passing the original string around. The resolver packages accept either a string or the matching enumerated integer and return a canonical value, which folds validation and normalisation into a single call:
