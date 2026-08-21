@@ -192,7 +192,7 @@ Level 1:
 - [#4773: feat: add `blas/base/cdotu`](https://github.com/stdlib-js/stdlib/pull/4773)
 - [#6613: feat: add `blas/base/zdotu`](https://github.com/stdlib-js/stdlib/pull/6613)
 
-The above routines compute the dot product of two complex vectors, conjugated and unconjugated respectively — `xᴴ·y` and `xᵀ·y`. The pair exists because only the conjugated form gives a real, non-negative result when `x = y`, which is what makes it usable as a norm; the unconjugated form is the one that matches the bilinear definition. They take the same parameters as the real-valued dot product and differ only in returning a complex value:
+The above routines compute the dot product of two complex vectors, conjugated and unconjugated respectively `xᴴ·y` and `xᵀ·y`. The pair exists because only the conjugated form gives a real, non-negative result when `x = y`, which is what makes it usable as a norm; the unconjugated form is the one that matches the bilinear definition. They take the same parameters as the real-valued dot product and differ only in returning a complex value:
  
 ```javascript
 cdotc( N, x, strideX, y, strideY )
@@ -439,7 +439,7 @@ Open PRs
 - [#12983: feat: add `blas/base/ndarray/dsymv`](https://github.com/stdlib-js/stdlib/pull/12983)
 - [#12997: feat: add `blas/base/ndarray/sspmv`](https://github.com/stdlib-js/stdlib/pull/12997)
 
-`rot` applies a plane rotation to a pair of vectors; `rotm` applies a modified Givens rotation, which takes a five-element parameter array encoding the rotation matrix in a flag-plus-coefficients form.
+`rot` applies a plane rotation to a pair of vectors; `rotm` applies a modified Givens rotation.
 
 #### 4. `blas/ext/base/*`
   
@@ -485,7 +485,7 @@ dtriu2tril( order, M, N, k, A, LDA, B, LDB )
 dtriu2tril.ndarray( M, N, k, A, sa1, sa2, offsetA, B, sb1, sb2, offsetB )
 ```
  
-Since `A` and `B` carry independent strides, the reflection is not a second pass over the output — writing with `sb1` and `sb2` swapped is what performs it.
+Since `A` and `B` carry independent strides, the reflection is not a second pass over the output, writing with `sb1` and `sb2` swapped is what performs it.
  
 Open PRs
  
