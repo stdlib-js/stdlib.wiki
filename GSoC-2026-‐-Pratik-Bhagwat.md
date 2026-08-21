@@ -10,7 +10,7 @@ stdlib already had a growing `@stdlib/lapack/base/*` namespace, yet the routines
 
 ## Project recap
 
-A solver in LAPACK is never one function. Solving Ax = b means chaining a factorization, a triangular or structured solve, and a supporting cast of matrix norms, NaN checks, random generators, and permutation helpers. Over the summer this settled into a routine of its own, which broke down into roughly four stages:
+A solver in LAPACK is never one function. Solving `Ax = b` means chaining a factorization, a triangular or structured solve, and a supporting cast of matrix norms, NaN checks, random generators, and permutation helpers. Over the summer this settled into a routine of its own, which broke down into roughly four stages:
 
 **Planning the order of work**. Before writing anything, I figured out how the routines depended on each other so I wasn't building on top of missing pieces.
 - For each of my three solver families I traced the dependency chain all the way down to the leaf routines.
@@ -104,7 +104,7 @@ Fills a vector with random numbers from a chosen distribution (uniform on (0, 1)
 
 Computes the LU factorization `A = P·L·U` of a general m-by-n matrix using partial pivoting with row interchanges. This is the unblocked, level-2 kernel that the blocked `dgetrf` calls on each panel.
 
-[feat: add lapack/base/dgeequb](https://github.com/stdlib-js/stdlib/pull/13205)
+- [feat: add lapack/base/dgeequb](https://github.com/stdlib-js/stdlib/pull/13205)
 
 Computes row and column scaling factors that equilibrate a general matrix to reduce its condition number, choosing the factors as powers of two so the scaling itself introduces no rounding error.
 
@@ -112,7 +112,7 @@ Computes row and column scaling factors that equilibrate a general matrix to red
 
 Factorizes a real symmetric indefinite matrix held in packed storage using the Bunch-Kaufman diagonal pivoting method, producing `A = U·D·Uᵀ` (or `L·D·Lᵀ`) with a mix of 1×1 and 2×2 pivot blocks.
 
-[feat: add lapack/base/dlaqsp](https://github.com/stdlib-js/stdlib/pull/12950)
+- [feat: add lapack/base/dlaqsp](https://github.com/stdlib-js/stdlib/pull/12950)
 
 Applies precomputed scaling factors to equilibrate a symmetric matrix in packed storage, reporting whether equilibration was actually performed.
 
