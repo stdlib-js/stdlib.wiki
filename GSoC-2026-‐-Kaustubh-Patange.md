@@ -516,7 +516,7 @@ The ndarray-object form of the triangular family
 
 Ndarray-object Implementation:
  
-```
+```javascript
 dtriu( [ A, B, k ] )
 dtril( [ A, B, k ] )
 ```
@@ -529,24 +529,98 @@ dtril( [ A, B, k ] )
 - [#14234: feat: add `blas/ext/base/ndarray/dtril2triu`](https://github.com/stdlib-js/stdlib/pull/14234)
 - [#14235: feat: add `blas/ext/base/ndarray/gtril2triu`](https://github.com/stdlib-js/stdlib/pull/14235)
 
-```
+```javascript
 dtriu2tril( [ A, B, k ] )
 dtril2triu( [ A, B, k ] )
 ```
 
+5. Enum support for Level 2 and Level 3 `blas/base/*` routines
+
+```javascript
+if ( !isMatrixTriangle( uplo ) ) {
+    throw new TypeError( ... );
+}
+```
+ 
+The new form resolves instead, accepting either a string or the matching enumerated integer and returning a canonical value or `null`:
+ 
+```javascript
+u = resolveStr( uplo );
+if ( u === null ) {
+    throw new TypeError( ... );
+}
+```
+
+Merged PRs
+  
+- [#12131: refactor: replace `isMatrixTranspose` with `resolveStr` in `blas/base/dgemm`](https://github.com/stdlib-js/stdlib/pull/12131)
+- [#12280: refactor: replace `isMatrixTranspose` with `resolveStr` in `blas/base/sgemm`](https://github.com/stdlib-js/stdlib/pull/12280)
+- [#12281: refactor: replace `isMatrixTranspose` with `resolveStr` in `blas/base/ggemm`](https://github.com/stdlib-js/stdlib/pull/12281)
+- [#12422: refactor: replace `isMatrixTranspose` with `resolveStr` in `blas/base/dgemv`](https://github.com/stdlib-js/stdlib/pull/12422)
+- [#12421: refactor: replace `isMatrixTranspose` with `resolveStr` in `blas/base/sgemv`](https://github.com/stdlib-js/stdlib/pull/12421)
+- [#12423: refactor: replace `isMatrixTranspose` with `resolveStr` in `blas/base/ggemv`](https://github.com/stdlib-js/stdlib/pull/12423)
+- [#12825: refactor: replace `isMatrixTranspose` with `resolveTrans` in `*gemv` packages](https://github.com/stdlib-js/stdlib/pull/12825)
+- [#13402: refactor: add support for enums in `blas/base/dsyr`](https://github.com/stdlib-js/stdlib/pull/13402)
+- [#13403: refactor: add support for enums in `blas/base/ssyr`](https://github.com/stdlib-js/stdlib/pull/13403)
+- [#13447: refactor: add support for enums in `blas/base/gsyr`](https://github.com/stdlib-js/stdlib/pull/13447)
+- [#13433: refactor: add support for enums in `blas/base/dsyr2`](https://github.com/stdlib-js/stdlib/pull/13433)
+- [#13434: refactor: add support for enums in `blas/base/ssyr2`](https://github.com/stdlib-js/stdlib/pull/13434)
+- [#13501: refactor: add support for enums in `blas/base/dsymv`](https://github.com/stdlib-js/stdlib/pull/13501)
+- [#13500: refactor: add support for enums in `blas/base/ssymv`](https://github.com/stdlib-js/stdlib/pull/13500)
+- [#13502: refactor: add support for enums in `blas/base/dspmv`](https://github.com/stdlib-js/stdlib/pull/13502)
+- [#13503: refactor: add support for enums in `blas/base/sspmv`](https://github.com/stdlib-js/stdlib/pull/13503)
+- [#13455: refactor: add support for enums in `blas/base/dspr`](https://github.com/stdlib-js/stdlib/pull/13455)
+- [#13456: refactor: add support for enums in `blas/base/sspr`](https://github.com/stdlib-js/stdlib/pull/13456)
+- [#13509: refactor: add support for enums in `blas/base/strmv`](https://github.com/stdlib-js/stdlib/pull/13509)
+- [#13518: refactor: add support for enums in `blas/base/dtrsv`](https://github.com/stdlib-js/stdlib/pull/13518)
+- [#13519: refactor: add support for enums in `blas/base/strsv`](https://github.com/stdlib-js/stdlib/pull/13519)
 
 ### Current state
 
-TODO: add a summary of the current state of the project.
+Level 1 is effectively finished in JavaScript across real single, double and generic precisions, and the complex routines have caught up with them; Every Level 2 real routine in the general, symmetric, packed and triangular families is now implemented in JavaScript at all three forms and for double, single and generic dtypes, The complex side has started rather than finished: the general matrix-vector product is merged for single precision and in review for double, while the Hermitian family and the banded and packed complex variants are untouched. The banded and packed-triangular routines are also still open on the real side.
+
+At Level 3 the three real matrix-matrix multiplication packages are complete,The rest of the level, the symmetric and triangular matrix-matrix routines and everything complex has not been started.
+
+Note: open and draft PRs that are on the finish line are counted as implementation here, alongside merged ones.
 
 ### What remains
 
-TODO: add a summary of what remains left to do. If there is a tracking issue, include a link to that issue.
+The tracking issue has moved forward this summer, but plenty of packages are still open. Taking it level by level, as [#2039](https://github.com/stdlib-js/stdlib/issues/2039) currently stands:
+
+Level 1 real and complex packages:
+
+- Nothing outstanding, the last gaps, crotg and zrotg, both have PRs in review
+
+Level 2 real single and double precision packages:
+
+- Nothing outstanding, the banded, packed triangular and spr2 routines all have PRs in review
+
+Level 2 complex single and double precision packages:
+
+- 10/17 packages remaining in each precision
+
+Level 3 real single and double precision packages:
+
+- Nothing remaining, all packages have PRs in review
+
+Level 3 complex single and double precision packages:
+
+- 8/9 packages remaining in each precision
+
+Note: I have left out the WebAssembly implementations and packages whose blockers are not yet cleared, since that has to happen first.
 
 ## Challenges and lessons learned
 
-TODO: add a summary of any unexpected challenges that you faced, along with any lessons learned during the course of your project.
+Working on different implementations exposed me to a wide range of challenges, and each one improved the way I approach development. Comparing my early work with my current process, the biggest change is that I now pay much more attention to preparation, consistency, and edge cases.
+
+I learned that good implementation begins before writing code. Studying documentation and similar packages helped me understand project conventions, while careful testing showed me how easily bugs can remain hidden under common inputs. I also became more disciplined about reviewing my work and writing clear, meaningful commit messages.
+
+Some tasks that initially appeared minor turned out to be important foundations for later work. This taught me to understand the wider purpose and dependencies of a task instead of judging it only by its size.
+
+Whenever I faced difficulties, discussions with my mentors helped me find the right direction. Gradually, these lessons became part of my regular workflow and made me a more patient, systematic, and thoughtful developer.
 
 ## Conclusion
 
-TODO: add a report summary and include any acknowledgments (e.g., shout outs to contributors/maintainers who helped out along the way, etc).
+I came into this able to use linear algebra libraries and I am leaving able to write one. That is a smaller sentence than it deserves: knowing that y = α·A·x + β·y is a matrix-vector product is a different thing from knowing why β = 0 needs its own branch, why the loop order in a rank-2 update is constrained, why a packed matrix cannot be addressed with two strides, or why passing an option as a string quietly forecloses your entire bindings roadmap. Every abstraction I had been standing on turned out to have a reason underneath it, and this summer was mostly spent finding out what those reasons were.
+
+I want to thank Athan Reines ([@kgryte](https://github.com/kgryte)), whose reviews were exacting in the most useful possible way and who was reliably available at hours that cannot have suited his timezone. A great deal of what I now consider ordinary practice came from his comments. Thanks also to Gunj Joshi ([@gunjjoshi](https://github.com/gunjjoshi)) for mentoring me through this project, and for pointing me at the right prior art more times than I can count. I would also like to thank [@nakulkrishnakumar](https://github.com/nakulkrishnakumar), [@prajjwalbajpai](https://github.com/prajjwalbajpai), [@pratikbhagwat](https://github.com/pratikbhagwat), and [@sachinpangal](https://github.com/sachinpangal) for making this journey both insightful and enjoyable. I’ll really miss our regular standups, the conversations, the shared struggles, and the feeling that we were all learning and moving forward together.
