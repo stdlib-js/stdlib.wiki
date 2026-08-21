@@ -58,7 +58,7 @@ Switching order to 'column-major' reinterprets the exact same buffer without tou
 
 # Completed work
 
-## The solver routines
+## LAPACK Routines
 
 ### Merged
 
