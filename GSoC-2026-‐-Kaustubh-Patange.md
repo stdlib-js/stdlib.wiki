@@ -120,9 +120,9 @@ dtriu( [ A, B, k ] )
 ```
 The parameter worth dwelling on is k, the diagonal the copy is measured from. At zero it is the main diagonal; a positive value moves the boundary upwards so only part of the triangle is copied; a negative value moves it downwards so the triangle plus one or more sub-diagonals is copied. That single parameter is what turns four fixed routines into a general banded-region extractor. The reflecting pair earns its place separately: given one stored triangle they reconstruct the full symmetric matrix in a single pass, which is exactly what is needed before handing a matrix to a routine that will not accept packed or triangle-restricted input. Because A and B carry independent strides in the second form, the reflection is not a second pass over the output, writing with sb1 and sb2 swapped is what performs it.
 
-## Completed work
+### Completed work
 
-#### Merged PRs
+Merged PRs
 
 1. `blas/base/*`
  
@@ -298,11 +298,148 @@ The options are `dims` (which dimensions to reduce over), `dtype` (the output dt
 Open PRs:
  
 - [#13358: feat: add `blas/scal`](https://github.com/stdlib-js/stdlib/pull/13358)
+
 The above routine scales an ndarray by a constant, following the same shape as the two merged packages above:
  
 ```javascript
 scal( x, alpha[, options] )
 ```
+
+2. `blas/base/ndarray/*`
+ 
+Every package here takes a single array-like argument holding ndarrays, with shape, strides, offset and dtype read from the objects themselves.
+ 
+Merged PRs
+ 
+- [#12817: feat: add `blas/base/ndarray/dgemv`](https://github.com/stdlib-js/stdlib/pull/12817)
+- [#12818: feat: add `blas/base/ndarray/sgemv`](https://github.com/stdlib-js/stdlib/pull/12818)
+- [#12908: feat: add `blas/base/ndarray/ggemv`](https://github.com/stdlib-js/stdlib/pull/12908)
+- [#13149: feat: add `blas/base/ndarray/cgemv`](https://github.com/stdlib-js/stdlib/pull/13149)
+
+These perform `y = α*op(A)*x + β*y`, where `op(A)` is `A`, `Aᵀ` or `Aᴴ`, `α` and `β` are scalars, `x` and `y` are vectors, and `A` is an `M` by `N` matrix. The corresponding base implementation contains parameters:
+ 
+```
+dgemv.ndarray( trans, M, N, α, A, sa1, sa2, oa, x, sx, ox, β, y, sy, oy )
+```
+ 
+Ndarray-object Implementation:
+ 
+```
+dgemv( [ A, x, y, trans, α, β ] )
+```
+ 
+`A` is a two-dimensional ndarray, `x` and `y` are one-dimensional, and `trans`, `α` and `β` are zero-dimensional. `y` is both input and output, and is returned by reference rather than copied.
+ 
+- [#12839: feat: add `blas/base/ndarray/dsyr`](https://github.com/stdlib-js/stdlib/pull/12839)
+- [#12838: feat: add `blas/base/ndarray/ssyr`](https://github.com/stdlib-js/stdlib/pull/12838)
+- [#12917: feat: add `blas/base/ndarray/gsyr`](https://github.com/stdlib-js/stdlib/pull/12917)
+- [#12848: feat: add `blas/base/ndarray/dsyr2`](https://github.com/stdlib-js/stdlib/pull/12848)
+- [#12847: feat: add `blas/base/ndarray/ssyr2`](https://github.com/stdlib-js/stdlib/pull/12847)
+
+`syr` performs the symmetric rank 1 operation `A = α*x*xᵀ + A` and `syr2` the symmetric rank 2 operation `A = α*x*yᵀ + α*y*xᵀ + A`, where `A` is an `N` by `N` symmetric matrix of which only the triangle named by `uplo` is referenced and updated. The corresponding base implementations contain parameters:
+ 
+```
+dsyr.ndarray( uplo, N, α, x, sx, ox, A, sa1, sa2, oa )
+dsyr2.ndarray( uplo, N, α, x, sx, ox, y, sy, oy, A, sa1, sa2, oa )
+```
+ 
+Ndarray-object Implementation:
+ 
+```
+dsyr( [ A, x, uplo, α ] )
+dsyr2( [ A, x, y, uplo, α ] )
+```
+ 
+Because `A` is read and written in the same pass, the loop must consume `x[i]` and `y[i]` before the `i`-th row is modified.
+ 
+- [#12698: feat: add `blas/base/ndarray/dger`](https://github.com/stdlib-js/stdlib/pull/12698)
+- [#12699: feat: add `blas/base/ndarray/sger`](https://github.com/stdlib-js/stdlib/pull/12699)
+- [#13467: feat: add `blas/base/ndarray/gger`](https://github.com/stdlib-js/stdlib/pull/13467)
+ 
+```
+dger.ndarray( M, N, α, x, sx, ox, y, sy, oy, A, sa1, sa2, oa )
+```
+ 
+- [#12984: feat: add `blas/base/ndarray/ssymv`](https://github.com/stdlib-js/stdlib/pull/12984)
+- [#12995: feat: add `blas/base/ndarray/dspmv`](https://github.com/stdlib-js/stdlib/pull/12995)
+- [#13023: feat: add `blas/base/ndarray/dspr`](https://github.com/stdlib-js/stdlib/pull/13023)
+- [#13021: feat: add `blas/base/ndarray/sspr`](https://github.com/stdlib-js/stdlib/pull/13021)
+
+`symv` computes `y = α*A*x + β*y` for a symmetric `A`. The `sp*` packages are the packed equivalents, where `A` is supplied as `AP`, a single contiguous vector holding only one triangle:
+ 
+```
+dspmv.ndarray( uplo, N, α, AP, oap, x, sx, ox, β, y, sy, oy )
+dspr.ndarray( uplo, N, α, x, sx, ox, AP, sap, oap )
+```
+ 
+`AP` can be thought of as a longer global vector containing the packed triangle of some `N` by `N` symmetric matrix, with the offset selecting where it begins. Because the stored rows have unequal lengths, the index mapping here is arithmetic rather than a pair of stride multiplications.
+ 
+- [#13065: feat: add `blas/base/ndarray/dtrmv`](https://github.com/stdlib-js/stdlib/pull/13065)
+- [#13067: feat: add `blas/base/ndarray/strmv`](https://github.com/stdlib-js/stdlib/pull/13067)
+- [#13083: feat: add `blas/base/ndarray/dtrsv`](https://github.com/stdlib-js/stdlib/pull/13083)
+- [#13084: feat: add `blas/base/ndarray/strsv`](https://github.com/stdlib-js/stdlib/pull/13084)
+
+`trmv` computes `x = op(A)*x` and `trsv` solves `op(A)*x = b`, where `A` is an `N` by `N` unit or non-unit, upper or lower triangular matrix. A unit triangular matrix is one whose diagonal elements are all 1, in which case the diagonal is never read:
+ 
+```
+dtrmv.ndarray( uplo, trans, diag, N, A, sa1, sa2, oa, x, sx, ox )
+dtrsv.ndarray( uplo, trans, diag, N, A, sa1, sa2, oa, x, sx, ox )
+```
+ 
+- [#13531: feat: add `blas/base/ndarray/dgemm`](https://github.com/stdlib-js/stdlib/pull/13531)
+- [#13532: feat: add `blas/base/ndarray/sgemm`](https://github.com/stdlib-js/stdlib/pull/13532)
+- [#13533: feat: add `blas/base/ndarray/ggemm`](https://github.com/stdlib-js/stdlib/pull/13533)
+
+The Level 3 routines, performing `C = α*op(A)*op(B) + β*C`, with `op(A)` an `M` by `K` matrix, `op(B)` a `K` by `N` matrix and `C` an `M` by `N` matrix:
+ 
+```
+dgemm.ndarray( transA, transB, M, N, K, α, A, sa1, sa2, oa, B, sb1, sb2, ob, β, C, sc1, sc2, oc )
+```
+ 
+Ndarray-object Implementation:
+ 
+```
+dgemm( [ A, B, C, transA, transB, α, β ] )
+```
+ 
+Since both `A` and `B` carry their own stride pair, a transpose is a stride swap performed before the kernel runs rather than a separate loop nest.
+ 
+Level 1 packages, all following the `f( [ x, ... ] )` form:
+ 
+- [#11894: feat: add `blas/base/ndarray/cswap`](https://github.com/stdlib-js/stdlib/pull/11894)
+- [#11899: feat: add `blas/base/ndarray/zswap`](https://github.com/stdlib-js/stdlib/pull/11899)
+- [#11919: feat: add `blas/base/ndarray/dscal`](https://github.com/stdlib-js/stdlib/pull/11919)
+- [#11920: feat: add `blas/base/ndarray/sscal`](https://github.com/stdlib-js/stdlib/pull/11920)
+- [#11944: feat: add `blas/base/ndarray/cscal`](https://github.com/stdlib-js/stdlib/pull/11944)
+- [#11946: feat: add `blas/base/ndarray/gscal`](https://github.com/stdlib-js/stdlib/pull/11946)
+- [#11956: feat: add `blas/base/ndarray/zscal`](https://github.com/stdlib-js/stdlib/pull/11956)
+- [#12003: feat: add `blas/base/ndarray/csscal`](https://github.com/stdlib-js/stdlib/pull/12003)
+- [#12015: feat: add `blas/base/ndarray/zdscal`](https://github.com/stdlib-js/stdlib/pull/12015)
+- [#12056: feat: add `blas/base/ndarray/dnrm2`](https://github.com/stdlib-js/stdlib/pull/12056)
+- [#12156: feat: add `blas/base/ndarray/snrm2`](https://github.com/stdlib-js/stdlib/pull/12156)
+- [#12206: feat: add `blas/base/ndarray/gnrm2`](https://github.com/stdlib-js/stdlib/pull/12206)
+- [#12232: feat: add `blas/base/ndarray/scnrm2`](https://github.com/stdlib-js/stdlib/pull/12232)
+- [#12233: feat: add `blas/base/ndarray/dznrm2`](https://github.com/stdlib-js/stdlib/pull/12233)
+- [#12283: feat: add `blas/base/ndarray/scasum`](https://github.com/stdlib-js/stdlib/pull/12283)
+- [#12396: feat: add `blas/base/ndarray/dzasum`](https://github.com/stdlib-js/stdlib/pull/12396)
+- [#12284: feat: add `blas/base/ndarray/dsdot`](https://github.com/stdlib-js/stdlib/pull/12284)
+- [#12285: feat: add `blas/base/ndarray/sdsdot`](https://github.com/stdlib-js/stdlib/pull/12285)
+- [#12397: feat: add `blas/base/ndarray/idamax`](https://github.com/stdlib-js/stdlib/pull/12397)
+- [#12403: feat: add `blas/base/ndarray/isamax`](https://github.com/stdlib-js/stdlib/pull/12403)
+- [#12402: feat: add `blas/base/ndarray/igamax`](https://github.com/stdlib-js/stdlib/pull/12402)
+
+`dsdot` and `sdsdot` both take single-precision inputs but accumulate the dot product in double precision, accumulating a long single-precision sum in single precision loses badly to rounding.
+ 
+### Open PRs
+ 
+- [#12456: feat: add `blas/base/ndarray/drot`](https://github.com/stdlib-js/stdlib/pull/12456)
+- [#12510: feat: add `blas/base/ndarray/srot`](https://github.com/stdlib-js/stdlib/pull/12510)
+- [#12873: feat: add `blas/base/ndarray/drotm`](https://github.com/stdlib-js/stdlib/pull/12873)
+- [#12872: feat: add `blas/base/ndarray/srotm`](https://github.com/stdlib-js/stdlib/pull/12872)
+- [#12983: feat: add `blas/base/ndarray/dsymv`](https://github.com/stdlib-js/stdlib/pull/12983)
+- [#12997: feat: add `blas/base/ndarray/sspmv`](https://github.com/stdlib-js/stdlib/pull/12997)
+
+`rot` applies a plane rotation to a pair of vectors; `rotm` applies a modified Givens rotation, which takes a five-element parameter array encoding the rotation matrix in a flag-plus-coefficients form.
 
 ### Current state
 
