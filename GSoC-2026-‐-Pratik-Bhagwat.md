@@ -1,10 +1,12 @@
 ## About me
 
-Hey there! I'm Pratik Bhagwat, a final-year Electronics and Telecommunication Engineering student at N. K. Orchid College of Engineering & Technology in Maharashtra, India. I like understanding how things work under the hood, and I wanted to get real experience by contributing to a project that people actually use instead of just building toy projects on my own. That's what led me to stdlib in late 2025. I started with its statistics routines to get a feel for the workflow, and once I was comfortable with the codebase I moved into the LAPACK ports. Google Summer of Code was my first real experience with open source at this scale, and it has easily been the most rewarding part of my journey as a programmer so far.
+Hey there! I'm Pratik Bhagwat, a final-year Electronics and Telecommunication Engineering student at N. K. Orchid College of Engineering & Technology, Maharashtra, India. I started out in web development, but over time I got drawn to the mathematical and numerical side of computing, which led me to stdlib in late 2025. I began with its statistics routines and later moved into the LAPACK part of the library, which became my project on linear equation solvers.
 
 ## Project overview
 
-The aim of my project was to give stdlib the ability to solve systems of linear equations, `Ax = b`, in pure JavaScript. stdlib already had a growing `@stdlib/lapack/base/*` namespace, but the routines needed to actually assemble a working solver from end to end were missing. Rather than pick routines at random, the project was organized around three solver families: general dense systems via LU factorization, symmetric-indefinite systems via a packed Bunch-Kaufman factorization, and tridiagonal/banded systems. Each of these needs its own stack of factorization, solve, norm, and utility routines, so the practical work was building those stacks piece by piece, and, as tends to happen, I got further with some of them than others.
+Almost every piece of numerical software eventually runs into the same question given a matrix `A` and a vector `b`, find the `x` that satisfies `Ax = b`. It hides inside curve fitting, physics simulations, computer graphics, and machine learning, and heavyweight libraries like NumPy, MATLAB, and R all lean on [LAPACK](https://www.netlib.org/lapack/) to answer it quickly and accurately. My project set out to give stdlib that same ability, but in pure JavaScript.
+
+stdlib already had a growing `@stdlib/lapack/base/*` namespace, yet the routines needed to actually assemble a working solver from end to end were missing. Rather than pick routines at random, I organized the work around three solver families: general dense systems via LU factorization, symmetric-indefinite systems via a packed Bunch-Kaufman factorization, and tridiagonal/banded systems. Each of these needs its own stack of factorization, solve, norm, and utility routines, so the real work was building those stacks piece by piece, and, as tends to happen, I got further with some of them than with others.
 
 ## Project recap
 
@@ -54,48 +56,85 @@ dlantr( order, 'fro', 'upper', 'non-unit', shape[ 0 ], shape[ 1 ], A, strides[ 0
 
 Switching order to 'column-major' reinterprets the exact same buffer without touching the routine, and swapping 'max' for 'one', 'inf', or 'fro' selects a different norm through the same code path. That "one implementation, many configurations" shape is what every routine in the project aims for.
 
-
 # Completed work
 
 ## The solver routines
 
 ### Merged
 
-- dlaisnan ([#12183](https://github.com/stdlib-js/stdlib/pull/12183)): the core NaN test built on the x != x trick; the primitive that stdlib's higher-level IEEE checks sit on.
-- disnan ([#12289](https://github.com/stdlib-js/stdlib/pull/12289)): scalar NaN detection, layered on dlaisnan.
-- dlarf ([#12331](https://github.com/stdlib-js/stdlib/pull/12331)): applies an elementary (Householder) reflector H = I − tau·v·vᵀ to a matrix from either side; a building block for orthogonal transformations.
-- dlaruv ([#12443](https://github.com/stdlib-js/stdlib/pull/12443)): LAPACK's multiplicative congruential random-number generator; the engine that dlarnv drives.
+- [feat: add lapack/base/dlaisnan](https://github.com/stdlib-js/stdlib/pull/12183)
+
+Tests whether two double-precision arguments are unequal `x != y`, which returns true whenever an input is NaN. It exists so a compiler cannot optimize a NaN check away, and it is the primitive that `disnan` is built on.
+
+- [feat: add lapack/base/disnan](https://github.com/stdlib-js/stdlib/pull/12289)
+
+Reports whether a double-precision value is NaN by calling `dlaisnan(x, x)`. A small but foundational IEEE check relied on across the library.
+
+- [feat: add lapack/base/dlarf](https://github.com/stdlib-js/stdlib/pull/12331)
+
+Applies a single elementary (Householder) reflector `H = I − tau·v·vᵀ` to a general matrix from either the left or the right. Householder reflectors are the basic tool behind QR factorizations and many other orthogonal transformations.
+
+- [feat: add lapack/base/dlaruv](https://github.com/stdlib-js/stdlib/pull/12443)
+
+Generates a vector of up to 128 uniformly distributed random numbers on the interval (0, 1) using a multiplicative congruential method. It is the low-level generator that `dlarnv` drives.
 
 ### Open (under review)
 
-Matrix norms
+- [feat: add lapack/base/dlangt](https://github.com/stdlib-js/stdlib/pull/12522)
 
-- dlangt ([#12522](https://github.com/stdlib-js/stdlib/pull/12522)): one/inf/Frobenius/max norm of a general tridiagonal matrix.
-- dlanst ([#12957](https://github.com/stdlib-js/stdlib/pull/12957)): norm of a real symmetric tridiagonal matrix.
-- dlanhs ([#13178](https://github.com/stdlib-js/stdlib/pull/13178)): norm of an upper Hessenberg matrix.
-- dlansb ([#13182](https://github.com/stdlib-js/stdlib/pull/13182)): norm of a symmetric band matrix.
+Computes the one-norm, infinity-norm, Frobenius norm, or maximum absolute value of a general tridiagonal matrix supplied as its three diagonals.
 
-Random generation
+- [feat: add lapack/base/dlanst](https://github.com/stdlib-js/stdlib/pull/12957)
 
-- dlarnv ([#13107](https://github.com/stdlib-js/stdlib/pull/13107)): a vector of random numbers from a uniform or normal distribution, built on dlaruv.
+Computes the same four norms for a real symmetric tridiagonal matrix, stored as its main diagonal and off-diagonal.
 
-General dense (LU)
+- [feat: add lapack/base/dlanhs](https://github.com/stdlib-js/stdlib/pull/13178)
 
-- dgetf2 ([#12897](https://github.com/stdlib-js/stdlib/pull/12897)): unblocked LU factorization with partial pivoting; the level-2 kernel underneath dgetrf.
-- dgeequb ([#13205](https://github.com/stdlib-js/stdlib/pull/13205)): row/column scaling factors for equilibrating a general matrix before solving.
+Computes the same four norms for an upper Hessenberg matrix (upper triangular plus a single sub-diagonal).
 
-Symmetric packed (Bunch-Kaufman)
+- [feat: add lapack/base/dlansb](https://github.com/stdlib-js/stdlib/pull/13182)
 
-- dsptrf ([#13288](https://github.com/stdlib-js/stdlib/pull/13288)): the Bunch-Kaufman factorization of a symmetric packed matrix, handling 1×1 and 2×2 pivot blocks with sign-encoded, 1-based IPIV.
-- dlaqsp ([#12950](https://github.com/stdlib-js/stdlib/pull/12950)): equilibrates a symmetric packed matrix using computed scaling factors.
+Computes the same four norms for a symmetric band matrix held in banded storage with a given number of super-diagonals.
 
-Tridiagonal / banded
+- [feat: add lapack/base/dlarnv](https://github.com/stdlib-js/stdlib/pull/13107)
 
-- dgtsv ([#13222](https://github.com/stdlib-js/stdlib/pull/13222)): the tridiagonal driver, which solves Ax = b by Gaussian elimination with partial pivoting.
-- dlagtf ([#13140](https://github.com/stdlib-js/stdlib/pull/13140)): factorizes a tridiagonal matrix (or T − λI) as P·L·U; the basis for dlagts.
-- dlagts ([#13800](https://github.com/stdlib-js/stdlib/pull/13800)): solves (T − λI)x = y from a dlagtf factorization, across its four job modes.
-- dlagtm ([#13012](https://github.com/stdlib-js/stdlib/pull/13012)): the tridiagonal matrix-matrix product B := α·op(A)·X + β·B.
-- dptts2 ([#13703](https://github.com/stdlib-js/stdlib/pull/13703)): solves a positive-definite tridiagonal system from a dpttrf factorization; the kernel behind dpttrs, and one of the routines I got bit-exact with Netlib.
+Fills a vector with random numbers from a chosen distribution (uniform on (0, 1), uniform on (−1, 1), or standard normal), building on `dlaruv`.
+
+- [feat: add lapack/base/dgetf2](https://github.com/stdlib-js/stdlib/pull/12897)
+
+Computes the LU factorization `A = P·L·U` of a general m-by-n matrix using partial pivoting with row interchanges. This is the unblocked, level-2 kernel that the blocked `dgetrf` calls on each panel.
+
+[feat: add lapack/base/dgeequb](https://github.com/stdlib-js/stdlib/pull/13205)
+
+Computes row and column scaling factors that equilibrate a general matrix to reduce its condition number, choosing the factors as powers of two so the scaling itself introduces no rounding error.
+
+- [feat: add lapack/base/dsptrf](https://github.com/stdlib-js/stdlib/pull/13288)
+
+Factorizes a real symmetric indefinite matrix held in packed storage using the Bunch-Kaufman diagonal pivoting method, producing `A = U·D·Uᵀ` (or `L·D·Lᵀ`) with a mix of 1×1 and 2×2 pivot blocks.
+
+[feat: add lapack/base/dlaqsp](https://github.com/stdlib-js/stdlib/pull/12950)
+
+Applies precomputed scaling factors to equilibrate a symmetric matrix in packed storage, reporting whether equilibration was actually performed.
+
+- [feat: add lapack/base/dgtsv](https://github.com/stdlib-js/stdlib/pull/13222)
+
+Solves the system `A·X = B` for one or more right-hand sides, where `A` is a general tridiagonal matrix, using Gaussian elimination with partial pivoting. This is the user-facing driver of the tridiagonal family.
+
+- [feat: add lapack/base/dlagtf](https://github.com/stdlib-js/stdlib/pull/13140)
+
+Factorizes `T − λI` (a tridiagonal matrix shifted by a scalar) as `P·L·U` with partial pivoting, producing the factors that `dlagts` consumes.
+
+- [feat: add lapack/base/dlagts](https://github.com/stdlib-js/stdlib/pull/13800)
+
+Solves `(T − λI)x = y`, or its transpose, from the factorization produced by `dlagtf`, across four `job` modes that also control overflow-avoiding perturbation.
+
+- [feat: add lapack/base/dlagtm](https://github.com/stdlib-js/stdlib/pull/13012)
+
+Computes the matrix-matrix product `B := α·op(A)·X + β·B`, where `A` is tridiagonal and `op(A)` is either `A` or `Aᵀ`.
+
+- [feat: add lapack/base/dptts2](https://github.com/stdlib-js/stdlib/pull/13703)
+
+Solves a symmetric positive-definite tridiagonal system `A·X = B` using the `L·D·Lᵀ` factorization produced by `dpttrf`. It is the computational kernel behind `dpttrs`, and one of the routines I matched bit-for-bit against Netlib.
 
 ## Work outside the solver scope
 
