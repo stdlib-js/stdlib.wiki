@@ -184,7 +184,7 @@ gspmv( order, uplo, N, α, AP, x, sx, β, y, sy )
  
 What separates the generic packages from the typed ones is underneath rather than in the signature. A double-precision package can index a `Float64Array` directly; a generic one cannot assume the input is a typed array at all, so it resolves accessors for the input and output and reads and writes through those. That costs a call per element, but it is what allows these routines to run over ordinary arrays, complex arrays, and any other array-like stdlib supports and the top-level packages need exactly that in order to dispatch over dtype.
  
-#### Open PRs reviewed
+Open PRs reviewed
  
 Level 1:
  
@@ -270,7 +270,7 @@ Open PRs reviewed:
 - [#10920: feat: add C and Fortran implementation for `blas/base/dzasum`](https://github.com/stdlib-js/stdlib/pull/10920)
 - [#7142: feat: add C implementation for `blas/base/ssymv`](https://github.com/stdlib-js/stdlib/pull/7142)
  
-2. Top-level `blas/*`
+#### 2. Top-level `blas/*`
  
 Unlike everything under `base`, they take an ndarray and a set of options, dispatch over dtype, and reduce along one or more dimensions.
  
@@ -305,7 +305,7 @@ The above routine scales an ndarray by a constant, following the same shape as t
 scal( x, alpha[, options] )
 ```
 
-2. `blas/base/ndarray/*`
+#### 3. `blas/base/ndarray/*`
  
 Every package here takes a single array-like argument holding ndarrays, with shape, strides, offset and dtype read from the objects themselves.
  
@@ -430,7 +430,7 @@ Level 1 packages, all following the `f( [ x, ... ] )` form:
 
 `dsdot` and `sdsdot` both take single-precision inputs but accumulate the dot product in double precision, accumulating a long single-precision sum in single precision loses badly to rounding.
  
-### Open PRs
+Open PRs
  
 - [#12456: feat: add `blas/base/ndarray/drot`](https://github.com/stdlib-js/stdlib/pull/12456)
 - [#12510: feat: add `blas/base/ndarray/srot`](https://github.com/stdlib-js/stdlib/pull/12510)
@@ -441,7 +441,7 @@ Level 1 packages, all following the `f( [ x, ... ] )` form:
 
 `rot` applies a plane rotation to a pair of vectors; `rotm` applies a modified Givens rotation, which takes a five-element parameter array encoding the rotation matrix in a flag-plus-coefficients form.
 
-3. `blas/ext/base/*`
+#### 4. `blas/ext/base/*`
   
 Merged PRs
  
@@ -487,7 +487,7 @@ dtriu2tril.ndarray( M, N, k, A, sa1, sa2, offsetA, B, sb1, sb2, offsetB )
  
 Since `A` and `B` carry independent strides, the reflection is not a second pass over the output — writing with `sb1` and `sb2` swapped is what performs it.
  
-### Open PRs
+Open PRs
  
 - [#14048: feat: add `blas/ext/base/stril2triu`](https://github.com/stdlib-js/stdlib/pull/14048)
 - [#13990: feat: add `blas/ext/base/ctriu2tril`](https://github.com/stdlib-js/stdlib/pull/13990)
@@ -497,7 +497,7 @@ Since `A` and `B` carry independent strides, the reflection is not a second pass
 
 These five complete the family across all five dtypes.
 
-4. `blas/ext/base/ndarray/*`
+#### 5. `blas/ext/base/ndarray/*`
  
 Merged PRs
 
@@ -534,7 +534,7 @@ dtriu2tril( [ A, B, k ] )
 dtril2triu( [ A, B, k ] )
 ```
 
-5. Enum support for Level 2 and Level 3 `blas/base/*` routines
+#### 6. Enum support for Level 2 and Level 3 `blas/base/*` routines
 
 ```javascript
 if ( !isMatrixTriangle( uplo ) ) {
