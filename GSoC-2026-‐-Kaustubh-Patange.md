@@ -33,7 +33,7 @@ A = [ 1, 2 ]
 A = [ 1, 2, 3, 4, 5, 6 ]      (row-major,    LDA = 2)
 A = [ 1, 3, 5, 2, 4, 6 ]      (column-major, LDA = 3)
 ```
-Level 2 also brings in the option flags that decide which part of the matrix is touched at all, and each of them multiplies the number of paths through the implementation: uplo selects which triangle is referenced, trans selects whether the matrix, its transpose, or its conjugate transpose enters the product, and diag says whether the diagonal is stored or implicitly one. On top of that, the same mathematical matrix can arrive under several different storage conventions — full, packed into a single contiguous triangle, or banded — each of which needs its own index arithmetic even though the operation itself is unchanged. But the more interesting step comes after all of this.
+Level 2 also brings in the option flags that decide which part of the matrix is touched at all, and each of them multiplies the number of paths through the implementation: uplo selects which triangle is referenced, trans selects whether the matrix, its transpose, or its conjugate transpose enters the product, and diag says whether the diagonal is stored or implicitly one. On top of that, the same mathematical matrix can arrive under several different storage conventions full, packed into a single contiguous triangle, or banded each of which needs its own index arithmetic even though the operation itself is unchanged. But the more interesting step comes after all of this.
 
 Native Implementation Level 2 Signature:
 ```javascript
