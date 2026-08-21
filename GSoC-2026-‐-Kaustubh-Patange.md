@@ -120,71 +120,190 @@ dtriu( [ A, B, k ] )
 ```
 The parameter worth dwelling on is k, the diagonal the copy is measured from. At zero it is the main diagonal; a positive value moves the boundary upwards so only part of the triangle is copied; a negative value moves it downwards so the triangle plus one or more sub-diagonals is copied. That single parameter is what turns four fixed routines into a general banded-region extractor. The reflecting pair earns its place separately: given one stored triangle they reconstruct the full symmetric matrix in a single pass, which is exactly what is needed before handing a matrix to a routine that will not accept packed or triangle-restricted input. Because A and B carry independent strides in the second form, the reflection is not a second pass over the output, writing with sb1 and sb2 swapped is what performs it.
 
-### Completed work
+## Completed work
 
-1. blas/base/* : 
+#### Merged PRs
 
-[#4697: feat: add blas/base/dzasum](https://github.com/stdlib-js/stdlib/pull/4697) (reviewed by me)
+1. `blas/base/*`
+ 
+- [#4697: feat: add `blas/base/dzasum`](https://github.com/stdlib-js/stdlib/pull/4697) (reviewed by me)
 
-dzasum computes the sum of the absolute values of the real and imaginary components of a complex double-precision vector, that is Σ |Re(x[i])| + |Im(x[i])|. The reference LAPACK implementation contains parameters:
+The above routine computes the sum of the absolute values of the real and imaginary components of a complex double-precision vector, that is `Σ |Re(x[i])| + |Im(x[i])|`. The reference LAPACK implementation contains parameters:
+ 
 ```javascript
 dzasum( N, x, strideX )
 ```
+ 
 Native Implementation:
+ 
 ```javascript
 dzasum( N, x, strideX )
 ```
+ 
 Ndarray Implementation:
+ 
 ```javascript
 dzasum.ndarray( N, x, strideX, offsetX )
 ```
+ 
 The complex array is reinterpreted as a real one of twice the length with the stride and offset doubled, so the loop reads pairs of floats rather than constructing complex values.
+ 
+- [#12315: fix: import `src` utility and fix description in `blas/base/cscal`](https://github.com/stdlib-js/stdlib/pull/12315)
+- [#12190: test: add alpha & beta tests for `blas/base/sgemm`](https://github.com/stdlib-js/stdlib/pull/12190)
+- [#12194: test: add alpha & beta tests for `blas/base/ggemm`](https://github.com/stdlib-js/stdlib/pull/12194)
+- [#12282: fix: use correct argument in `blas/base/dgemm`](https://github.com/stdlib-js/stdlib/pull/12282)
+- [#10709: test: add alpha & beta tests for `blas/base/dgemm`](https://github.com/stdlib-js/stdlib/pull/10709) (reviewed by me)
 
--[#12315: fix: import src utility and fix description in blas/base/cscal](https://github.com/stdlib-js/stdlib/pull/12315)
--[#12190: test: add alpha & beta tests for blas/base/sgemm](https://github.com/stdlib-js/stdlib/pull/12190)
--[#12194: test: add alpha & beta tests for blas/base/ggemm](https://github.com/stdlib-js/stdlib/pull/12194)
--[#12282: fix: use correct argument in blas/base/dgemm](https://github.com/stdlib-js/stdlib/pull/12282)
--[#10709: test: add alpha & beta tests for blas/base/dgemm](https://github.com/stdlib-js/stdlib/pull/10709) (reviewed by me)
+The above matrix-matrix multiplication routines short-circuit on `α = 0`, `β = 0` and `β = 1`, so a suite exercising only `α = 1, β = 1` never reaches those branches. These added the missing cases and fixed an argument being forwarded incorrectly to the base implementation.
+ 
+#### Open PRs
+ 
+- [#14306: feat: add `blas/base/gsyr2`](https://github.com/stdlib-js/stdlib/pull/14306)
 
-gemm short-circuits on α = 0, β = 0 and β = 1, so a suite exercising only α = 1, β = 1 never reaches those branches. These added the missing cases and fixed an argument being forwarded incorrectly to the base implementation.
-
-Open PRs
--[#14306: feat: add blas/base/gsyr2](https://github.com/stdlib-js/stdlib/pull/14306)
--[#14330: feat: add blas/base/gspr](https://github.com/stdlib-js/stdlib/pull/14330)
--[#14345: feat: add blas/base/gspmv](https://github.com/stdlib-js/stdlib/pull/14345)
-
-The g* packages are the generic, dtype-agnostic variants of the Level 2 routines. Their signatures are identical to the typed ones — gsyr2 performs the same symmetric rank 2 operation as dsyr2, gspr and gspmv the same packed operations as dspr and dspmv:
+The above routine performs the symmetric rank 2 operation `A = α*x*yᵀ + α*y*xᵀ + A`, where `α` is a scalar, `x` and `y` are `N` element vectors, and `A` is an `N` by `N` symmetric matrix, for any array-like input rather than a fixed dtype:
+ 
 ```javascript
 gsyr2( order, uplo, N, α, x, sx, y, sy, A, LDA )
+```
+ 
+Ndarray Implementation:
+ 
+```javascript
 gsyr2.ndarray( uplo, N, α, x, sx, ox, y, sy, oy, A, sa1, sa2, oa )
 ```
+ 
+- [#14330: feat: add `blas/base/gspr`](https://github.com/stdlib-js/stdlib/pull/14330)
+- [#14345: feat: add `blas/base/gspmv`](https://github.com/stdlib-js/stdlib/pull/14345)
+
+The above two routines are the packed variants, performing the symmetric rank 1 operation `A = α*x*xᵀ + A` and the matrix-vector operation `y = α*A*x + β*y` respectively, where `A` is supplied as `AP`, a single contiguous vector holding only one triangle:
+ 
 ```javascript
 gspr( order, uplo, N, α, x, sx, AP )
 gspmv( order, uplo, N, α, AP, x, sx, β, y, sy )
 ```
-What differs is underneath. A d* package can index a Float64Array directly; a g* package cannot assume the input is a typed array at all, so it resolves accessors for the input and output and reads and writes through those. That costs a call per element, but it is what allows these routines to run over ordinary arrays, complex arrays, and any other array-like stdlib supports — and the top-level packages need exactly that in order to dispatch over dtype.
-
-Open PRs reviewed
-
+ 
+What separates the generic packages from the typed ones is underneath rather than in the signature. A double-precision package can index a `Float64Array` directly; a generic one cannot assume the input is a typed array at all, so it resolves accessors for the input and output and reads and writes through those. That costs a call per element, but it is what allows these routines to run over ordinary arrays, complex arrays, and any other array-like stdlib supports and the top-level packages need exactly that in order to dispatch over dtype.
+ 
+#### Open PRs reviewed
+ 
 Level 1:
+ 
+- [#4752: feat: add `blas/base/cdotc`](https://github.com/stdlib-js/stdlib/pull/4752)
+- [#4773: feat: add `blas/base/cdotu`](https://github.com/stdlib-js/stdlib/pull/4773)
+- [#6613: feat: add `blas/base/zdotu`](https://github.com/stdlib-js/stdlib/pull/6613)
 
--[#4752: feat: add blas/base/cdotc](https://github.com/stdlib-js/stdlib/pull/4752)
--[#4773: feat: add blas/base/cdotu](https://github.com/stdlib-js/stdlib/pull/4773)
--[#6613: feat: add blas/base/zdotu](https://github.com/stdlib-js/stdlib/pull/6613)
--[#5068: feat: add blas/base/icamax](https://github.com/stdlib-js/stdlib/pull/5068)
--[#4787: feat: add blas/base/izamax](https://github.com/stdlib-js/stdlib/pull/4787)
-
-cdotc and cdotu compute the dot product of two complex vectors, conjugated and unconjugated respectively — xᴴ·y and xᵀ·y. The pair exists because only the conjugated form gives a real, non-negative result when x = y, which is what makes it usable as a norm; the unconjugated form is the one that matches the bilinear definition. Both take the same parameters as the real ddot, and differ only in returning a complex value:
+The above routines compute the dot product of two complex vectors, conjugated and unconjugated respectively — `xᴴ·y` and `xᵀ·y`. The pair exists because only the conjugated form gives a real, non-negative result when `x = y`, which is what makes it usable as a norm; the unconjugated form is the one that matches the bilinear definition. They take the same parameters as the real-valued dot product and differ only in returning a complex value:
+ 
 ```javascript
 cdotc( N, x, strideX, y, strideY )
+```
+ 
+Ndarray Implementation:
+ 
+```javascript
 cdotc.ndarray( N, x, strideX, offsetX, y, strideY, offsetY )
 ```
-icamax and izamax return the index of the element with the largest |Re| + |Im|, single and double precision respectively. They take a vector and nothing else, since there is no scalar and no second operand:
+ 
+- [#5068: feat: add `blas/base/icamax`](https://github.com/stdlib-js/stdlib/pull/5068)
+- [#4787: feat: add `blas/base/izamax`](https://github.com/stdlib-js/stdlib/pull/4787)
+
+The above two routines return the index of the element with the largest `|Re| + |Im|`, single and double precision respectively. They take a vector and nothing else, since there is no scalar and no second operand:
+ 
 ```javascript
 icamax( N, x, strideX )
+```
+ 
+Ndarray Implementation:
+ 
+```javascript
 icamax.ndarray( N, x, strideX, offset )
 ```
-The i prefix marks the return value as an index rather than a value, and the reference routines return a one-based index, stdlib returns a zero-based one, and -1 for an empty vector.
+ 
+The `i` prefix marks the return value as an index rather than a value, and where the reference routines return a one-based index, stdlib returns a zero-based one, and `-1` for an empty vector.
+ 
+Level 2:
+ 
+- [#10237: feat: add `blas/base/zgemv`](https://github.com/stdlib-js/stdlib/pull/10237)
+The above routine performs the matrix-vector operation `y = α*op(A)*x + β*y`, where `op(A)` is `A`, `Aᵀ` or `Aᴴ`, for complex double precision:
+ 
+```javascript
+zgemv( order, trans, M, N, α, A, LDA, x, strideX, β, y, strideY )
+```
+ 
+Ndarray Implementation:
+ 
+```javascript
+zgemv.ndarray( trans, M, N, α, A, sa1, sa2, offsetA, x, strideX, offsetX, β, y, strideY, offsetY )
+```
+ 
+- [#11087: refactor: update the implementation of `blas/base/dsymv`](https://github.com/stdlib-js/stdlib/pull/11087)
+- [#2839: refactor: update implementation for `blas/base/sspmv`](https://github.com/stdlib-js/stdlib/pull/2839)
+- [#2840: refactor: update implementation for `blas/base/dspmv`](https://github.com/stdlib-js/stdlib/pull/2840)
+
+The above three are refactors rather than new packages, moving the symmetric and packed symmetric matrix-vector products onto the stride-based ndarray form by replacing `order` and `LDA` with a stride per dimension.
+ 
+C and Fortran implementations
+ 
+- [#12314: feat: add C implementation for `blas/base/csscal`](https://github.com/stdlib-js/stdlib/pull/12314)
+
+Above routine scales a complex single-precision vector `x` by a real single-precision constant `α`, in place. It is the mixed-type member of the scaling family: `cscal` takes a complex `α`, `csscal` takes a real one, which avoids two wasted multiplications and a sign flip per element. The reference LAPACK implementation contains parameters:
+ 
+```
+csscal( N, α, x, strideX )
+```
+ 
+Native Implementation:
+ 
+```
+csscal( N, α, x, strideX )
+```
+ 
+Ndarray Implementation:
+ 
+```
+csscal.ndarray( N, α, x, strideX, offsetX )
+```
+ 
+Open PRs reviewed:
+ 
+- [#987: feat: add C and Fortran implementation for `blas/base/srotg`](https://github.com/stdlib-js/stdlib/pull/987)
+- [#10920: feat: add C and Fortran implementation for `blas/base/dzasum`](https://github.com/stdlib-js/stdlib/pull/10920)
+- [#7142: feat: add C implementation for `blas/base/ssymv`](https://github.com/stdlib-js/stdlib/pull/7142)
+ 
+2. Top-level `blas/*`
+ 
+Unlike everything under `base`, they take an ndarray and a set of options, dispatch over dtype, and reduce along one or more dimensions.
+ 
+Merged PRs:
+ 
+- [#13354: feat: add `blas/nrm2`](https://github.com/stdlib-js/stdlib/pull/13354)
+- [#13586: feat: add `blas/asum`](https://github.com/stdlib-js/stdlib/pull/13586)
+
+The above two routines compute the L2-norm and the sum of absolute values along one or more ndarray dimensions:
+ 
+```javascript
+nrm2( x[, options] )
+asum( x[, options] )
+```
+ 
+```javascript
+x = [ 1.0, -2.0, 2.0 ]
+ 
+nrm2( x )
+// returns <ndarray>[ 3.0 ]
+```
+ 
+The options are `dims` (which dimensions to reduce over), `dtype` (the output dtype), and `keepdims` (whether reduced dimensions survive as singletons).
+ 
+Open PRs:
+ 
+- [#13358: feat: add `blas/scal`](https://github.com/stdlib-js/stdlib/pull/13358)
+The above routine scales an ndarray by a constant, following the same shape as the two merged packages above:
+ 
+```javascript
+scal( x, alpha[, options] )
+```
+
 ### Current state
 
 TODO: add a summary of the current state of the project.
