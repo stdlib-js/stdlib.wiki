@@ -122,7 +122,7 @@ The parameter worth dwelling on is k, the diagonal the copy is measured from. At
 
 ### Completed work
 
-###Merged PRs
+Merged PRs
 
 #### 1. `blas/base/*`
  
