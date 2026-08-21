@@ -122,9 +122,9 @@ The parameter worth dwelling on is k, the diagonal the copy is measured from. At
 
 ### Completed work
 
-Merged PRs
+###Merged PRs
 
-1. `blas/base/*`
+#### 1. `blas/base/*`
  
 - [#4697: feat: add `blas/base/dzasum`](https://github.com/stdlib-js/stdlib/pull/4697) (reviewed by me)
 
@@ -156,7 +156,7 @@ The complex array is reinterpreted as a real one of twice the length with the st
 
 The above matrix-matrix multiplication routines short-circuit on `α = 0`, `β = 0` and `β = 1`, so a suite exercising only `α = 1, β = 1` never reaches those branches. These added the missing cases and fixed an argument being forwarded incorrectly to the base implementation.
  
-#### Open PRs
+Open PRs
  
 - [#14306: feat: add `blas/base/gsyr2`](https://github.com/stdlib-js/stdlib/pull/14306)
 
