@@ -125,20 +125,21 @@ The parameter worth dwelling on is k, the diagonal the copy is measured from. At
 1. blas/base/*
 Merged PRs
 [#12314: feat: add C implementation for blas/base/csscal](https://github.com/stdlib-js/stdlib/pull/12314)
+
 [#12315: fix: import src utility and fix description in blas/base/cscal](https://github.com/stdlib-js/stdlib/pull/12315)
 
 csscal scales a complex single-precision vector x by a real single-precision constant α, in place. It is the mixed-type member of the scaling family: cscal takes a complex α, csscal takes a real one, which avoids two wasted multiplications and a sign flip per element. The reference LAPACK implementation contains parameters:
-
+```javascript
 csscal( N, α, x, strideX )
-
+```
 Native Implementation:
-
+```javascript
 csscal( N, α, x, strideX )
-
+```
 Ndarray Implementation:
-
+```javascript
 csscal.ndarray( N, α, x, strideX, offsetX )
-
+```
 The C implementation reinterprets the Complex64Array as a Float32Array of twice the length and doubles the stride, so the loop scales pairs of floats and never constructs a complex value.
 
 [#12190: test: add alpha & beta tests for blas/base/sgemm](https://github.com/stdlib-js/stdlib/pull/12190)
