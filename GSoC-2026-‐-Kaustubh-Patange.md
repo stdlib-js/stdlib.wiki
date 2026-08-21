@@ -82,28 +82,28 @@ DTRMV - where A is an NXN triangular matrix whose diagonal may be implicitly one
 The packed and triangular variants took the longest. Packing destroys the regular stride pattern, since consecutive rows of the stored triangle have different lengths, so the index mapping is arithmetic rather than a pair of multiplications. The triangular routines brought a compensation, though: a row-major problem over the upper triangle turns out to be exactly a column-major problem over the lower triangle, so recognising that identity lets one loop nest cover four combinations of uplo and layout instead of one.
 
 Running alongside the implementation work was the migration of the option arguments from strings to enumerated constants. These had been validated with boolean predicates such as isMatrixTriangle, which report whether a value is acceptable but hand back nothing, so every caller downstream keeps passing the original string around. The resolver packages accept either a string or the matching enumerated integer and return a canonical value, which folds validation and normalisation into a single call:
-
+```javascript
 u = resolveStr( uplo );
 if ( u === null ) {
     throw new TypeError( ... );
 }
-
+```
 I had filed this under cleanup until I started the same routines one layer higher, in blas/base/ndarray/*.
 
 That namespace is the third form each routine takes. Where the two signatures above accept raw typed arrays and describe their geometry through separate stride, offset and dimension parameters, this one accepts stdlib ndarray objects and reads shape, strides, offset and dtype straight off them, so a single argument replaces the whole group:
 
 Ndarray-object implementation signature:
-
+```
 dsymv( [ A, x, y, uplo, alpha, beta ] )
-
+```
 Everything in that list is an ndarray, including alpha, beta and uplo, which arrive as zero-dimensional ones. That uniformity is the point: an argument list of nothing but ndarrays is what stdlib's dispatch machinery can consume, cache, and eventually hand to a compiled kernel. It is also where the enum work stopped looking like housekeeping a flag can only travel as a zero-dimensional int8 ndarray if it has a canonical integer form, and the resolvers are the only thing that produces one. A JavaScript string cannot be passed to a C or WebAssembly routine; an int8 can. Because the geometry now comes from the ndarray itself, an entire class of caller error simply stops being expressible: there is no LDA to get wrong, and a transposed or strided view is described by the object rather than by parameters the caller has to compute.
 
 In the later weeks I built out a family of triangular routines in the extended BLAS namespace routines that are BLAS-shaped but have no counterpart in the reference specification. triu and tril copy the upper or lower triangular part of one matrix into another, while triu2tril and tril2triu reflect one triangle into the opposite triangle of the destination. Each exists in five dtype variants and, like the Level 2 routines, in all three forms:
-
+```javascript
 dtriu( order, M, N, k, A, LDA, B, LDB )
 dtriu( M, N, k, A, sa1, sa2, offsetA, B, sb1, sb2, offsetB )
 dtriu( [ A, B, k ] )
-
+```
 The parameter worth dwelling on is k, the diagonal the copy is measured from. At zero it is the main diagonal; a positive value moves the boundary upwards so only part of the triangle is copied; a negative value moves it downwards so the triangle plus one or more sub-diagonals is copied. That single parameter is what turns four fixed routines into a general banded-region extractor. The reflecting pair earns its place separately: given one stored triangle they reconstruct the full symmetric matrix in a single pass, which is exactly what is needed before handing a matrix to a routine that will not accept packed or triangle-restricted input. Because A and B carry independent strides in the second form, the reflection is not a second pass over the output, writing with sb1 and sb2 swapped is what performs it.
 
 Writing the tests was rarely the shorter half of the work. Because the ndarray form accepts arbitrary strides and offsets, the interesting failures are the ones that only appear away from the defaults, so the test matrix has to sweep both layouts, every combination of the option flags, positive, negative and non-unit strides on each vector, non-zero offsets, submatrix views, and the early-return paths where a dimension or a scalar is zero. Laying that grid out on paper before writing the loop nest repeatedly changed the implementation, because seeing all the cases at once makes the symmetries between them obvious, and a symmetry is what lets one branch do the work of four. Where the multidimensional behaviour was ambiguous I generated fixtures against the reference implementations and cross-checked them against NumPy and SciPy.
