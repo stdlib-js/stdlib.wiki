@@ -318,13 +318,13 @@ Merged PRs
 
 These perform `y = α*op(A)*x + β*y`, where `op(A)` is `A`, `Aᵀ` or `Aᴴ`, `α` and `β` are scalars, `x` and `y` are vectors, and `A` is an `M` by `N` matrix. The corresponding base implementation contains parameters:
  
-```
+```javascript
 dgemv.ndarray( trans, M, N, α, A, sa1, sa2, oa, x, sx, ox, β, y, sy, oy )
 ```
  
 Ndarray-object Implementation:
  
-```
+```javascript
 dgemv( [ A, x, y, trans, α, β ] )
 ```
  
@@ -338,14 +338,14 @@ dgemv( [ A, x, y, trans, α, β ] )
 
 `syr` performs the symmetric rank 1 operation `A = α*x*xᵀ + A` and `syr2` the symmetric rank 2 operation `A = α*x*yᵀ + α*y*xᵀ + A`, where `A` is an `N` by `N` symmetric matrix of which only the triangle named by `uplo` is referenced and updated. The corresponding base implementations contain parameters:
  
-```
+```javascript
 dsyr.ndarray( uplo, N, α, x, sx, ox, A, sa1, sa2, oa )
 dsyr2.ndarray( uplo, N, α, x, sx, ox, y, sy, oy, A, sa1, sa2, oa )
 ```
  
 Ndarray-object Implementation:
  
-```
+```javascript
 dsyr( [ A, x, uplo, α ] )
 dsyr2( [ A, x, y, uplo, α ] )
 ```
@@ -356,7 +356,7 @@ Because `A` is read and written in the same pass, the loop must consume `x[i]` a
 - [#12699: feat: add `blas/base/ndarray/sger`](https://github.com/stdlib-js/stdlib/pull/12699)
 - [#13467: feat: add `blas/base/ndarray/gger`](https://github.com/stdlib-js/stdlib/pull/13467)
  
-```
+```javascript
 dger.ndarray( M, N, α, x, sx, ox, y, sy, oy, A, sa1, sa2, oa )
 ```
  
@@ -367,7 +367,7 @@ dger.ndarray( M, N, α, x, sx, ox, y, sy, oy, A, sa1, sa2, oa )
 
 `symv` computes `y = α*A*x + β*y` for a symmetric `A`. The `sp*` packages are the packed equivalents, where `A` is supplied as `AP`, a single contiguous vector holding only one triangle:
  
-```
+```javascript
 dspmv.ndarray( uplo, N, α, AP, oap, x, sx, ox, β, y, sy, oy )
 dspr.ndarray( uplo, N, α, x, sx, ox, AP, sap, oap )
 ```
@@ -381,7 +381,7 @@ dspr.ndarray( uplo, N, α, x, sx, ox, AP, sap, oap )
 
 `trmv` computes `x = op(A)*x` and `trsv` solves `op(A)*x = b`, where `A` is an `N` by `N` unit or non-unit, upper or lower triangular matrix. A unit triangular matrix is one whose diagonal elements are all 1, in which case the diagonal is never read:
  
-```
+```javascript
 dtrmv.ndarray( uplo, trans, diag, N, A, sa1, sa2, oa, x, sx, ox )
 dtrsv.ndarray( uplo, trans, diag, N, A, sa1, sa2, oa, x, sx, ox )
 ```
@@ -392,13 +392,13 @@ dtrsv.ndarray( uplo, trans, diag, N, A, sa1, sa2, oa, x, sx, ox )
 
 The Level 3 routines, performing `C = α*op(A)*op(B) + β*C`, with `op(A)` an `M` by `K` matrix, `op(B)` a `K` by `N` matrix and `C` an `M` by `N` matrix:
  
-```
+```javascript
 dgemm.ndarray( transA, transB, M, N, K, α, A, sa1, sa2, oa, B, sb1, sb2, ob, β, C, sc1, sc2, oc )
 ```
  
 Ndarray-object Implementation:
  
-```
+```javascript
 dgemm( [ A, B, C, transA, transB, α, β ] )
 ```
  
@@ -440,6 +440,100 @@ Level 1 packages, all following the `f( [ x, ... ] )` form:
 - [#12997: feat: add `blas/base/ndarray/sspmv`](https://github.com/stdlib-js/stdlib/pull/12997)
 
 `rot` applies a plane rotation to a pair of vectors; `rotm` applies a modified Givens rotation, which takes a five-element parameter array encoding the rotation matrix in a flag-plus-coefficients form.
+
+3. `blas/ext/base/*`
+  
+Merged PRs
+ 
+- [#13758: feat: add `blas/ext/base/dtriu`](https://github.com/stdlib-js/stdlib/pull/13758)
+- [#13759: feat: add `blas/ext/base/striu`](https://github.com/stdlib-js/stdlib/pull/13759)
+- [#13896: feat: add `blas/ext/base/ctriu`](https://github.com/stdlib-js/stdlib/pull/13896)
+- [#13900: feat: add `blas/ext/base/ztriu`](https://github.com/stdlib-js/stdlib/pull/13900)
+- [#13580: feat: add `blas/ext/base/gtriu`](https://github.com/stdlib-js/stdlib/pull/13580)
+- [#13863: feat: add `blas/ext/base/dtril`](https://github.com/stdlib-js/stdlib/pull/13863)
+- [#13866: feat: add `blas/ext/base/stril`](https://github.com/stdlib-js/stdlib/pull/13866)
+- [#13921: feat: add `blas/ext/base/ctril`](https://github.com/stdlib-js/stdlib/pull/13921)
+- [#13923: feat: add `blas/ext/base/ztril`](https://github.com/stdlib-js/stdlib/pull/13923)
+- [#13867: feat: add `blas/ext/base/gtril`](https://github.com/stdlib-js/stdlib/pull/13867)
+
+`triu` copies the upper triangular part of a matrix `A` into another matrix `B`, and `tril` copies the lower triangular part. `k` is the diagonal the copy is measured from: `k = 0` is the main diagonal, `k > 0` a super-diagonal, and `k < 0` a sub-diagonal, so a negative `k` for `triu` copies the upper triangle plus one or more sub-diagonals.
+ 
+Native Implementation:
+ 
+```javascript
+dtriu( order, M, N, k, A, LDA, B, LDB )
+dtril( order, M, N, k, A, LDA, B, LDB )
+```
+ 
+Ndarray Implementation:
+ 
+```javascript
+dtriu.ndarray( M, N, k, A, sa1, sa2, offsetA, B, sb1, sb2, offsetB )
+dtril.ndarray( M, N, k, A, sa1, sa2, offsetA, B, sb1, sb2, offsetB )
+```
+ 
+- [#13956: feat: add `blas/ext/base/dtriu2tril`](https://github.com/stdlib-js/stdlib/pull/13956)
+- [#13960: feat: add `blas/ext/base/striu2tril`](https://github.com/stdlib-js/stdlib/pull/13960)
+- [#13980: feat: add `blas/ext/base/gtriu2tril`](https://github.com/stdlib-js/stdlib/pull/13980)
+- [#14033: feat: add `blas/ext/base/dtril2triu`](https://github.com/stdlib-js/stdlib/pull/14033)
+- [#14064: feat: add `blas/ext/base/gtril2triu`](https://github.com/stdlib-js/stdlib/pull/14064)
+
+`triu2tril` reflects the upper triangular part of `A` into the lower triangular part of `B`, and `tril2triu` does the reverse. Given a single stored triangle these reconstruct the full symmetric matrix in one pass:
+ 
+```javascript
+dtriu2tril( order, M, N, k, A, LDA, B, LDB )
+dtriu2tril.ndarray( M, N, k, A, sa1, sa2, offsetA, B, sb1, sb2, offsetB )
+```
+ 
+Since `A` and `B` carry independent strides, the reflection is not a second pass over the output — writing with `sb1` and `sb2` swapped is what performs it.
+ 
+### Open PRs
+ 
+- [#14048: feat: add `blas/ext/base/stril2triu`](https://github.com/stdlib-js/stdlib/pull/14048)
+- [#13990: feat: add `blas/ext/base/ctriu2tril`](https://github.com/stdlib-js/stdlib/pull/13990)
+- [#14013: feat: add `blas/ext/base/ztriu2tril`](https://github.com/stdlib-js/stdlib/pull/14013)
+- [#14100: feat: add `blas/ext/base/ctril2triu`](https://github.com/stdlib-js/stdlib/pull/14100)
+- [#14068: feat: add `blas/ext/base/ztril2triu`](https://github.com/stdlib-js/stdlib/pull/14068)
+
+These five complete the family across all five dtypes.
+
+4. `blas/ext/base/ndarray/*`
+ 
+Merged PRs
+
+The ndarray-object form of the triangular family
+ 
+- [#14089: feat: add `blas/ext/base/ndarray/dtriu`](https://github.com/stdlib-js/stdlib/pull/14089)
+- [#14102: feat: add `blas/ext/base/ndarray/striu`](https://github.com/stdlib-js/stdlib/pull/14102)
+- [#14104: feat: add `blas/ext/base/ndarray/ctriu`](https://github.com/stdlib-js/stdlib/pull/14104)
+- [#14105: feat: add `blas/ext/base/ndarray/ztriu`](https://github.com/stdlib-js/stdlib/pull/14105)
+- [#14107: feat: add `blas/ext/base/ndarray/gtriu`](https://github.com/stdlib-js/stdlib/pull/14107)
+- [#14198: feat: add `blas/ext/base/ndarray/dtril`](https://github.com/stdlib-js/stdlib/pull/14198)
+- [#14200: feat: add `blas/ext/base/ndarray/stril`](https://github.com/stdlib-js/stdlib/pull/14200)
+- [#14203: feat: add `blas/ext/base/ndarray/ctril`](https://github.com/stdlib-js/stdlib/pull/14203)
+- [#14204: feat: add `blas/ext/base/ndarray/ztril`](https://github.com/stdlib-js/stdlib/pull/14204)
+- [#14195: feat: add `blas/ext/base/ndarray/gtril`](https://github.com/stdlib-js/stdlib/pull/14195)
+
+Ndarray-object Implementation:
+ 
+```
+dtriu( [ A, B, k ] )
+dtril( [ A, B, k ] )
+```
+ 
+`A` and `B` are two-dimensional ndarrays and `k` is a zero-dimensional one. `M`, `N`, `LDA`, `LDB` and `order` are all recovered from the ndarray metadata, so a mismatched leading dimension is not expressible here. `k` is a generic-dtype scalar rather than `int8`, since unlike a transpose flag its useful range depends on the matrix dimensions.
+ 
+- [#14231: feat: add `blas/ext/base/ndarray/dtriu2tril`](https://github.com/stdlib-js/stdlib/pull/14231)
+- [#14230: feat: add `blas/ext/base/ndarray/striu2tril`](https://github.com/stdlib-js/stdlib/pull/14230)
+- [#14233: feat: add `blas/ext/base/ndarray/gtriu2tril`](https://github.com/stdlib-js/stdlib/pull/14233)
+- [#14234: feat: add `blas/ext/base/ndarray/dtril2triu`](https://github.com/stdlib-js/stdlib/pull/14234)
+- [#14235: feat: add `blas/ext/base/ndarray/gtril2triu`](https://github.com/stdlib-js/stdlib/pull/14235)
+
+```
+dtriu2tril( [ A, B, k ] )
+dtril2triu( [ A, B, k ] )
+```
+
 
 ### Current state
 
