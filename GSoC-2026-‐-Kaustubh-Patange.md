@@ -122,11 +122,12 @@ The parameter worth dwelling on is k, the diagonal the copy is measured from. At
 
 ### Completed work
 
-1. blas/base/*
-Merged PRs
-[#12314: feat: add C implementation for blas/base/csscal](https://github.com/stdlib-js/stdlib/pull/12314)
+1. blas/base/* : 
 
-[#12315: fix: import src utility and fix description in blas/base/cscal](https://github.com/stdlib-js/stdlib/pull/12315)
+Merged PRs
+
+- [#12314: feat: add C implementation for blas/base/csscal](https://github.com/stdlib-js/stdlib/pull/12314)
+- [#12315: fix: import src utility and fix description in blas/base/cscal](https://github.com/stdlib-js/stdlib/pull/12315)
 
 csscal scales a complex single-precision vector x by a real single-precision constant α, in place. It is the mixed-type member of the scaling family: cscal takes a complex α, csscal takes a real one, which avoids two wasted multiplications and a sign flip per element. The reference LAPACK implementation contains parameters:
 ```javascript
@@ -142,20 +143,20 @@ csscal.ndarray( N, α, x, strideX, offsetX )
 ```
 The C implementation reinterprets the Complex64Array as a Float32Array of twice the length and doubles the stride, so the loop scales pairs of floats and never constructs a complex value.
 
-[#12190: test: add alpha & beta tests for blas/base/sgemm](https://github.com/stdlib-js/stdlib/pull/12190)
-[#12194: test: add alpha & beta tests for blas/base/ggemm](https://github.com/stdlib-js/stdlib/pull/12194)
-[#12282: fix: use correct argument in blas/base/dgemm](https://github.com/stdlib-js/stdlib/pull/12282)
+- [#12190: test: add alpha & beta tests for blas/base/sgemm](https://github.com/stdlib-js/stdlib/pull/12190)
+- [#12194: test: add alpha & beta tests for blas/base/ggemm](https://github.com/stdlib-js/stdlib/pull/12194)
+- [#12282: fix: use correct argument in blas/base/dgemm](https://github.com/stdlib-js/stdlib/pull/12282)
 
 gemm short-circuits on α = 0, β = 0 and β = 1, so a suite exercising only α = 1, β = 1 never reaches those branches. These added the missing cases and fixed an argument being forwarded incorrectly to the base implementation.
 
-[#13354: feat: add blas/nrm2](https://github.com/stdlib-js/stdlib/pull/13354)
-[#13586: feat: add blas/asum](https://github.com/stdlib-js/stdlib/pull/13586)
+- [#13354: feat: add blas/nrm2](https://github.com/stdlib-js/stdlib/pull/13354)
+- [#13586: feat: add blas/asum](https://github.com/stdlib-js/stdlib/pull/13586)
 
 These are the user-facing packages in the top-level blas/* namespace. Unlike everything under base, they take an ndarray and a set of options, dispatch over dtype, and reduce along one or more dimensions:
-
+```javascript
 nrm2( x[, options] )
 asum( x[, options] )
-
+```
 The options are dims (which dimensions to reduce over), dtype (the output dtype), and keepdims (whether reduced dimensions survive as singletons).
 
 Open PRs
