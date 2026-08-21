@@ -81,6 +81,19 @@ The other Level 2 routines follow the same pattern, but what changes between the
 
 The packed and triangular variants took the longest. Packing destroys the regular stride pattern, since consecutive rows of the stored triangle have different lengths, so the index mapping is arithmetic rather than a pair of multiplications. The triangular routines brought a compensation, though: a row-major problem over the upper triangle turns out to be exactly a column-major problem over the lower triangle, so recognising that identity lets one loop nest cover four combinations of uplo and layout instead of one.
 
+A top-level package takes an ndarray of whatever numeric dtype, works out which base kernel applies, and adds reduction semantics on top, so the same call works on a vector, on every row of a matrix, or across an entire multidimensional stack.
+
+Top-level Implementation Signature:
+```javascript
+nrm2( x[, options] )
+
+x = [ 1.0, -2.0, 2.0 ]
+
+nrm2( x )
+// returns <ndarray>[ 3.0 ]
+```
+The options are what make it a reduction rather than a single computation: dims names which dimensions to reduce over, defaulting to all of them; dtype sets the output dtype; and keepdims decides whether the reduced dimensions survive as singletons, which is what lets the result broadcast back against the input. I implemented nrm2 and asum in this form, and this is also where the earlier design question resolved itself — I had started by writing a separate top-level package per dtype, snrm2 alongside dnrm2, before it became clear that a single dispatching package is both a smaller public surface and the only version that composes with ndarrays whose dtype is not known ahead of time.
+
 Running alongside the implementation work was the migration of the option arguments from strings to enumerated constants. These had been validated with boolean predicates such as isMatrixTriangle, which report whether a value is acceptable but hand back nothing, so every caller downstream keeps passing the original string around. The resolver packages accept either a string or the matching enumerated integer and return a canonical value, which folds validation and normalisation into a single call:
 ```javascript
 u = resolveStr( uplo );
