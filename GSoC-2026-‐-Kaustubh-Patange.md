@@ -86,7 +86,8 @@ Sitting above everything under base is the top-level blas/* namespace, A top-lev
 Top-level Implementation Signature:
 ```javascript
 nrm2( x[, options] )
-
+```
+```javascript
 x = [ 1.0, -2.0, 2.0 ]
 
 nrm2( x )
