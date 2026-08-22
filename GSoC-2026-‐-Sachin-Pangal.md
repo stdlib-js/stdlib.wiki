@@ -399,3 +399,5 @@ The scatter plot works end-to-end today — you can hand it an ndarray and get a
 ## Conclusion
 
 I really enjoyed contributing this summer. The highlight for me was the weekly standups — a mix of genuine feedback and fun time with the mentors and the other contributors. I always came away from them knowing more than I went in with, and often about things well outside my own project.
+
+Huge thanks to **[@kgryte](https://github.com/kgryte)**, **[@Planeshifter](https://github.com/Planeshifter)**, **[@batpigandme](https://github.com/batpigandme)**, and **[@gururaj1512](https://github.com/gururaj1512)** for the mentorship, guidance, and review feedback that was consistently more useful than it needed to be. Thanks also to everyone else in the stdlib community who reviewed PRs, answered questions, and generally made this feel like joining a project rather than completing an assignment. This was easily the most I've learned in three months, and the fact that the output is a library other people will build on top of makes it stick.
