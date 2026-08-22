@@ -33,7 +33,7 @@ Packages used to implement the `penalty` enum for the SGD package:
 - [feat: add `ml/base/sgd-classification/penalties`](https://github.com/stdlib-js/stdlib/pull/13623) (later migrated to `ml/base/sgd/penalties)
 
 Packages used to implement the `learning rate` enum for the SGD package:
-- [feat: add `ml/base/sgd-classification/learning-rate-resolve-str`](https://github.com/stdlib-js/stdlib/pull/13475) (later migrated to` `ml/base/sgd/learning-rate-resolve-str`)
+- [feat: add `ml/base/sgd-classification/learning-rate-resolve-str`](https://github.com/stdlib-js/stdlib/pull/13475) (later migrated to `ml/base/sgd/learning-rate-resolve-str`)
 - [feat: add `ml/base/sgd-classification/learning-rate-resolve-enum`](https://github.com/stdlib-js/stdlib/pull/13474) (later migrated to `ml/base/sgd/learning-rate-resolve-enum`)
 - [feat: add utilities for resolving learning rate enumeration constants](https://github.com/stdlib-js/stdlib/pull/13429)
 - [feat: add `ml/base/sgd-classification/learning-rates`](https://github.com/stdlib-js/stdlib/pull/13377) (later migrated to `ml/base/sgd/learning-rates`)
