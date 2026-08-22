@@ -4,13 +4,13 @@ Hey there! I'm Pratik Bhagwat, a final-year Electronics and Telecommunication En
 
 ## Project overview
 
-Almost every piece of numerical software eventually runs into the same question given a matrix `A` and a vector `b`, find the `x` that satisfies `Ax = b`. It hides inside curve fitting, physics simulations, computer graphics, and machine learning, and heavyweight libraries like NumPy, MATLAB, and R all lean on [LAPACK](https://www.netlib.org/lapack/) to answer it quickly and accurately. My project set out to give stdlib that same ability, but in pure JavaScript.
+Almost every piece of numerical software eventually runs into the same question: given a matrix `A` and a vector `b`, find the `x` that satisfies `Ax = b`. It hides inside curve fitting, physics simulations, computer graphics, and machine learning, and heavyweight libraries like NumPy, MATLAB, and R all lean on [LAPACK](https://www.netlib.org/lapack/) to answer it quickly and accurately. My project set out to give stdlib that same ability, but in pure JavaScript.
 
 stdlib already had a growing `@stdlib/lapack/base/*` namespace, yet the routines needed to actually assemble a working solver from end to end were missing. Rather than pick routines at random, I organized the work around three solver families: general dense systems via LU factorization, symmetric-indefinite systems via a packed Bunch-Kaufman factorization, and tridiagonal/banded systems. Each of these needs its own stack of factorization, solve, norm, and utility routines, so the real work was building those stacks piece by piece, and, as tends to happen, I got further with some of them than with others.
 
 ## Project recap
 
-A solver in LAPACK is never one function. Solving `Ax = b` means chaining a factorization, a triangular or structured solve, and a supporting cast of matrix norms, NaN checks, random generators, and permutation helpers. Over the summer this settled into a routine of its own, which broke down into roughly four stages:
+A solver in LAPACK is never one function. Solving `Ax = b` means chaining a factorization, a triangular or structured solve, and a supporting cast of matrix norms, NaN checks, random generators, and permutation helpers. Over the summer this settled into a routine of its own, which broke down into roughly three stages:
 
 **Planning the order of work**. Before writing anything, I figured out how the routines depended on each other so I wasn't building on top of missing pieces.
 - For each of my three solver families I traced the dependency chain all the way down to the leaf routines.
@@ -140,7 +140,7 @@ Solves a symmetric positive-definite tridiagonal system `A·X = B` using the `L�
 
 A few contributions outside the core solver work, in stdlib's statistics namespace:
 
-- stats/base/ndarray/dvariancech([#14090](https://github.com/stdlib-js/stdlib/pull/14090))
+- stats/base/ndarray/dvariancech ([#14090](https://github.com/stdlib-js/stdlib/pull/14090))
 - stats/base/ndarray/nanvariance ([#14359](https://github.com/stdlib-js/stdlib/pull/14359)) 
 - stats/base/ndarray/dnanvariance ([#14386](https://github.com/stdlib-js/stdlib/pull/14386))
 
@@ -164,7 +164,7 @@ The other big lesson was about working in the open. In a codebase as convention-
 
 ## Conclusion
 
-My goal was to give stdlib a real path from a matrix and a right-hand side to a solution in plain JavaScript, and I’m proud of how much of that foundation is now in place. Across the summer, I built a genuine cross-section of all three solver families, including the NaN and random-generation primitives, a set of matrix-norm routines, the LU factorization kernel and equilibration, the symmetric-packed Bunch-Kaufman factorization, and, most completely, the tridiagonal stack all the way up to its driver. Most of these implementations were validated bit-for-bit against Netlib. Just as valuable to me is what came out of the process, a repeatable fixture-generation workflow and a much better understanding of what stdlib expects from numerical routines.
+My goal was to give stdlib a real path from a matrix and a right-hand side to a solution in plain JavaScript, and I’m proud of how much of that foundation is now in place. Across the summer, I built a genuine cross-section of all three solver families, including the NaN and random-generation primitives, a set of matrix-norm routines, the LU factorization kernel and equilibration, the symmetric-packed Bunch-Kaufman factorization, and, most completely, the tridiagonal stack all the way up to its driver. Most of these implementations were validated bit-for-bit against Netlib. Just as valuable to me is what came out of the process: a repeatable fixture-generation workflow and a much better understanding of what stdlib expects from numerical routines.
 
 I owe a lot of this to the people around me this summer. Thank you to the org admins, ⁠[Athan Reines](https://github.com/kgryte) and ⁠[Philipp Burckhardt](https://github.com/Planeshifter), for running such a welcoming and well-organized program. A special thank you to my mentor, ⁠[Karan Anand](https://github.com/anandkaranubc), whose reviews were detailed, patient, and consistently educational. He put real effort into helping me understand not just what to change but why, and a huge part of how much I grew this summer traces back to that guidance. I’m also grateful to my fellow contributors, ⁠[Kaustubh Patange](https://github.com/MeKaustubh07), ⁠[Nakul Krishnakumar](https://github.com/nakul-krishnakumar), and ⁠[Sachin Pangal](https://github.com/Sachinn-64) for the shared momentum and encouragement throughout. I also want to thank ⁠[Prajjwal Bajpai](https://github.com/prajjwalbajpai), whose project also focused on LAPACK, for his help throughout the work, especially in understanding and generating fixtures. His guidance was valuable in helping me better understand the validation process for numerical routines. This was my first time contributing to something this large and this careful, and it has raised the bar for how I think about correctness and collaboration. I plan to continue working on the LAPACK routines and contributing to stdlib after the program ends as well.
 
