@@ -29,9 +29,9 @@ The implementation of each algorithm was structured into three distinct layers:
 
 ### Utility packages
 
-Utility packages reside under `ml/base` (for example, `ml/base/sgd/penalties`). These packages provide helper functions, structs, enums, and other building blocks required by the higher-level implementations.
+Utility packages reside under `ml/base` (for example, `ml/base/sgd/learning-rates`). These packages provide helper functions, structs, enums, and other building blocks required by the higher-level implementations.
 
-For example, `ml/base/sgd/learning-rates` defines the learning-rate strategies supported by the SGD implementation. The JavaScript implementation exposes the learning rates as enumeration constants:
+For example, `ml/base/sgd/learning-rates` defines the learning rate schedulers supported by the SGD implementation. The JavaScript implementation exposes the learning rates as enumeration constants:
 
 ```javascript
 function enumerated() {
