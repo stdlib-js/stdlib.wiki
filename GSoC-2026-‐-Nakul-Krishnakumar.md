@@ -1,20 +1,119 @@
 ## About me
 
-TODO: add a short description of who you are and where you are from.
+Hey, I’m Nakul Krishnakumar, a senior undergraduate student at the Indian Institute of Information Technology, Kottayam, India, pursuing a B.Tech. in Computer Science and Engineering.
 
-## Project overview
+I’ve always been fascinated by low-level programming, machine learning, and the mathematics behind it. My open-source journey began with stdlib, which gave me an opportunity to explore these interests while learning how machine learning algorithms can be designed and implemented at a lower level. Contributing to stdlib has allowed me to deepen my understanding of machine learning, improve my software development skills, and experience what it means to contribute to a large, community-driven codebase.
 
-TODO: add a description of the project goals and technical approach.
+## Project Overview
 
-## Project recap
+The primary goal of this project was to lay the foundation for machine learning algorithms within the `stdlib` library. As a starting point, I selected four widely used machine learning algorithms and focused on implementing their double-precision variants:
 
-TODO: add a summary of what you did.
+* K-Means Clustering
+* SGD Classification
+* SGD Regression
+* Perceptron Classification
+
+To guide the design and implementation, I referred to several established machine learning libraries and existing implementations, including:
+
+* [scikit-learn](https://scikit-learn.org/)
+* [MLJ.jl](https://juliaml.ai/ecosystem)
+* [mlpack](https://www.mlpack.org/)
+* [`@stdlib/ml/incr`](https://stdlib.io/docs/api/latest/@stdlib/ml/incr)
+* Several other relevant implementations within the `stdlib` ecosystem
+
+The implementation of each algorithm was structured into three distinct layers:
+
+1. [**Utility packages**](#utility-packages)
+2. [**Strided kernels**](#strided-kernels)
+3. [**User-facing constructors**](#user-facing-constructors)
+
+### Utility packages
+
+Utility packages reside under `ml/base` (for example, `ml/base/sgd/penalties`). These packages provide helper functions, structs, enums, and other building blocks required by the higher-level implementations.
+
+For example, `ml/base/sgd/learning-rates` defines the learning-rate strategies supported by the SGD implementation. The JavaScript implementation exposes the learning rates as enumeration constants:
+
+```javascript
+function enumerated() {
+    return {
+        'basic': 0,
+        'constant': 1,
+        'invscaling': 2,
+        'pegasos': 3
+    };
+}
+```
+
+The corresponding C implementation defines the same values using an enum:
+
+```c
+enum STDLIB_ML_SGD_LEARNING_RATE {
+    STDLIB_ML_SGD_BASIC = 0,
+    STDLIB_ML_SGD_CONSTANT,
+    STDLIB_ML_SGD_INVSCALING,
+    STDLIB_ML_SGD_PEGASOS
+};
+```
+
+Keeping these enumerations synchronized between JavaScript and C is important because the values are passed between the two implementations.
+
+### Strided kernels
+
+The strided kernels contain the core computational logic of the algorithms and form the main implementation layer of the project. They are responsible for performing the underlying mathematical operations and are designed to work efficiently with strided data. Most kernels also support operations on two-dimensional matrices.
+
+For example, `ml/strided/dsgd-trainer` (which is planned to be migrated to `ml/strided/float64/sgd`) exposes a regular implementation with the following interface:
+
+```javascript
+function dsgdTrainer( order, M, N, X, LDX, y, strideY, w, strideW, workspace, strideWS, params )
+```
+
+The corresponding strided implementation provides explicit strides and offsets for the input and output arrays:
+
+```javascript
+function dsgdTrainer( M, N, X, strideX1, strideX2, offsetX, y, strideY, offsetY, w, strideW, offsetW, workspace, strideWS, offsetWS, params )
+```
+
+The kernel also has a corresponding C implementation:
+
+```c
+double* API_SUFFIX(stdlib_strided_dsgd_trainer)( const CBLAS_LAYOUT layout, const CBLAS_INT M, const CBLAS_INT N, const double *X, const CBLAS_INT LDX, const double *y, const CBLAS_INT strideY, double *w, const CBLAS_INT strideW, double *ws, const CBLAS_INT strideWS, const struct stdlib_ml_sgd_float64_params *params )
+```
+
+This layered approach allows the computational kernels to be implemented once and then exposed through both JavaScript and native C interfaces.
+
+### User-facing constructors
+
+User-facing constructors will provide the high-level APIs through which users interact with the algorithms. These APIs will delegate the computational work to the underlying strided kernels, keeping the user-facing interface simple while allowing the kernels to handle the performance-critical operations.
+
+The work on these constructors is still pending.
+
+Each algorithm will expose two primary methods:
+
+* **`ctor.fit()`** — trains the model using the provided data by invoking the corresponding strided kernels.
+* **`ctor.predict()`** — uses the trained model to generate predictions for new input data.
+
+This separation keeps the high-level API focused on usability while the lower-level kernels handle the actual computation.
+
+
+## Project Recap
+
+Looking back at the project, several key aspects stand out:
+
+* **Supporting kernels:** I opened pull requests for nearly all the supporting kernels required by the four algorithms. These form the core computational foundation on which the high-level APIs will be built.
+
+* **`Int64Array` support:** While implementing K-Means, I identified `Int64Array` functionality as a prerequisite for parts of the implementation. Since the required functionality was not available, I implemented the necessary `int64` utilities as part of the project.
+
+* **Establishing conventions:** One of the biggest challenges was that machine learning was still a relatively unexplored area within `stdlib`. As a result, many of the existing conventions could not be directly applied. A significant part of the work involved designing new conventions and establishing patterns that could be consistently followed across the machine learning packages. This included determining how an algorithm should be decomposed into multiple utility packages, kernels, and higher-level APIs.
+
+* **Building the supporting infrastructure:** The project required a surprisingly large number of utility packages. Initially, I questioned whether all of these utilities were necessary, but as the implementation progressed, I came to understand their importance. For a production-ready library such as `stdlib`, these utilities help ensure that implementations are robust, deterministic, consistent, and resistant to edge cases. What initially seemed like additional overhead ultimately became an important part of building a reliable foundation for machine learning within the library.
+
+* **Remaining work:** The primary remaining task is to implement the user-facing APIs for all four algorithms. Once these are in place, the algorithms will be accessible through high-level interfaces.
 
 ### Completed work
 
 The work required to develop all four algorithms involved several layers of implementation and supporting changes. These can broadly be categorized into:
 
-- [Utility packages](#utility-packages)
+- [Utility packages](#utility-packages-1)
 - [Loss function gradients](#loss-function-gradients)
 - [Other dependencies](#other-dependencies)
 - [Maintenance work](#maintenance-work)
