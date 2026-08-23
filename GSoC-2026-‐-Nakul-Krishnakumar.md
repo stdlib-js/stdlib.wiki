@@ -101,7 +101,7 @@ Looking back at the project, several key aspects stand out:
 
 * **Supporting kernels:** I opened pull requests for nearly all the supporting kernels required by the four algorithms. These form the core computational foundation on which the high-level APIs will be built.
 
-* **`Int64Array` support:** While implementing K-Means, I identified `Int64Array` functionality as a prerequisite for parts of the implementation. Since the required functionality was not available, I implemented the necessary `int64` utilities as part of the project.
+* **`Int64Array` support:** While implementing K-Means, we identified `Int64Array` functionality as a prerequisite for parts of the implementation. Since the required functionality was not available, I implemented the necessary `int64` utilities as part of the project.
 
 * **Establishing conventions:** One of the biggest challenges was that machine learning was still a relatively unexplored area within `stdlib`. As a result, many of the existing conventions could not be directly applied. A significant part of the work involved designing new conventions and establishing patterns that could be consistently followed across the machine learning packages. This included determining how an algorithm should be decomposed into multiple utility packages, kernels, and higher-level APIs.
 
