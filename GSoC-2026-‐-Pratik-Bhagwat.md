@@ -27,144 +27,199 @@ A solver in LAPACK is never one function. Solving `Ax = b` means chaining a fact
 - I made a point of covering the annoying cases: NaN, Inf, signed zero, empty or degenerate matrices, and every parameter branch (each norm/uplo/diag combo, each job value in dlagts, the 1×1 vs 2×2 pivot paths in dsptrf).
 - When something came out almost right, it was always arithmetic ordering, not a logic bug, for instance a reciprocal multiply where LAPACK does a divide, or a different summation order in a Frobenius norm. Matching LAPACK's exact order, and reusing helpers like dlassq and dlacpy, is what closed the gap.
 
-To make this concrete, here's what a finished routine looks like in use. dlantr computes a norm of a triangular/trapezoidal matrix, and the same single implementation handles both memory layouts and all four norm types just by passing different arguments:
+To make this concrete, here's what a finished routine looks like in use. `dlantr` computes a norm of a triangular or trapezoidal matrix. A flat buffer, though, does not describe a matrix on its own: the very same values represent different matrices depending on whether they are read in row-major or column-major order, so `order` is part of the matrix's meaning, not a free reinterpretation of a fixed buffer. To take the norm of *one* matrix under both layouts, the caller therefore supplies two buffers, each laying that same matrix out for its own layout, and `dlantr` returns the same value for both:
 
 ```javascript
-
 var Float64Array = require( '@stdlib/array/float64' );
-var shape2strides = require( '@stdlib/ndarray/base/shape2strides' );
 var dlantr = require( '@stdlib/lapack/base/dlantr' );
 
-var shape = [ 3, 3 ];
-var order = 'row-major';
-var strides = shape2strides( shape, order );
+// The upper-triangular matrix we want the norm of:
+//   [ 1 2 3 ]
+//   [ 0 5 6 ]
+//   [ 0 0 9 ]
 
-// A 3x3 upper-triangular matrix (stored row by row):
-var A = new Float64Array( [ 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0 ] );
+// Stored in row-major order (consecutive values run along each row):
+var rowMajor = new Float64Array([
+    1.0, 2.0, 3.0,
+    0.0, 5.0, 6.0,
+    0.0, 0.0, 9.0
+]);
 
-// Scratch space the infinity-norm needs:
-var work = new Float64Array( shape[ 0 ] );
+// The same matrix stored in column-major order (consecutive values run down each column):
+var columnMajor = new Float64Array([
+    1.0, 0.0, 0.0,
+    2.0, 5.0, 0.0,
+    3.0, 6.0, 9.0
+]);
 
-// order, norm, uplo, diag, M, N, A, lda, work
-dlantr( order, 'max', 'upper', 'non-unit', shape[ 0 ], shape[ 1 ], A, strides[ 0 ], work );
-// => 9.0
+// Workspace (only referenced for the infinity-norm):
+var work = new Float64Array( 3 );
 
-dlantr( order, 'fro', 'upper', 'non-unit', shape[ 0 ], shape[ 1 ], A, strides[ 0 ], work );
-// => ~12.49
+// order, norm, uplo, diag, M, N, A, LDA, work
+var out = dlantr( 'row-major', 'fro', 'upper', 'non-unit', 3, 3, rowMajor, 3, work );
+// out => ~12.49
+
+out = dlantr( 'column-major', 'fro', 'upper', 'non-unit', 3, 3, columnMajor, 3, work );
+// out => ~12.49
 
 ```
 
-Switching order to 'column-major' reinterprets the exact same buffer without touching the routine, and swapping 'max' for 'one', 'inf', or 'fro' selects a different norm through the same code path. That "one implementation, many configurations" shape is what every routine in the project aims for.
+Because each buffer already lays the matrix out for its declared layout, both calls describe the identical upper-triangular matrix and return the same Frobenius norm. One implementation serves both layouts, rather than a single buffer silently changing meaning when `order` flips. Swapping `'fro'` for `'max'`, `'one'`, or `'inf'` picks a different norm through the same code path. That's the shape I was aiming for with every routine: one implementation, and you configure it with arguments.
 
-# Completed work
+### Completed work
 
-## LAPACK Routines
+The core of the project is a set of routines under `@stdlib/lapack/base/`, grouped below by review status. A few contributions outside the solver scope follow at the end.
 
-### Merged
+#### Merged
 
-- [feat: add lapack/base/dlaisnan](https://github.com/stdlib-js/stdlib/pull/12183)
+- `lapack/base/dlaisnan` ([#12183](https://github.com/stdlib-js/stdlib/pull/12183))
 
-Tests whether two double-precision arguments are unequal `x != y`, which returns true whenever an input is NaN. It exists so a compiler cannot optimize a NaN check away, and it is the primitive that `disnan` is built on.
+  Tests whether two double-precision arguments are unequal `x != y`, which returns true whenever an input is NaN. It exists so a compiler cannot optimize a NaN check away, and it is the primitive that `disnan` is built on.
 
-- [feat: add lapack/base/disnan](https://github.com/stdlib-js/stdlib/pull/12289)
+- `lapack/base/disnan` ([#12289](https://github.com/stdlib-js/stdlib/pull/12289))
 
-Reports whether a double-precision value is NaN by calling `dlaisnan(x, x)`. A small but foundational IEEE check relied on across the library.
+  Reports whether a double-precision value is NaN by calling `dlaisnan(x, x)`. A small but foundational IEEE check relied on across the library.
 
-- [feat: add lapack/base/dlarf](https://github.com/stdlib-js/stdlib/pull/12331)
+- `lapack/base/dlarf` ([#12331](https://github.com/stdlib-js/stdlib/pull/12331))
 
-Applies a single elementary (Householder) reflector `H = I − tau·v·vᵀ` to a general matrix from either the left or the right. Householder reflectors are the basic tool behind QR factorizations and many other orthogonal transformations.
+  Applies a single elementary (Householder) reflector `H = I − tau·v·vᵀ` to a general matrix from either the left or the right. Householder reflectors are the basic tool behind QR factorizations and many other orthogonal transformations.
 
-- [feat: add lapack/base/dlaruv](https://github.com/stdlib-js/stdlib/pull/12443)
+- `lapack/base/dlaruv` ([#12443](https://github.com/stdlib-js/stdlib/pull/12443))
 
-Generates a vector of up to 128 uniformly distributed random numbers on the interval (0, 1) using a multiplicative congruential method. It is the low-level generator that `dlarnv` drives.
+  Generates a vector of up to 128 uniformly distributed random numbers on the interval (0, 1) using a multiplicative congruential method. It is the low-level generator that `dlarnv` drives.
 
-### Open (under review)
+#### Under review
 
-- [feat: add lapack/base/dlangt](https://github.com/stdlib-js/stdlib/pull/12522)
+**Matrix norms.** Each computes the one-norm, infinity-norm, Frobenius norm, or maximum absolute value of a matrix with a particular structure:
 
-Computes the one-norm, infinity-norm, Frobenius norm, or maximum absolute value of a general tridiagonal matrix supplied as its three diagonals.
+- `lapack/base/dlangt` ([#12522](https://github.com/stdlib-js/stdlib/pull/12522)): a general tridiagonal matrix supplied as its three diagonals.
+- `lapack/base/dlanst` ([#12957](https://github.com/stdlib-js/stdlib/pull/12957)): a real symmetric tridiagonal matrix, stored as its main diagonal and off-diagonal.
+- `lapack/base/dlanhs` ([#13178](https://github.com/stdlib-js/stdlib/pull/13178)): an upper Hessenberg matrix (upper triangular plus a single sub-diagonal).
+- `lapack/base/dlansb` ([#13182](https://github.com/stdlib-js/stdlib/pull/13182)): a symmetric band matrix held in banded storage with a given number of super-diagonals.
+- `lapack/base/dlansy` ([#12837](https://github.com/stdlib-js/stdlib/pull/12837)): a real symmetric matrix held in full storage.
+- `lapack/base/dlansp` ([#12640](https://github.com/stdlib-js/stdlib/pull/12640)): a real symmetric matrix held in packed storage.
 
-- [feat: add lapack/base/dlanst](https://github.com/stdlib-js/stdlib/pull/12957)
+**Random generation and permutations.**
 
-Computes the same four norms for a real symmetric tridiagonal matrix, stored as its main diagonal and off-diagonal.
+- `lapack/base/dlarnv` ([#13107](https://github.com/stdlib-js/stdlib/pull/13107))
 
-- [feat: add lapack/base/dlanhs](https://github.com/stdlib-js/stdlib/pull/13178)
+  Fills a vector with random numbers from a chosen distribution (uniform on (0, 1), uniform on (−1, 1), or standard normal), building on `dlaruv`.
 
-Computes the same four norms for an upper Hessenberg matrix (upper triangular plus a single sub-diagonal).
+- `lapack/base/dlapmr` ([#12367](https://github.com/stdlib-js/stdlib/pull/12367))
 
-- [feat: add lapack/base/dlansb](https://github.com/stdlib-js/stdlib/pull/13182)
+  Rearranges the rows of a matrix according to a permutation vector, applied either forwards or backwards.
 
-Computes the same four norms for a symmetric band matrix held in banded storage with a given number of super-diagonals.
+**General dense (LU) and equilibration.**
 
-- [feat: add lapack/base/dlarnv](https://github.com/stdlib-js/stdlib/pull/13107)
+- `lapack/base/dgetf2` ([#12897](https://github.com/stdlib-js/stdlib/pull/12897))
 
-Fills a vector with random numbers from a chosen distribution (uniform on (0, 1), uniform on (−1, 1), or standard normal), building on `dlaruv`.
+  Computes the LU factorization `A = P·L·U` of a general m-by-n matrix using partial pivoting with row interchanges. This is the unblocked, level-2 BLAS variant of the factorization; the higher-level `dgetrf` computes the same result for larger matrices using a blocked algorithm.
 
-- [feat: add lapack/base/dgetf2](https://github.com/stdlib-js/stdlib/pull/12897)
+- `lapack/base/dgeequ` ([#13155](https://github.com/stdlib-js/stdlib/pull/13155))
 
-Computes the LU factorization `A = P·L·U` of a general m-by-n matrix using partial pivoting with row interchanges. This is the unblocked, level-2 kernel that the blocked `dgetrf` calls on each panel.
+  Computes row and column scaling factors that equilibrate a general matrix to reduce its condition number.
 
-- [feat: add lapack/base/dgeequb](https://github.com/stdlib-js/stdlib/pull/13205)
+- `lapack/base/dgeequb` ([#13205](https://github.com/stdlib-js/stdlib/pull/13205))
 
-Computes row and column scaling factors that equilibrate a general matrix to reduce its condition number, choosing the factors as powers of two so the scaling itself introduces no rounding error.
+  Computes the same kind of scaling factors as `dgeequ`, but restricted to powers of two, so the scaling itself introduces no rounding error.
 
-- [feat: add lapack/base/dsptrf](https://github.com/stdlib-js/stdlib/pull/13288)
+**Symmetric packed (Bunch-Kaufman).**
 
-Factorizes a real symmetric indefinite matrix held in packed storage using the Bunch-Kaufman diagonal pivoting method, producing `A = U·D·Uᵀ` (or `L·D·Lᵀ`) with a mix of 1×1 and 2×2 pivot blocks.
+- `lapack/base/dsptrf` ([#13288](https://github.com/stdlib-js/stdlib/pull/13288))
 
-- [feat: add lapack/base/dlaqsp](https://github.com/stdlib-js/stdlib/pull/12950)
+  Factorizes a real symmetric indefinite matrix held in packed storage using the Bunch-Kaufman diagonal pivoting method, producing `A = U·D·Uᵀ` (or `L·D·Lᵀ`) with a mix of 1×1 and 2×2 pivot blocks.
 
-Applies precomputed scaling factors to equilibrate a symmetric matrix in packed storage, reporting whether equilibration was actually performed.
+- `lapack/base/dlaqsp` ([#12950](https://github.com/stdlib-js/stdlib/pull/12950))
 
-- [feat: add lapack/base/dgtsv](https://github.com/stdlib-js/stdlib/pull/13222)
+  Applies precomputed scaling factors to equilibrate a symmetric matrix in packed storage, reporting whether equilibration was actually performed.
 
-Solves the system `A·X = B` for one or more right-hand sides, where `A` is a general tridiagonal matrix, using Gaussian elimination with partial pivoting. This is the user-facing driver of the tridiagonal family.
+**Tridiagonal.**
 
-- [feat: add lapack/base/dlagtf](https://github.com/stdlib-js/stdlib/pull/13140)
+- `lapack/base/dgtsv` ([#13222](https://github.com/stdlib-js/stdlib/pull/13222))
 
-Factorizes `T − λI` (a tridiagonal matrix shifted by a scalar) as `P·L·U` with partial pivoting, producing the factors that `dlagts` consumes.
+  Solves the system `A·X = B` for one or more right-hand sides, where `A` is a general tridiagonal matrix, using Gaussian elimination with partial pivoting. This is the user-facing driver of the tridiagonal family.
 
-- [feat: add lapack/base/dlagts](https://github.com/stdlib-js/stdlib/pull/13800)
+- `lapack/base/dlagtf` ([#13140](https://github.com/stdlib-js/stdlib/pull/13140))
 
-Solves `(T − λI)x = y`, or its transpose, from the factorization produced by `dlagtf`, across four `job` modes that also control overflow-avoiding perturbation.
+  Factorizes `T − λI` (a tridiagonal matrix shifted by a scalar) as `P·L·U` with partial pivoting, producing the factors that `dlagts` consumes.
 
-- [feat: add lapack/base/dlagtm](https://github.com/stdlib-js/stdlib/pull/13012)
+- `lapack/base/dlagts` ([#13800](https://github.com/stdlib-js/stdlib/pull/13800))
 
-Computes the matrix-matrix product `B := α·op(A)·X + β·B`, where `A` is tridiagonal and `op(A)` is either `A` or `Aᵀ`.
+  Solves `(T − λI)x = y`, or its transpose, from the factorization produced by `dlagtf`, across four `job` modes that also control overflow-avoiding perturbation.
 
-- [feat: add lapack/base/dptts2](https://github.com/stdlib-js/stdlib/pull/13703)
+- `lapack/base/dlagtm` ([#13012](https://github.com/stdlib-js/stdlib/pull/13012))
 
-Solves a symmetric positive-definite tridiagonal system `A·X = B` using the `L·D·Lᵀ` factorization produced by `dpttrf`. It is the computational kernel behind `dpttrs`, and one of the routines I matched bit-for-bit against Netlib.
+  Computes the matrix-matrix product `B := α·op(A)·X + β·B`, where `A` is tridiagonal and `op(A)` is either `A` or `Aᵀ`.
 
-## Work outside the solver scope
+- `lapack/base/dptts2` ([#13703](https://github.com/stdlib-js/stdlib/pull/13703))
 
-A few contributions outside the core solver work, in stdlib's statistics namespace:
+  Solves a symmetric positive-definite tridiagonal system `A·X = B` using the `L·D·Lᵀ` factorization produced by `dpttrf`. It is the computational kernel behind `dpttrs`, and one of the routines I matched bit-for-bit against Netlib.
 
-- stats/base/ndarray/dvariancech ([#14090](https://github.com/stdlib-js/stdlib/pull/14090))
-- stats/base/ndarray/nanvariance ([#14359](https://github.com/stdlib-js/stdlib/pull/14359)) 
-- stats/base/ndarray/dnanvariance ([#14386](https://github.com/stdlib-js/stdlib/pull/14386))
+#### Ready to submit
+
+- `lapack/base/dlantr`
+
+  Computes the one-norm, infinity-norm, Frobenius norm, or maximum absolute value of a triangular or trapezoidal matrix, handling both memory layouts and all four norm types through a single implementation. Finished and verified locally against Netlib; the pull request is ready to open.
+
+#### Work outside the solver scope
+
+Several contributions outside the core solver work, in stdlib's statistics namespace:
+
+- `stats/base/ndarray/dvariancech` ([#14090](https://github.com/stdlib-js/stdlib/pull/14090))
+- `stats/base/ndarray/nanvariance` ([#14359](https://github.com/stdlib-js/stdlib/pull/14359))
+- `stats/base/ndarray/dnanvariance` ([#14386](https://github.com/stdlib-js/stdlib/pull/14386))
+- `stats/base/ndarray/nanvariancech` ([#14540](https://github.com/stdlib-js/stdlib/pull/14540))
+- `stats/base/ndarray/nanvariancepn` ([#14541](https://github.com/stdlib-js/stdlib/pull/14541))
+- `stats/base/ndarray/nanvariancetk` ([#14559](https://github.com/stdlib-js/stdlib/pull/14559))
 
 ### Current state
 
-The JavaScript implementations of everything listed above are complete, with a handful already merged and the rest in the review queue, and `dlantr` finished locally and ready to open. Of the three solver families, the tridiagonal one is the furthest along. Its driver `dgtsv` and its supporting norms, factorization, and solve routines are all written, while the LU and symmetric-packed families have their kernels and factorizations in place but not yet their top-level drivers. I'm still iterating on review feedback for the open PRs.
+The work above sits in one of four states. Four routines are already **merged** and available in stdlib: `dlaisnan`, `disnan`, `dlarf`, and `dlaruv`. Eighteen more are **under review** (the matrix norms, the random and permutation helpers, the LU kernel and both equilibration routines, the symmetric-packed factorization and its scaling helper, and the full tridiagonal stack, all listed above), meaning their implementations and tests are complete and the pull requests are open but not yet merged. One routine, `dlantr` (the norm of a triangular or trapezoidal matrix), is finished and verified **locally** but has no pull request opened yet. Everything past that is still **remaining**, meaning not yet implemented, and is spelled out in the next section.
+
+Of the three solver families, the tridiagonal family is the furthest along: its simple driver `dgtsv` is written and in review, together with its supporting norms, factorization, and solve routines. The LU and symmetric-packed families have their factorization kernels in place but not yet their top-level drivers. I'm still iterating on review feedback for the open pull requests.
 
 ### What remains
 
-LAPACK is an enormous library, with roughly 1,700 routines, so completing every aspect of linear-equation solving was never the aim. Instead, I focused on building complete solver pipelines across three major families. Each now has a strong base in place, with the tridiagonal family already nearing completion. The remaining work mainly involves a small set of routines needed to connect the existing components into end-to-end workflows, which is what I plan to continue developing. Beyond that, I want to explore C implementations to improve performance and eventually expand into areas such as eigenvalue computations and QR algorithms.
+LAPACK is an enormous library, with roughly 1,700 routines, so completing every aspect of linear-equation solving was never the aim. Instead, I focused on building complete solver pipelines across three families, and what is left in each case is the short chain of routines that turns the factorization kernels I have already written into a full `A·X = B` solve.
 
+- **Which routines remain for each solver family.**
+  - *General dense (LU).* The simple driver `dgesv` factorizes with `dgetrf` and then solves with `dgetrs`. I already have the unblocked kernel `dgetf2` written and in review, and stdlib provides `dlaswp` and `dgemm`, so what remains is the level-3 BLAS triangular solve `dtrsm` (which stdlib does not yet have), the blocked factorization `dgetrf`, the solve `dgetrs`, and the driver `dgesv` itself.
+  - *Symmetric-indefinite packed (Bunch-Kaufman).* The simple driver `dspsv` pairs the factorization `dsptrf` with the solve `dsptrs`. The factorization is written and in review, as is the scaling helper `dlaqsp`, and the solve depends only on BLAS routines stdlib already provides, so what remains is `dsptrs` and the driver `dspsv`.
+  - *Tridiagonal.* The general branch is essentially done: the driver `dgtsv` is written and in review, along with `dlangt`, `dlagtm`, `dlagtf`, and `dlagts`, so that pipeline is complete once merged. For positive-definite tridiagonal systems, the plan reuses the existing `dpttrf` factorization and adds a solve, `dpttrs`, whose computational kernel `dptts2` is written and in review; what is left there is the thin `dpttrs` wrapper on top of it.
+
+- **Which completed routines are awaiting review.** The eighteen routines enumerated under *Completed work* (the matrix norms, the random and permutation helpers, the LU kernel and equilibration routines, the symmetric-packed factorization and its scaling helper, and the tridiagonal stack) are implemented and tested but not yet merged. Carrying them through review is itself a meaningful part of finishing the pipelines, since every merged routine becomes a verified dependency the drivers can build on rather than a moving target.
+
+- **Which top-level drivers are still missing.** The proposal targets three drivers: `dgesv` (general dense), `dspsv` (symmetric packed), and `dgtsv` (general tridiagonal). Two are still unwritten, `dgesv` and `dspsv`, while `dgtsv` is written and in review. The positive-definite tridiagonal family has no separate driver in the plan; it becomes usable as soon as the `dpttrs` solve lands alongside the `dpttrf` factorization already in stdlib. Each remaining driver is thin on its own, so the real effort in each case is finishing the factorization and solve routines beneath it first.
+
+- **Whether any work was descoped from the original proposal.** The [proposal](https://github.com/stdlib-js/google-summer-of-code/issues/207) targeted 42 double-precision routines forming three full solver pipelines, complete with equilibration and iterative refinement, plus a banded-LU branch. Only one routine was deliberately removed from scope: `dlabad`, whose pull request I closed because stdlib assumes IEEE 754 compliance, which makes the routine unnecessary. Nothing else was cut, but a few groups were deferred as post-GSoC follow-ups rather than finished within the twelve weeks: the iterative-refinement routines (`dgerfs`, `dsprfs`, `dgtrfs`, `dptrfs`); the dense, packed, and banded triangular solvers, including their scaled variants (`dtrtrs`, `dtptrs`, `dtbtrs`, `dlatbs`, `dlatps`, `dlaln2`); the banded-LU pipeline (`dgbtf2`, `dgbtrs`); and the standalone tridiagonal solve `dgttrs`, whose one-shot equivalent `dgtsv` is already done. The priority throughout was getting the simple-driver solve path of each family correct and idiomatic first.
+
+- **A tracking issue.** The remaining routines, along with the ones already merged or under review, are tracked in [issue](https://github.com/stdlib-js/stdlib/issues/14631), which serves as the running checklist for finishing these solver pipelines.
+
+Beyond wiring up the drivers, I want to explore C implementations to improve performance and eventually expand into areas such as eigenvalue computations and QR algorithms.
+
+### Measuring against the plan
+
+Here's how the finished work lines up with what I actually proposed.
+
+**What the proposal expected to complete.** The [proposal](https://github.com/stdlib-js/google-summer-of-code/issues/207) committed to 42 double-precision LAPACK routines over a twelve-week schedule, organized as three complete solver pipelines: a general dense (LU) pipeline ending in the `dgesv` driver, a symmetric-packed (Bunch-Kaufman) pipeline ending in `dspsv`, and a tridiagonal pipeline ending in `dgtsv`. Each pipeline was to be fleshed out with equilibration, iterative refinement, and the relevant triangular solvers, and the plan also included a banded-LU branch (`dgbtf2`, `dgbtrs`). The approach was bottom-up at roughly three to four routines a week, so that leaf routines would clear review while the drivers above them were being written.
+
+**What was actually completed.** Measured against that plan, twenty-two of the forty-two proposed routines are finished, together with `dptts2` (the solve kernel I added beneath `dpttrs`), twenty-three in all, comprising the four merged, eighteen under review, and one local summarized under *Current state* above. Together they cover the leaf and mid-level layers of all three families: the NaN and random-number primitives, the full set of matrix norms, the LU kernel `dgetf2` and both equilibration routines, the symmetric-packed factorization `dsptrf` with its scaling helper, and the entire tridiagonal stack up to and including the `dgtsv` driver. What did not land within the timeline were the upper layers: the remaining drivers `dgesv` and `dspsv`, the solves `dgetrs`, `dsptrs`, and `dpttrs`, the iterative-refinement routines, and the banded branch, all itemized in *What remains* above.
+
+**Why the timeline and scope changed.** The main factor was simply that a single LAPACK routine in stdlib is a full package rather than one function. The dual-layout APIs, tests, documentation, and reference-generated fixtures around the algorithm (detailed under *Challenges and lessons learned*) take far more time than the porting. Carrying one routine through all of that and then through several rounds of review routinely stretched well beyond writing the code, so real throughput sat below the planned three-to-four routines a week. Rather than trade that quality away to hit a routine count, I chose to finish each family from the leaves upward and take the tridiagonal pipeline all the way to its driver, which pushed the remaining drivers and the expert-level extras past the end of the program.
+
+**What I learned about estimating LAPACK work.** If I were planning this again, I'd count in *reviewed-and-merged* routines, not *written* ones. The algorithm is usually the smallest piece, and how fast things actually move depends far more on the surrounding package work and on review turnaround than on the porting. I'd also weight the schedule by dependency depth. Leaf routines are cheap and easy to run in parallel, but each driver quietly carries the cost of everything under it, so a plan that looks linear on paper is really back-loaded toward the final weeks. An honest version of this proposal would have committed to fewer routines with deeper, driver-complete pipelines, and treated forty-two as a stretch goal rather than a baseline.
 
 ## Challenges and lessons learned
 
-One of the most valuable lessons I learned was how much care a single LAPACK routine requires to meet stdlib’s standards. A routine is much more than its underlying algorithm. It involves supporting dual APIs, handling both row- and column-major layouts, writing benchmarks, maintaining TypeScript declarations, documenting the exact norm equations in the README, and creating fixtures that thoroughly exercise edge cases. I learned to give each of these pieces the attention they deserve. Building the routines bottom-up along their dependency chains also proved to be an effective approach, and it played a major role in bringing the tridiagonal stack together successfully.
+The thing that surprised me most was how much goes into a single LAPACK routine before it's actually done. The algorithm is honestly the easy part. On top of it there are two APIs to support, both row- and column-major layouts to handle, benchmarks to write, TypeScript declarations to keep in sync, the exact norm equations to document in the README, and fixtures that have to hit all the edge cases. I underestimated all of that early on. Working bottom-up along the dependency chains helped here, and it's a big part of why the tridiagonal stack came together as well as it did.
 
-The technical lesson that stuck with me was how precise numerical work has to be. Early on I'd get a routine that matched the reference to eleven decimal places and think I was finished, then notice it differed in the very last bit, usually because of something subtle like the order of a subtraction or a divide I'd written as a reciprocal multiply. Tracking those cases down taught me that in this domain "looks right" and "is right" are genuinely different claims, and that the clean fix is to match the reference's arithmetic exactly rather than widen a tolerance. Getting comfortable with column-major versus row-major storage and with LAPACK's 1-based, sign-encoded index conventions took some practice, and it eventually became second nature.
+Numerical work also turned out to be much less forgiving than I expected. I'd write a routine, watch it match the reference to eleven decimal places, and assume I was finished, only to find it was off in the very last bit. It was never a real bug in the logic. It'd be something small, like the order of a subtraction, or a spot where I'd written a reciprocal multiply and LAPACK does a plain divide. Chasing those down is what drove home that "looks right" and "is right" aren't the same thing. Widening a tolerance would have hidden it; the actual fix is to match the reference's arithmetic exactly. Column-major versus row-major storage, and LAPACK's 1-based, sign-encoded index conventions, took a while to get used to too, but after enough routines it stopped being something I had to think about.
 
-The other big lesson was about working in the open. In a codebase as convention-rich as stdlib, a lot of review is less about whether the math is correct, since the fixtures already confirm that, and more about matching how the project does things, from namespace registration to shared validation patterns to idiomatic indexing. Once I started treating review comments as a reusable checklist and applying them to the next routine before submitting it, my PRs moved through review much more smoothly. I also came to appreciate that open-source progress is a pipeline rather than a single moment, and that finished, verified work making its way through review is real progress in its own right.
-
+In a codebase as convention-heavy as stdlib, most of the back-and-forth wasn't about the math, since the fixtures already covered that. It was about fitting in: the shared validation patterns, indexing the way the rest of the library does it. Once I started keeping review comments as a checklist and applying them to the next routine before opening the PR, things moved a lot faster. It also changed how I think about progress. A finished, tested routine sitting in review isn't "not done yet", it's real work making its way through the pipeline.
 
 ## Conclusion
 
-My goal was to give stdlib a real path from a matrix and a right-hand side to a solution in plain JavaScript, and I’m proud of how much of that foundation is now in place. Across the summer, I built a genuine cross-section of all three solver families, including the NaN and random-generation primitives, a set of matrix-norm routines, the LU factorization kernel and equilibration, the symmetric-packed Bunch-Kaufman factorization, and, most completely, the tridiagonal stack all the way up to its driver. Most of these implementations were validated bit-for-bit against Netlib. Just as valuable to me is what came out of the process: a repeatable fixture-generation workflow and a much better understanding of what stdlib expects from numerical routines.
+What I set out to do was give stdlib a real path from a matrix and a right-hand side to a solution, all in plain JavaScript, and a good chunk of that foundation is now in place. Over the summer I got a piece of all three solver families working: the NaN and random-generation primitives, the matrix-norm routines, the LU factorization kernel and equilibration, the symmetric-packed Bunch-Kaufman factorization, and, furthest along, the whole tridiagonal stack up to its driver. Some of these match the Netlib reference bit-for-bit; the rest I checked against reference-generated fixtures with appropriate numerical comparisons. The part I'll probably get the most use out of, though, is what came out of the process itself: a fixture-generation workflow I can reuse, and a much clearer sense of what stdlib expects from a numerical routine.
 
 I owe a lot of this to the people around me this summer. Thank you to the org admins, ⁠[Athan Reines](https://github.com/kgryte) and ⁠[Philipp Burckhardt](https://github.com/Planeshifter), for running such a welcoming and well-organized program. A special thank you to my mentor, ⁠[Karan Anand](https://github.com/anandkaranubc), whose reviews were detailed, patient, and consistently educational. He put real effort into helping me understand not just what to change but why, and a huge part of how much I grew this summer traces back to that guidance. I’m also grateful to my fellow contributors, ⁠[Kaustubh Patange](https://github.com/MeKaustubh07), ⁠[Nakul Krishnakumar](https://github.com/nakul-krishnakumar), and ⁠[Sachin Pangal](https://github.com/Sachinn-64) for the shared momentum and encouragement throughout. I also want to thank ⁠[Prajjwal Bajpai](https://github.com/prajjwalbajpai), whose project also focused on LAPACK, for his help throughout the work, especially in understanding and generating fixtures. His guidance was valuable in helping me better understand the validation process for numerical routines. This was my first time contributing to something this large and this careful, and it has raised the bar for how I think about correctness and collaboration. I plan to continue working on the LAPACK routines and contributing to stdlib after the program ends as well.
 
